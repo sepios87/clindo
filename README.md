@@ -17,7 +17,7 @@ Chaque envoi sur `main` publie le site sur https://sepios87.github.io/clindo/ (`
 
 ## Avant la mise en ligne
 
-1. Remplir [`src/data/site.ts`](./src/data/site.ts) : ville, adresse du site, e-mail, mentions légales, prix de départ. `npm run lancement` liste ce qui manque. Tant qu'il manque une information, chaque page demande aux moteurs de recherche de ne pas l'afficher (`noindex`).
+1. Remplir [`src/data/site.ts`](./src/data/site.ts) : ville, adresse du site, e-mail, mentions légales. Les fourchettes de prix et le dépannage se règlent dans [`src/data/prix.ts`](./src/data/prix.ts). `npm run lancement` liste ce qui manque. Tant qu'il manque une information, chaque page demande aux moteurs de recherche de ne pas l'afficher (`noindex`).
 2. Relire les textes de `src/pages/mentions-legales.astro` et `src/pages/confidentialite.astro`, en particulier la durée de garde des numéros (trois mois).
 3. Créer un compte Brevo, valider l'adresse d'expédition, puis enregistrer les trois réglages de `.dev.vars.example` avec `npx wrangler secret put <NOM>`.
 4. `npm run deploy` : vérifie tout, puis envoie le site sur Cloudflare.

@@ -33,7 +33,13 @@
   }
 
   &__formulaire {
-    @include colonne(rem(20));
+    @include colonne(rem(16));
+
+    /* Plus serré que dans le formulaire : tous les réglages tiennent à l'écran, même en très grand. */
+    .pastille {
+      min-height: rem(46);
+      padding: rem(6) rem(13);
+    }
   }
 
   /* Toujours à l'écran, même quand le texte très grand fait défiler le panneau. */

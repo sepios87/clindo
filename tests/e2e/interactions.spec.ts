@@ -75,7 +75,8 @@ test('les délais et l’absence d’abonnement sont annoncés', async ({ page }
   await expect(page.getByRole('heading', { name: "Pas d'abonnement" })).toBeVisible();
   await page.goto('/');
   await page.getByText('Y a-t-il un abonnement ?').click();
-  await expect(page.getByText('vous pouvez ajouter le dépannage, avec une mensualité')).toBeVisible();
+  await expect(page.getByText("Non, pas d'abonnement obligatoire")).toBeVisible();
+  await expect(page.getByText('pour 10 à 15').filter({ visible: true })).toBeVisible();
 });
 
 test('la carte à onglets : la scène choisie se joue toute seule', async ({ page }) => {
@@ -140,7 +141,7 @@ test('le formulaire explique un numéro manquant, puis confirme', async ({ page 
   await page.getByLabel(/prénom/u).fill('Léa');
   await page.getByLabel('Votre numéro de téléphone').fill('0612345678');
   await page.getByRole('button', { name: "Contactez-moi, c'est gratuit" }).click();
-  await expect(page.getByText('Merci Léa. On vous rappelle au 06 12 34 56 78, le matin.')).toBeVisible();
+  await expect(page.getByText('Merci Léa. On vous rappelle au 06 12 34 56 78, en journée.')).toBeVisible();
 });
 
 test('une réponse par SMS demande un numéro de portable', async ({ page }) => {
@@ -154,7 +155,7 @@ test('une réponse par SMS demande un numéro de portable', async ({ page }) => 
   await expect(page.getByText('Pour un SMS, il faut un numéro de portable')).toBeVisible();
   await telephone.fill('0612345678');
   await envoyer.click();
-  await expect(page.getByText('On vous écrit par SMS au 06 12 34 56 78, le matin.')).toBeVisible();
+  await expect(page.getByText('On vous écrit par SMS au 06 12 34 56 78, en journée.')).toBeVisible();
 });
 
 test('sans clé d’envoi, le visiteur est prévenu que la demande n’est pas partie', async ({ page }) => {
@@ -169,6 +170,68 @@ test('les capteurs se filtrent', async ({ page }) => {
   await page.getByRole('button', { name: 'Les économies' }).click();
   await expect(page.getByRole('heading', { name: 'Électricité' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Monoxyde de carbone' })).toBeHidden();
+});
+
+test('la confirmation est visible, même en très grand texte', async ({ page }) => {
+  await page.route('**/api/rappel', async (route) => route.fulfill({ json: { resultat: 'envoye' } }));
+  await page.goto('/seniors/');
+  await page.evaluate(() => {
+    document.documentElement.dataset['taille'] = 'tres-grand';
+  });
+  await page.getByLabel('Votre numéro de téléphone').fill('06 12 34 56 78');
+  await page.getByRole('button', { name: /Contactez-moi/u }).click();
+  await expect(page.getByRole('heading', { name: "C'est noté" })).toBeInViewport({ ratio: 1 });
+});
+
+test('le prix et la phrase suivent les idées cochées', async ({ page }) => {
+  await page.goto('/');
+  const montant = page.locator('[data-montant]');
+  await expect(montant).toHaveText(/Dès 250\s€/u);
+  await page.getByRole('checkbox', { name: 'Être prévenu à temps' }).check();
+  await expect(montant).toHaveText(/250 à 400\s€/u);
+  await page.getByRole('checkbox', { name: "Partir l'esprit tranquille" }).check();
+  await expect(montant).toHaveText(/650 à 1\s100\s€/u);
+  await expect(page.getByText('la porte se verrouille et les capteurs veillent')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Être prévenu à temps' }).uncheck();
+  await page.getByRole('checkbox', { name: "Partir l'esprit tranquille" }).uncheck();
+  await expect(montant).toHaveText(/Dès 250\s€/u);
+});
+
+test('choisir « Sourd ou malentendant » coche la réponse par SMS, sauf choix du visiteur', async ({ page }) => {
+  await page.goto('/');
+  const parSms = page.getByRole('radio', { name: 'Par SMS' });
+  const profil = page.getByRole('button', { name: 'Sourd ou malentendant' });
+  await profil.click();
+  await expect(parSms).toBeChecked();
+  await page.getByRole('radio', { name: 'Par téléphone' }).check();
+  await page.getByRole('button', { name: 'Pour moi' }).click();
+  await profil.click();
+  await expect(parSms).not.toBeChecked();
+});
+
+test('« Les prix » dans le menu ouvre une page qui donne tout de suite un montant', async ({ page }) => {
+  await page.goto('/installation/');
+  const menu = page.getByRole('button', { exact: true, name: 'Menu' });
+  if (await menu.isVisible()) {
+    await menu.click();
+  }
+  await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'Les prix' }).click();
+  await expect(page).toHaveURL(/\/prix\/$/u);
+  await expect(page.getByText(/^Dès 250\s€, objets/u)).toBeInViewport();
+  await page.getByRole('link', { name: 'Estimer mon prix' }).click();
+  await page.getByRole('checkbox', { name: 'Être prévenu à temps' }).check();
+  await expect(page.locator('[data-montant]')).toHaveText(/250 à 400\s€/u);
+});
+
+test('la carte « Sourd ou malentendant » mène à sa partie de la page Handicap, sans entrée dans le menu', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: 'Surdité' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Voir les alertes lumineuses' }).click();
+  await expect(page).toHaveURL(/\/handicap\/#surdite$/u);
+  await expect(page.locator('#surdite').getByRole('heading', { level: 2 })).toBeInViewport();
+  await expect(page.locator('#surdite').getByRole('heading', { name: /^Bébé pleure/u })).toBeVisible();
 });
 
 test('le confort de lecture est gardé d’une page à l’autre', async ({ page }) => {
@@ -186,8 +249,8 @@ test.describe('sans JavaScript', () => {
     await page.goto('/');
     await expect(page.getByText('Ce gaz ne se voit pas')).toBeVisible();
     await expect(page.getByLabel('Votre numéro de téléphone')).toBeVisible();
-    await page.locator('summary', { hasText: 'Combien ça coûte ?' }).click();
-    await expect(page.getByText('Vous payez les objets achetés au bon prix du marché')).toBeVisible();
+    await page.locator('summary', { hasText: 'Je suis locataire' }).click();
+    await expect(page.getByText('On choisit des objets sans fil')).toBeVisible();
   });
 });
 

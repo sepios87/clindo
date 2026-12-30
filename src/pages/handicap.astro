@@ -6,6 +6,7 @@ import Commandes from '~/components/handicap/Commandes.astro';
 import Evolution from '~/components/handicap/Evolution.astro';
 import Gestes from '~/components/handicap/Gestes.astro';
 import Securites from '~/components/handicap/Securites.astro';
+import Signaux from '~/components/handicap/Signaux.astro';
 import { aVille, site } from '~/data/site';
 import Gabarit from '~/layouts/Gabarit.astro';
 import { TAILLES } from '~/lib/illustrations';
@@ -15,7 +16,7 @@ const nom = 'Handicap';
 
 <Gabarit
   titre={`Domotique et handicap${aVille} | ${site.nom}`}
-  description={`Commande à la voix, au regard ou d'une pression : la domotique qui simplifie la vie avec une SLA, une sclérose en plaques, une tétraplégie ou une mobilité réduite${aVille}.`}
+  description={`Commande à la voix, au regard ou d'une pression : la domotique qui simplifie la vie avec une SLA, une sclérose en plaques, une tétraplégie, une mobilité réduite ou une surdité${aVille}.`}
   nom={nom}
   image={{ nom: 'visite', tailles: TAILLES.ouverture }}
 >
@@ -38,6 +39,7 @@ const nom = 'Handicap';
   <Commandes />
   <Evolution />
   <Gestes />
+  <Signaux />
   <Securites />
   <Rappel>
     <SceneAnimee

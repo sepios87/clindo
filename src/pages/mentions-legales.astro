@@ -1,5 +1,6 @@
 ---
 import ACompleter from '~/components/commun/ACompleter.astro';
+import Courriel from '~/components/commun/Courriel.astro';
 import PageTexte from '~/components/commun/PageTexte.astro';
 import { site } from '~/data/site';
 
@@ -27,7 +28,7 @@ const adresse = [site.adresse, site.codePostal, site.ville].filter(Boolean).join
       Adresse : <ACompleter valeur={adresse} />
     </li>
     <li>
-      E-mail : <ACompleter valeur={site.email} />
+      E-mail : <Courriel />
     </li>
     <li>
       Directeur ou directrice de la publication : <ACompleter valeur={site.directeurPublication} />

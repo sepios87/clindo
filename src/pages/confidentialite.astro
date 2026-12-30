@@ -1,5 +1,5 @@
 ---
-import ACompleter from '~/components/commun/ACompleter.astro';
+import Courriel from '~/components/commun/Courriel.astro';
 import PageTexte from '~/components/commun/PageTexte.astro';
 import { site } from '~/data/site';
 ---
@@ -36,9 +36,8 @@ import { site } from '~/data/site';
   </p>
   <h2 class="titre titre--carte prose__titre">Vos droits</h2>
   <p>
-    Vous pouvez demander à voir, corriger ou supprimer vos données, à cette adresse : <ACompleter valeur={site.email} />
-    . La base légale est votre demande : c'est vous qui choisissez d'être contacté. Si la réponse ne vous convient pas,
-    vous pouvez saisir la{' '}
+    Vous pouvez demander à voir, corriger ou supprimer vos données, à cette adresse : <Courriel />. La base légale est
+    votre demande : c'est vous qui choisissez d'être contacté. Si la réponse ne vous convient pas, vous pouvez saisir la{' '}
     <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">
       CNIL
     </a>

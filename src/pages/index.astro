@@ -5,10 +5,11 @@ import Journee from '~/components/accueil/Journee.astro';
 import Maison from '~/components/accueil/Maison.astro';
 import Metier from '~/components/accueil/Metier.astro';
 import ObjetsResume from '~/components/accueil/ObjetsResume.astro';
-import Prix from '~/components/accueil/Prix.astro';
 import Publics from '~/components/accueil/Publics.astro';
 import Questions from '~/components/accueil/Questions.astro';
 import Rappel from '~/components/commun/Rappel.astro';
+import Estimation from '~/components/prix/Estimation.astro';
+import { chemins } from '~/data/navigation';
 import { aVille, site } from '~/data/site';
 import Gabarit from '~/layouts/Gabarit.astro';
 import { TAILLES } from '~/lib/illustrations';
@@ -26,7 +27,11 @@ import { TAILLES } from '~/lib/illustrations';
   <Journee />
   <Publics />
   <ObjetsResume />
-  <Prix />
+  <Estimation>
+    <a class="bouton bouton--brume prix__suite" href={chemins.prix}>
+      Comprendre ce prix
+    </a>
+  </Estimation>
   <Questions />
   <Rappel>
     <div

@@ -1,4 +1,6 @@
 /** Le formulaire « On vous rappelle » : vérifie le numéro, envoie la demande, confirme sans changer de page. */
+import type { Profil } from '~/data/journee';
+
 import { lireDemande, normaliserTelephone, recoitSms, remercier } from '~/lib/rappel';
 
 import { cible, premier } from './dom';
@@ -35,7 +37,13 @@ function expliquer(statut: number): string {
   return statut === STATUT_INVALIDE ? ERREURS.incomplet : ERREURS.envoi;
 }
 
+/** « Sourd ou malentendant », dans la journée composée. */
+const PROFIL_SOURD: Profil = 3;
+
 class FormulaireRappel extends HTMLElement {
+  /** Le visiteur a choisi lui-même entre appel et SMS : on n'y touche plus. */
+  #reponseChoisie = false;
+
   connectedCallback(): void {
     const formulaire = premier(this, 'form', HTMLFormElement);
     if (formulaire === null) {
@@ -59,7 +67,11 @@ class FormulaireRappel extends HTMLElement {
       this.dataset['envoye'] = 'false';
       this.#telephone()?.focus();
     });
+    formulaire.addEventListener('change', ({ target }) => {
+      this.#reponseChoisie ||= target instanceof HTMLInputElement && target.name === 'reponse';
+    });
     suivreMemo(() => {
+      this.#proposerSms();
       this.#rappelerChoix();
     });
   }
@@ -103,6 +115,17 @@ class FormulaireRappel extends HTMLElement {
     this.dataset['occupe'] = String(occupe);
   }
 
+  /** Une personne sourde n'attend pas un appel : le SMS est coché pour elle. */
+  #proposerSms(): void {
+    const sms = premier(this, 'input[value="sms"]', HTMLInputElement);
+    const appel = premier(this, 'input[value="appel"]', HTMLInputElement);
+    if (sms === null || appel === null || this.#reponseChoisie) {
+      return;
+    }
+    const choix = memo.profil === PROFIL_SOURD ? sms : appel;
+    choix.checked = true;
+  }
+
   #rappelerChoix(): void {
     const bloc = premier(this, '[data-memo]', HTMLElement);
     if (bloc === null) {
@@ -118,7 +141,10 @@ class FormulaireRappel extends HTMLElement {
     this.#signalerEnvoi('');
     premier(this, '[data-merci]', HTMLElement)?.replaceChildren(message);
     this.dataset['envoye'] = 'true';
-    premier(this, '[data-confirmation] h3', HTMLElement)?.focus({ preventScroll: true });
+    const titre = premier(this, '[data-confirmation] h3', HTMLElement);
+    titre?.focus({ preventScroll: true });
+    // Le formulaire était plus haut que la confirmation : en très grand texte, elle pouvait rester au-dessus de l'écran.
+    titre?.scrollIntoView({ block: 'nearest' });
   }
 
   #signaler(message: string): void {

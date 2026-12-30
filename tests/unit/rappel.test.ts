@@ -30,8 +30,10 @@ describe('lireDemande', () => {
     });
   });
 
-  it('remplace un moment inconnu par le matin', () => {
-    expect(lireDemande({ moment: 'minuit', prenom: '', reponse: '', telephone: '0612345678' })?.moment).toBe('matin');
+  it('ne choisit pas de moment à la place du visiteur', () => {
+    expect(lireDemande({ moment: 'minuit', prenom: '', reponse: '', telephone: '0612345678' })?.moment).toBe(
+      'indifferent',
+    );
   });
 
   it('refuse une demande sans numéro', () => {

@@ -1,4 +1,5 @@
 ---
+import Courriel from '~/components/commun/Courriel.astro';
 import { liensLegaux, navigation } from '~/data/navigation';
 import { site, zoneEnClair } from '~/data/site';
 
@@ -19,6 +20,9 @@ const liens = [...navigation.slice(1), ...liensLegaux];
             </a>
           </li>
         ))}
+        <li>
+          <Courriel classe="pied__lien" />
+        </li>
       </ul>
     </nav>
   </div>

@@ -103,38 +103,42 @@ export const situations = [
   },
 ] as const;
 
-/** Les alertes montrées en image sur la page Surdité. */
-export const signauxPhares = [
+/** Ce que la domotique change pour une personne sourde ou malentendante : six petites cartes, toutes en image. */
+export const signaux = [
   {
     alt: 'Une lampe clignote, un jeune homme sourd lève les yeux de son livre et voit le livreur sur un petit écran',
     scene: 'sonnette',
-    texte: 'La lumière clignote, et vous voyez sur votre téléphone qui est à la porte.',
-    titre: 'On sonne',
+    texte: 'La lumière clignote, et votre téléphone montre qui est là.',
+    titre: 'On sonne, le chien aboie',
   },
   {
     alt: 'La nuit, un bébé pleure dans son lit ; une lampe clignote et sa maman sourde vient le prendre',
     scene: 'bebe',
-    texte: 'La lumière clignote et votre oreiller vibre. Vous vous levez tout de suite, même la nuit.',
-    titre: 'Bébé pleure',
+    texte: 'La lampe clignote, et la nuit, votre oreiller vibre.',
+    titre: 'Bébé pleure, on vous appelle',
   },
   {
     alt: 'La nuit, un détecteur repère de la fumée ; une lampe clignote, un disque vibre sous l’oreiller et une femme sourde se lève',
     scene: 'fumee-nuit',
-    texte: "La lumière clignote et l'oreiller vibre, pour vous réveiller même la nuit.",
+    texte: 'Un vrai détecteur, fait pour les personnes sourdes, vous réveille.',
     titre: 'De la fumée',
   },
   {
-    alt: 'Un chien aboie devant la porte ; une lampe clignote et son maître reçoit un message',
-    scene: 'chien',
-    texte: "La lumière clignote et vous recevez un message. Vous savez qu'il se passe quelque chose.",
-    titre: 'Le chien aboie',
+    alt: 'Au petit matin, un homme sourd s’étire dans son lit ; un disque vibre sous son oreiller et la lampe s’allume',
+    scene: 'sourd-reveil',
+    texte: "L'oreiller vibre, puis la chambre s'éclaire doucement.",
+    titre: 'Le réveil',
   },
-] as const;
-
-/** Ce que la domotique change pour une personne sourde ou malentendante. */
-export const signaux = [
-  { texte: "L'oreiller vibre à l'heure dite, puis la chambre s'éclaire doucement.", titre: 'Le réveil' },
-  { texte: 'Une lampe clignote quand un proche vous appelle depuis une autre pièce.', titre: 'On vous appelle' },
-  { texte: 'Four, lessive, porte restée ouverte : un message remplace le bip.', titre: 'Tout ce qui bipe' },
-  { texte: 'Une lumière franche sur les visages, pour signer ou lire sur les lèvres.', titre: 'Se parler' },
+  {
+    alt: 'Dans sa cuisine, une femme sourde voit sur son téléphone que le gâteau est cuit',
+    scene: 'sourd-bipe',
+    texte: 'Four, lessive, porte ouverte : un message remplace le bip.',
+    titre: 'Tout ce qui bipe',
+  },
+  {
+    alt: 'Sur un canapé bien éclairé, une femme et un garçon se parlent en langue des signes',
+    scene: 'surdite',
+    texte: 'Une bonne lumière sur les visages, pour signer ou lire sur les lèvres.',
+    titre: 'Se parler',
+  },
 ] as const;

@@ -1,3 +1,5 @@
+import { depannageParMois } from '~/lib/prix';
+
 /** Le métier en trois points, sur l'accueil. */
 export const metier = [
   { texte: 'On regarde avec vous ce qui vous aiderait, et ce que vous avez déjà.', titre: 'On vient chez vous' },
@@ -44,9 +46,8 @@ export const engagements = [
     titre: 'Installation dans le mois',
   },
   {
-    texte:
-      "Vous payez l'installation, et c'est tout. Si vous en avez envie, vous pouvez ajouter le dépannage, avec une mensualité.",
-    titre: "Pas d'abonnement",
+    texte: `Vous payez l'installation, et c'est tout. Si vous en avez envie, vous pouvez ajouter le dépannage, pour ${depannageParMois}.`,
+    titre: "Pas d'abonnement obligatoire",
   },
 ] as const;
 
@@ -131,7 +132,7 @@ export const capteurs = {
 } as const satisfies Readonly<Record<string, Capteur>>;
 
 export const gardes = [
-  { texte: 'Vos invités allument la lumière comme avant.', titre: 'Vos interrupteurs' },
+  { texte: 'Ils marchent toujours à la main, même sans Internet.', titre: 'Vos interrupteurs' },
   { texte: "C'est la maison qui s'adapte, pas vous.", titre: 'Vos habitudes' },
   {
     texte: 'Pas de caméra sans votre accord, et vos données restent autant que possible chez vous.',

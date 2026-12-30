@@ -46,6 +46,13 @@
     }
   }
 
+  /* Texte agrandi : on garde le menu sur une ligne. La zone est rappelée près du formulaire. */
+  @media (60em <= width < 100em) {
+    [data-taille$='grand'] &__zone {
+      display: none;
+    }
+  }
+
   &__rayon {
     @include a-partir(tablette) {
       white-space: nowrap;
@@ -162,6 +169,24 @@
     }
   }
 
+  /* Écran moyen : la place est comptée, et le logo mène déjà à l'accueil. */
+  &__element--accueil {
+    @media (60em <= width < 82em) {
+      display: none;
+    }
+  }
+
+  @media (60em <= width < 100em) {
+    [data-taille$='grand'] &__element--accueil {
+      display: none;
+    }
+
+    [data-taille$='grand'] &__lien {
+      padding-inline: rem(6);
+      font-size: rem(17);
+    }
+  }
+
   &__ouvrir {
     display: grid;
     place-items: center;
@@ -195,7 +220,7 @@
       padding-inline: rem(6);
       font-size: rem(17);
 
-      @media (width >= 76em) {
+      @media (width >= 82em) {
         padding-inline: rem(16);
         font-size: rem(18);
       }

@@ -22,7 +22,7 @@ export const site: Site = {
   adresse: '27 rue Fresnel',
   codePostal: '87000',
   directeurPublication: 'Florian Toribio',
-  email: 'sepios.corp@gmail.com',
+  email: 'contact@clindo.fr',
   formeJuridique: 'Entrepreneur individuel (auto-entrepreneur)',
   nom: 'Clindo',
   raisonSociale: 'Florian Toribio',

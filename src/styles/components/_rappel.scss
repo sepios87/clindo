@@ -150,3 +150,8 @@
     opacity: 0;
   }
 }
+
+/* Un peu d'air au-dessus du titre quand la page remonte jusqu'à lui. */
+.rappel__confirmation .titre {
+  scroll-margin-top: rem(32);
+}

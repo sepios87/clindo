@@ -1,0 +1,30 @@
+---
+/** Comment on arrive au prix exact, puis ce qui le fait bouger. */
+import { chemin, variations } from '~/data/page-prix';
+---
+
+<section class="conteneur section section--espacee" aria-labelledby="chemin-titre">
+  <h2 class="titre titre--section titre--court" id="chemin-titre">
+    Du premier échange au prix exact
+  </h2>
+  <ol class="chemin" role="list">
+    {chemin.map(({ texte, titre }) => (
+      <li class="chemin__etape" data-revele>
+        <h3 class="titre titre--carte">{titre}</h3>
+        <p class="texte-doux">{texte}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="duo duo--cartes">
+    {variations.map(({ points, titre }) => (
+      <div class="variation" data-revele>
+        <h3 class="titre titre--carte">{titre}</h3>
+        <ul class="variation__points" role="list">
+          {points.map((point) => (
+            <li>{point}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

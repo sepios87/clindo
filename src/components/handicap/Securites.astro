@@ -1,6 +1,12 @@
 ---
-import SceneAides from '~/art/SceneAides.astro';
+/** Ce qui rassure avant de se lancer : un secours pour chaque commande, et les aides possibles. */
 import ScenePlanB from '~/art/ScenePlanB.astro';
+
+const aides = [
+  { nom: 'PCH', texte: 'Handicap, à la MDPH' },
+  { nom: 'APA', texte: 'Grand âge, au département' },
+  { nom: "MaPrimeAdapt'", texte: 'Travaux du logement' },
+] as const;
 ---
 
 <div class="conteneur duo duo--cartes section--espacee">
@@ -9,31 +15,30 @@ import ScenePlanB from '~/art/ScenePlanB.astro';
       Toujours un plan B
     </h2>
     <p>
-      Chaque commande importante garde un secours : l'interrupteur au mur, une télécommande, une vraie clé. Une batterie
-      peut prendre le relais pour l'essentiel en cas de coupure.
-    </p>
-    <p>
-      La domotique complète l'aide humaine, le bouton d'appel d'urgence et le matériel médical. Elle ne les remplace
-      pas.
+      Une panne ? Il reste l'interrupteur, une télécommande ou une vraie clé. Et une batterie peut garder l'essentiel.
     </p>
     <div class="bloc-info__scene" data-scene>
       <ScenePlanB />
     </div>
+    <p class="bloc-info__note">
+      La domotique ne remplace ni l'aide humaine, ni le bouton d'appel d'urgence, ni le matériel médical.
+    </p>
   </section>
   <section class="bloc-info bloc-info--safran" aria-labelledby="aides-titre" data-revele>
     <h2 class="titre titre--bloc" id="aides-titre">
-      Des aides peuvent réduire la facture
+      Des aides existent
     </h2>
-    <p>
-      Selon l'âge, la situation et le projet : PCH auprès de la MDPH, APA auprès du département, MaPrimeAdapt' pour
-      certains travaux.
+    <dl class="aides">
+      {aides.map(({ nom, texte }) => (
+        <div class="aides__aide">
+          <dt class="aides__nom">{nom}</dt>
+          <dd class="aides__texte">{texte}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="bloc-info__note">
+      On détaille le devis pour votre dossier, avec votre ergothérapeute si vous en avez un. Attendez l'accord avant de
+      commencer. <a href="#rappel">Demander un devis gratuit</a>
     </p>
-    <p>
-      On vous indique les pistes et on détaille le devis pour le dossier. Attendez l'accord de l'organisme avant de
-      lancer les travaux. <a href="/#prix">Voir comment on calcule le prix</a>
-    </p>
-    <div class="bloc-info__scene" data-scene>
-      <SceneAides />
-    </div>
   </section>
 </div>

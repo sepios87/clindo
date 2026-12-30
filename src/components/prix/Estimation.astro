@@ -1,0 +1,49 @@
+---
+/** On coche ses envies, un prix s'affiche, et une phrase montre la maison qui fait tout ensemble. */
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { idees } from '~/data/prix';
+import { enEuros, premierPrix } from '~/lib/prix';
+---
+
+<section class="conteneur section section--espacee" id="prix" aria-labelledby="prix-titre">
+  <div class="duo">
+    <estimation-prix class="prix">
+      <h2 class="titre titre--section" id="prix-titre">
+        Combien ça coûte ?
+      </h2>
+      <fieldset class="prix__idees">
+        <legend class="prix__consigne texte-doux">De quoi avez-vous envie ?</legend>
+        {idees.map(({ id, nom }) => (
+          <label class="pastille">
+            <input class="pastille__case" type="checkbox" value={id} />
+            {nom}
+          </label>
+        ))}
+      </fieldset>
+      <div class="prix__reserve">
+        <div role="status">
+          <p class="prix__montant" data-montant>
+            Dès {enEuros(premierPrix)}
+          </p>
+          <p class="chapo prix__recit" data-recit>
+            Lumières, chauffage, serrure : on les fait vivre ensemble, du réveil au coucher.
+          </p>
+          <p class="prix__note texte-doux">
+            <span data-compte-prix>Pour une première envie.</span> Objets, pose et réglages compris, devis gratuit.
+          </p>
+        </div>
+        <slot />
+      </div>
+    </estimation-prix>
+    <SceneAnimee
+      nom="prix-habitudes"
+      alt="Dans sa chambre, une femme dit bonne nuit : la lampe s'éteint et la porte est verrouillée"
+      tailles="(width < 60em) 88vw, 600px"
+      classe="prix__image"
+    />
+  </div>
+</section>
+
+<script>
+  import '~/scripts/estimation-prix';
+</script>

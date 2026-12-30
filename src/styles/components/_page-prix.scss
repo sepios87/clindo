@@ -1,0 +1,137 @@
+/* Page « Les prix ». */
+@use '../abstracts/outils' as *;
+
+/* Le titre et l'image, à côté du ticket. */
+.detail {
+  @include colonne(rem(12));
+
+  &__image {
+    width: 100%;
+    max-width: rem(160);
+    margin-inline: auto;
+
+    @include a-partir(ordinateur) {
+      max-width: rem(300);
+      margin-inline: 0;
+    }
+  }
+}
+
+/* L'exemple chiffré, comme un ticket : le nom à gauche, le montant à droite, l'explication dessous. */
+.ticket {
+  @include colonne(rem(8));
+
+  padding: fluide(20, 34);
+  background: var(--couleur-blanc);
+  border-radius: var(--rayon-carte);
+
+  &__lignes {
+    margin: 0;
+  }
+
+  &__ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: rem(2) rem(16);
+    align-items: baseline;
+    padding-block: rem(12);
+    border-bottom: 1px solid var(--couleur-sauge);
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &--total {
+      font-size: fluide(22, 30);
+      border-bottom: 0;
+    }
+  }
+
+  &__nom,
+  &__prix {
+    font-weight: 700;
+  }
+
+  &__prix {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  &__texte {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: var(--taille-petit);
+    line-height: 1.4;
+  }
+
+  &__note {
+    font-size: var(--taille-petit);
+    line-height: 1.4;
+  }
+
+  /* Texte très agrandi : le montant passe sous le nom. */
+  @media (width < 48em) {
+    [data-taille='tres-grand'] &__ligne {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Quatre étapes numérotées, reliées par un trait. */
+.chemin {
+  display: grid;
+  gap: rem(24) rem(28);
+  counter-reset: etape;
+
+  @include a-partir(tablette) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  &__etape {
+    display: grid;
+    grid-template-columns: rem(52) minmax(0, 1fr);
+    gap: rem(6) rem(16);
+    align-content: start;
+    counter-increment: etape;
+
+    @include a-partir(ordinateur) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: rem(8);
+    }
+
+    &::before {
+      display: grid;
+      grid-row: 1 / span 2;
+      place-items: center;
+      width: rem(52);
+      height: rem(52);
+      font-size: rem(24);
+      font-weight: 700;
+      content: counter(etape) / '';
+      background: var(--couleur-safran);
+      border-radius: var(--rayon-rond);
+
+      @include a-partir(ordinateur) {
+        grid-row: auto;
+      }
+    }
+  }
+}
+
+.variation {
+  @include colonne(rem(14));
+
+  padding: fluide(20, 34);
+  background: var(--couleur-brume);
+  border-radius: var(--rayon-carte);
+
+  &__points {
+    @include colonne(rem(8));
+
+    line-height: 1.45;
+  }
+}

@@ -6,9 +6,15 @@ import { chemins } from '~/data/navigation';
 ---
 
 <section class="conteneur section section--sous-panneau" aria-labelledby="publics-titre">
-  <h2 class="titre titre--section" id="publics-titre">
-    Pensée pour ceux à qui elle change tout
-  </h2>
+  <div class="duo duo--entete">
+    <h2 class="titre titre--section" id="publics-titre">
+      Pensée pour ceux à qui elle change tout
+    </h2>
+    <p class="chapo texte-doux">
+      Maison ou appartement, propriétaire ou locataire : elle rend service à tout le monde. Pour certains, elle fait
+      bien plus.
+    </p>
+  </div>
   <div class="publics">
     <article class="carte-lien" data-revele>
       <div
@@ -54,8 +60,8 @@ import { chemins } from '~/data/navigation';
       <p>
         On sonne, bébé pleure, le chien aboie : la lumière clignote, et votre téléphone vibre avec une notification.
       </p>
-      <a class="carte-lien__lien" href={chemins.surdite}>
-        Voir les solutions pour la surdité
+      <a class="carte-lien__lien" href={`${chemins.handicap}#surdite`}>
+        Voir les alertes lumineuses
       </a>
     </article>
   </div>

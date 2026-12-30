@@ -1,0 +1,26 @@
+---
+/** Après l'installation : rien d'obligatoire, un dépannage en option. */
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { depannageParMois } from '~/lib/prix';
+---
+
+<section class="panneau panneau--sable" aria-labelledby="apres-titre">
+  <div class="conteneur duo">
+    <SceneAnimee
+      nom="prix-distance"
+      alt="L'installatrice aide un client à distance, casque sur la tête, son chat à côté d'elle"
+      classe="scene--moyenne"
+      tailles="(width < 60em) 88vw, 500px"
+    />
+    <div class="pile">
+      <h2 class="titre titre--section" id="apres-titre">
+        Et après ? Rien d'obligatoire
+      </h2>
+      <p class="chapo">Vous payez l'installation, et c'est tout. Pas d'abonnement caché.</p>
+      <p>
+        Vous préférez avoir quelqu'un à appeler ? Le dépannage est en option, pour <strong>{depannageParMois}</strong> :
+        une aide à distance et une réponse sous 48 heures. Si on doit venir chez vous, la visite se paie en plus.
+      </p>
+    </div>
+  </div>
+</section>

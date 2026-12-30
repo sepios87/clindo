@@ -1,0 +1,55 @@
+---
+import Ouverture from '~/components/commun/Ouverture.astro';
+import Rappel from '~/components/commun/Rappel.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import Chemin from '~/components/prix/Chemin.astro';
+import Depannage from '~/components/prix/Depannage.astro';
+import Detail from '~/components/prix/Detail.astro';
+import Estimation from '~/components/prix/Estimation.astro';
+import { aVille, site } from '~/data/site';
+import Gabarit from '~/layouts/Gabarit.astro';
+import { TAILLES } from '~/lib/illustrations';
+import { enEuros, premierPrix } from '~/lib/prix';
+
+const nom = 'Les prix';
+---
+
+<Gabarit
+  titre={`Prix d'une installation domotique${aVille}, dès ${enEuros(premierPrix)} | ${site.nom}`}
+  description={`Combien coûte une maison connectée${aVille} ? Une estimation en quelques touches, ce que comprend le prix, comment se fait le devis gratuit, et pas d'abonnement obligatoire.`}
+  nom={nom}
+  image={{ nom: 'prix-maquette', tailles: TAILLES.ouverture }}
+>
+  <Ouverture
+    nom={nom}
+    titre="Un prix clair, avant de commencer."
+    scene="prix-maquette"
+    alt="Autour d'une table, l'installatrice pose une petite lampe dans une maquette de maison, devant une maman et son fils"
+  >
+    <p class="chapo">
+      Dès {enEuros(premierPrix)}, objets, pose et réglages compris. On construit votre maison connectée morceau par
+      morceau, avec ce qui vous sert vraiment.
+    </p>
+    <div class="actions">
+      <a class="bouton bouton--safran" href="#prix">
+        Estimer mon prix
+      </a>
+      <a class="bouton" href="#rappel">
+        Être contacté gratuitement
+      </a>
+    </div>
+  </Ouverture>
+  <Estimation />
+  <Detail />
+  <Chemin />
+  <Depannage />
+  <div class="section--sous-panneau"></div>
+  <Rappel>
+    <SceneAnimee
+      nom="etape-appel"
+      alt="Une maman au téléphone dans son salon, son petit garçon joue à côté"
+      classe="scene--moyenne scene--flottante"
+      tailles="(width < 60em) 88vw, 500px"
+    />
+  </Rappel>
+</Gabarit>

@@ -1,4 +1,4 @@
-/* Sections des pages Handicap, Seniors et Surdité. */
+/* Sections des pages Handicap et Seniors. */
 @use '../abstracts/outils' as *;
 
 .commandes {
@@ -120,17 +120,54 @@
   }
 }
 
-/* Page Surdité : toutes les autres alertes. */
-.signaux {
+/* Partie Surdité : six petites cartes, l'image à gauche du texte. */
+.alertes {
   display: grid;
-  gap: rem(20) rem(40);
+  gap: rem(12);
 
-  @include a-partir(grand-telephone) {
+  @include a-partir(tablette) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @include a-partir(ordinateur) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(16);
+  }
+
+  &__alerte {
+    display: grid;
+    grid-template-columns: rem(112) minmax(0, 1fr);
+    gap: rem(4) rem(14);
+    align-content: center;
+    padding: rem(14);
+    font-size: var(--taille-petit);
+    line-height: 1.4;
+    background: var(--couleur-brume);
+    border-radius: rem(24);
+  }
+
+  &__image {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .titre {
+    align-self: end;
+    font-size: rem(19);
+  }
+
+  /* Texte très agrandi : l'image passe au-dessus du texte. */
+  [data-taille='tres-grand'] &__alerte {
+    @media (width < 48em) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  [data-taille='tres-grand'] &__image {
+    @media (width < 48em) {
+      grid-row: auto;
+      width: rem(140);
+    }
   }
 }
 
@@ -199,9 +236,9 @@
 }
 
 .bloc-info {
-  @include colonne(rem(18));
+  @include colonne(rem(16));
 
-  padding: fluide(22, 48);
+  padding: fluide(22, 38);
   border-radius: var(--rayon-carte);
 
   &--foret {
@@ -214,7 +251,58 @@
   }
 
   &__scene {
-    padding-top: rem(12);
+    width: 100%;
+    max-width: rem(380);
+  }
+
+  &__note {
     margin-top: auto;
+    font-size: var(--taille-petit);
+    line-height: 1.45;
+  }
+}
+
+/* Les aides : le nom dans une pastille, à qui elle s'adresse à côté. */
+.aides {
+  display: grid;
+  gap: rem(10) rem(12);
+  justify-items: start;
+  margin: 0;
+
+  /* Sur les plus petits écrans, l'explication passe sous le nom. */
+  @media (width >= 23em) {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: stretch;
+  }
+
+  &__aide {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    gap: rem(4) rem(12);
+    align-items: center;
+    line-height: 1.35;
+  }
+
+  &__nom {
+    padding: rem(7) rem(12);
+    font-size: var(--taille-petit);
+    font-weight: 700;
+    color: var(--couleur-blanc);
+    text-align: center;
+    background: var(--couleur-foret);
+    border-radius: var(--rayon-pilule);
+  }
+
+  &__texte {
+    margin: 0;
+  }
+
+  /* Texte très agrandi : l'explication passe sous le nom. */
+  [data-taille='tres-grand'] & {
+    @media (width < 48em) {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+    }
   }
 }

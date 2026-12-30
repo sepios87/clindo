@@ -1,0 +1,19 @@
+---
+/** L'adresse e-mail de l'entreprise, en lien. Tant qu'elle manque, la page l'annonce clairement. */
+import ACompleter from '~/components/commun/ACompleter.astro';
+import { site } from '~/data/site';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+---
+
+{site.email === '' ? (
+  <ACompleter valeur="" />
+) : (
+  <a class:list={[classe]} href={`mailto:${site.email}`}>
+    {site.email}
+  </a>
+)}

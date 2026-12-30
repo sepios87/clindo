@@ -1,21 +1,15 @@
 ---
 /** « On en parle ? » : le visiteur laisse son numéro, et rien d'autre. */
+import Courriel from '~/components/commun/Courriel.astro';
 import { zoneEnClair } from '~/data/site';
 import { versionEssai } from '~/lib/adresse';
 
-interface Props {
-  /** Numéro affiché dans le champ quand il est vide. */
-  exemple?: string;
-  /** Réponse par SMS déjà choisie, pour les personnes qui ne téléphonent pas. */
-  parSms?: boolean;
-}
-
-const { exemple = '06 12 34 56 78', parSms = false } = Astro.props;
-const appel = ['appel', 'Par téléphone'] as const;
-const sms = ['sms', 'Par SMS'] as const;
-/** La réponse la plus probable est en premier, déjà choisie. */
-const reponses = parSms ? [sms, appel] : [appel, sms];
+const reponses = [
+  ['appel', 'Par téléphone'],
+  ['sms', 'Par SMS'],
+] as const;
 const moments = [
+  ['indifferent', 'Peu importe'],
   ['matin', 'Matin'],
   ['apres-midi', 'Après-midi'],
   ['soir', 'Fin de journée'],
@@ -30,10 +24,13 @@ const moments = [
         On vous répond.
       </h2>
       <p class="chapo">
-        Laissez votre numéro : l'échange est gratuit, {parSms ? 'par SMS ou par téléphone' : 'par téléphone ou par SMS'}
-        , sans mots compliqués et sans engagement. Pour vous, un parent, un conjoint ou un patient.
+        Laissez votre numéro : l'échange est gratuit, par téléphone ou par SMS, sans mots compliqués et sans engagement.
+        Pour vous, un parent, un conjoint ou un patient.
       </p>
       <p class="rappel__zone">On se déplace à {zoneEnClair}. Première visite dans le mois.</p>
+      <p>
+        Vous préférez écrire ? <Courriel />
+      </p>
       <slot />
     </div>
     <formulaire-rappel class="rappel__carte" data-envoye="false">
@@ -63,7 +60,7 @@ const moments = [
             inputmode="tel"
             autocomplete="tel"
             maxlength="25"
-            placeholder={exemple}
+            placeholder="06 12 34 56 78"
             aria-describedby="telephone-erreur"
             required
           />

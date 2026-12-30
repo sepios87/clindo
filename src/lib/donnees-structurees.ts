@@ -88,7 +88,6 @@ export function decrirePage({ chemin, description, nom, titre }: Page): string {
     [chemins.handicap]: prestation('Domotique pour le handicap', description, chemin),
     [chemins.installation]: prestation('Installation domotique', description, chemin),
     [chemins.seniors]: prestation('Domotique pour les personnes âgées', description, chemin),
-    [chemins.surdite]: prestation('Domotique pour les personnes sourdes ou malentendantes', description, chemin),
   };
   const service = services[chemin];
   const graphe: readonly Noeud[] = [

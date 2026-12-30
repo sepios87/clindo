@@ -1,0 +1,61 @@
+---
+/** Ce qu'il y a dans le prix : un exemple, ligne par ligne, comme sur un ticket. */
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { exemple } from '~/data/page-prix';
+import { base, ensemble } from '~/data/prix';
+import { enFourchette, estimer, estimerObjets } from '~/lib/prix';
+
+const total = estimer(exemple) ?? base;
+const lignes = [
+  {
+    nom: 'Les objets et la pose',
+    prix: estimerObjets(exemple),
+    texte: "3 pièces éclairées, 3 radiateurs, la serrure d'entrée.",
+  },
+  {
+    nom: 'Tout relier',
+    prix: ensemble,
+    texte: "Vous fermez la porte : la lumière s'éteint, le chauffage baisse.",
+  },
+  {
+    nom: 'La venue',
+    prix: base,
+    texte: 'La route, la préparation et les explications.',
+  },
+];
+---
+
+<section class="panneau panneau--sauge" aria-labelledby="detail-titre">
+  <div class="conteneur">
+    <div class="duo">
+      <div class="detail">
+        <h2 class="titre titre--section" id="detail-titre">
+          Ce que vous payez, ligne par ligne
+        </h2>
+        <p class="chapo">Un exemple : la lumière, le chauffage et la serrure, qui marchent ensemble.</p>
+        <SceneAnimee
+          nom="prix-relier"
+          alt="Un petit boîtier relie par des traits de lumière la lampe, l'enceinte, le radiateur et la serrure du salon"
+          classe="detail__image"
+          tailles="(width < 60em) 220px, 360px"
+        />
+      </div>
+      <div class="ticket" data-revele>
+        <dl class="ticket__lignes">
+          {lignes.map(({ nom, prix, texte }) => (
+            <div class="ticket__ligne">
+              <dt class="ticket__nom">{nom}</dt>
+              <dd class="ticket__prix">{enFourchette(prix)}</dd>
+              <dd class="ticket__texte texte-doux">{texte}</dd>
+            </div>
+          ))}
+          <div class="ticket__ligne ticket__ligne--total">
+            <dt class="ticket__nom">Total</dt>
+            <dd class="ticket__prix">{enFourchette(total)}</dd>
+          </div>
+        </dl>
+        <p class="ticket__note texte-doux">Déjà des objets connectés ? On les garde, le prix baisse.</p>
+      </div>
+    </div>
+  </div>
+</section>

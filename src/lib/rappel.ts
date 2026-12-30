@@ -1,6 +1,7 @@
 /** Règles du formulaire de rappel, partagées entre le navigateur et le serveur. */
 export const MOMENTS = {
   'apres-midi': "l'après-midi",
+  indifferent: 'en journée',
   matin: 'le matin',
   soir: 'en fin de journée',
 } as const;
@@ -45,7 +46,7 @@ export function lireDemande(champs: {
     return null;
   }
   return {
-    moment: estMoment(champs.moment) ? champs.moment : 'matin',
+    moment: estMoment(champs.moment) ? champs.moment : 'indifferent',
     prenom: champs.prenom
       .replaceAll(/\p{Cc}/gu, ' ')
       .trim()

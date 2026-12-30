@@ -6,6 +6,7 @@ import SceneAnimee from '~/components/commun/SceneAnimee.astro';
 import Capteurs from '~/components/installation/Capteurs.astro';
 import Clarte from '~/components/installation/Clarte.astro';
 import Etapes from '~/components/installation/Etapes.astro';
+import { chemins } from '~/data/navigation';
 import { aVille, site } from '~/data/site';
 import Gabarit from '~/layouts/Gabarit.astro';
 import { TAILLES } from '~/lib/illustrations';
@@ -33,8 +34,8 @@ const nom = "L'installation";
       <a class="bouton bouton--safran" href="#rappel">
         Être contacté gratuitement
       </a>
-      <a class="bouton" href="/#prix">
-        Comprendre le prix
+      <a class="bouton" href={chemins.prix}>
+        Voir les prix
       </a>
     </div>
   </Ouverture>

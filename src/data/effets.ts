@@ -24,10 +24,6 @@ const effetsScenes = {
     { rayon: 13, type: 'onde', x: 503, y: 133 },
     { type: 'vapeur', x: 434, y: 232 },
   ],
-  chien: [
-    { rayon: 80, type: 'lueur', x: 323, y: 206 },
-    { rayon: 12, type: 'onde', x: 389, y: 285 },
-  ],
   'etape-appel': [
     { rayon: 16, type: 'onde', x: 190, y: 276 },
     { rayon: 56, type: 'lueur', x: 138, y: 136 },
@@ -59,9 +55,37 @@ const effetsScenes = {
     { rayon: 16, type: 'onde', x: 384, y: 228 },
     { rayon: 60, type: 'lueur', x: 351, y: 150 },
   ],
+  'prix-distance': [
+    { rayon: 60, type: 'lueur', x: 473, y: 287 },
+    { type: 'vapeur', x: 300, y: 372 },
+  ],
+  'prix-habitudes': [
+    { rayon: 58, type: 'lueur', x: 289, y: 223 },
+    { rayon: 16, type: 'onde', x: 272, y: 283 },
+    { couleur: VERT, rayon: 10, type: 'onde', x: 490, y: 266 },
+  ],
+  'prix-maquette': [
+    { rayon: 58, type: 'lueur', x: 291, y: 162 },
+    { rayon: 40, type: 'lueur', x: 336, y: 292 },
+    { type: 'vapeur', x: 160, y: 382 },
+  ],
+  'prix-relier': [
+    { rayon: 66, type: 'lueur', x: 189, y: 210 },
+    { couleur: VERT, rayon: 14, type: 'onde', x: 296, y: 254 },
+    { rayon: 10, type: 'onde', x: 349, y: 160 },
+    { couleur: VERT, rayon: 12, type: 'onde', x: 489, y: 268 },
+  ],
   sonnette: [
     { rayon: 80, type: 'lueur', x: 257, y: 344 },
     { rayon: 9, type: 'onde', x: 281, y: 226 },
+  ],
+  'sourd-bipe': [
+    { rayon: 62, type: 'lueur', x: 319, y: 230 },
+    { rayon: 14, type: 'onde', x: 237, y: 234 },
+  ],
+  'sourd-reveil': [
+    { rayon: 70, type: 'lueur', x: 98, y: 298 },
+    { rayon: 14, type: 'onde', x: 187, y: 339 },
   ],
   surdite: [
     { rayon: 70, type: 'lueur', x: 471, y: 327 },

@@ -38,3 +38,12 @@ test('au premier chargement, rien ne flotte avant que la maison soit affichée',
   await expect(page.locator('.maison__reperes')).toHaveCSS('opacity', '1');
   expect(await page.locator('.maison__vue').boundingBox()).toEqual(avant);
 });
+
+for (const largeur of [960, 1000, 1100, 1216, 1311, 1312]) {
+  test(`l'en-tête tient sur une ligne à ${String(largeur)} px`, async ({ page }) => {
+    await page.setViewportSize({ height: 800, width: largeur });
+    await page.goto('/');
+    const entete = await page.locator('.entete').boundingBox();
+    expect(entete?.height).toBeLessThan(90);
+  });
+}
