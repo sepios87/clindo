@@ -1,5 +1,6 @@
 ---
 import { pretPourLigne, site } from '~/data/site';
+import { sansBase, versionEssai } from '~/lib/adresse';
 import { decrirePage } from '~/lib/donnees-structurees';
 
 interface Props {
@@ -12,10 +13,10 @@ interface Props {
 }
 
 const { description, indexable, nom, titre } = Astro.props;
-const chemin = Astro.url.pathname;
+const chemin = sansBase(Astro.url.pathname);
 const canonique = new URL(chemin, site.url).href;
 const partage = new URL('/partage.jpg', site.url).href;
-const robots = indexable && pretPourLigne ? 'index, follow, max-image-preview:large' : 'noindex';
+const robots = indexable && pretPourLigne && !versionEssai ? 'index, follow, max-image-preview:large' : 'noindex';
 ---
 
 <title>{titre}</title>

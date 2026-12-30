@@ -2,6 +2,7 @@
 import Icone from '~/components/commun/Icone.astro';
 import { navigation } from '~/data/navigation';
 import { zone } from '~/data/site';
+import { sansBase } from '~/lib/adresse';
 
 import Logo from './Logo.astro';
 
@@ -9,7 +10,7 @@ interface Props {
   avecRappel: boolean;
 }
 
-const page = Astro.url.pathname;
+const page = sansBase(Astro.url.pathname);
 /** Les pages sans formulaire renvoient à celui de l'accueil. */
 const { avecRappel } = Astro.props;
 const lienRappel = avecRappel ? '#rappel' : '/#rappel';

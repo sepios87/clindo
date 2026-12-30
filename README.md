@@ -11,6 +11,10 @@ npm run dev
 
 Le site s'ouvre sur <http://localhost:4321>.
 
+## Version d'essai
+
+Chaque envoi sur `main` publie le site sur https://sepios87.github.io/clindo/ (`.github/workflows/publier.yml`). Le formulaire n'y envoie rien, et les moteurs de recherche l'ignorent.
+
 ## Avant la mise en ligne
 
 1. Remplir [`src/data/site.ts`](./src/data/site.ts) : ville, adresse du site, e-mail, mentions légales, prix de départ. `npm run lancement` liste ce qui manque. Tant qu'il manque une information, chaque page demande aux moteurs de recherche de ne pas l'afficher (`noindex`).

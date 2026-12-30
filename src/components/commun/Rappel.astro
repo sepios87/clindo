@@ -1,6 +1,7 @@
 ---
 /** « On en parle ? » : le visiteur laisse son numéro, et rien d'autre. */
 import { zoneEnClair } from '~/data/site';
+import { versionEssai } from '~/lib/adresse';
 
 interface Props {
   /** Numéro affiché dans le champ quand il est vide. */
@@ -40,6 +41,9 @@ const moments = [
         <h3 class="titre titre--bloc" id="rappel-formulaire">
           Où peut-on vous joindre ?
         </h3>
+        {versionEssai && (
+          <p class="rappel__memo">Version d'essai du site : ce formulaire n'envoie rien pour l'instant.</p>
+        )}
         <p class="rappel__memo" data-memo hidden></p>
         <div class="champ">
           <label class="champ__nom" for="prenom">
