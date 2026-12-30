@@ -1,0 +1,57 @@
+---
+/** Structure commune à toutes les pages. */
+import '~/styles/main.scss';
+import police from '@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url';
+
+import Confort from '~/components/socle/Confort.astro';
+import Entete from '~/components/socle/Entete.astro';
+import ImagePrioritaire from '~/components/socle/ImagePrioritaire.astro';
+import Pied from '~/components/socle/Pied.astro';
+import Seo from '~/components/socle/Seo.astro';
+
+interface Props {
+  /** Faux si la page n'a pas de formulaire de rappel. */
+  avecRappel?: boolean;
+  description: string;
+  /** Grande image du haut de page, à charger en tout premier. */
+  image?: { readonly nom: string; readonly tailles: string };
+  indexable?: boolean;
+  nom: string;
+  titre: string;
+}
+
+const { avecRappel = true, description, image, indexable = true, nom, titre } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {image !== undefined && <ImagePrioritaire {...image} />}
+    <meta name="theme-color" content="#12372A" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <Seo titre={titre} description={description} nom={nom} indexable={indexable} />
+    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/icone-180.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script is:inline src="/confort.js"></script>
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">
+      Aller au contenu
+    </a>
+    <Entete avecRappel={avecRappel} />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Pied />
+    <Confort />
+    <script>
+      import '~/scripts/page';
+    </script>
+  </body>
+</html>

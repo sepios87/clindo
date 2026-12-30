@@ -1,0 +1,235 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+  /** Préfixe des identifiants SVG, pour réutiliser la scène dans une même page. */
+  cle?: string;
+}
+
+const { classe, cle = 'maison-nuit' } = Astro.props;
+const planche = await chargerPlanche('maison-nuit');
+---
+
+<svg viewBox="13 23 1510 986" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <svg x="13" y="23" width="1510" height="986" viewBox="4 4 1510 986" preserveAspectRatio="none">
+    <image data-image width="1642" height="1276" />
+  </svg>
+  <g style="transform-origin:275px 215px;animation:hvent 7s 0s ease-in-out infinite">
+    <svg x="109" y="21" width="322" height="244" viewBox="4 996 322 244" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:1388px 290px;animation:hvent 6s -2s ease-in-out infinite">
+    <svg x="1282" y="97" width="210" height="198" viewBox="629 996 210 198" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:1294px 880px;animation:hvent 5.5s -1s ease-in-out infinite">
+    <svg x="1158" y="603" width="291" height="205" viewBox="332 996 291 205" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:1078px 590px;animation:htige 6s 0s ease-in-out infinite">
+    <svg x="1026" y="469" width="102" height="123" viewBox="845 996 102 123" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:768px 626px;animation:htige 4.5s -1s ease-in-out infinite">
+    <svg x="724" y="560" width="89" height="70" viewBox="1206 996 89 70" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:1200px 180px;animation:htige 5s -2s ease-in-out infinite">
+    <svg x="1167" y="159" width="63" height="101" viewBox="953 996 63 101" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:588px 480px;animation:hhoche 4.2s 0s ease-in-out infinite">
+    <svg x="523" y="405" width="101" height="84" viewBox="1099 996 101 84" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:582px 539px;animation:htape 3.4s 0s ease-in-out infinite">
+    <svg x="577" y="527" width="35" height="26" viewBox="4 1246 35 26" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:836px 484px;animation:hhoche 5s -1.4s ease-in-out infinite">
+    <svg x="800" y="413" width="71" height="85" viewBox="1022 996 71 85" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:903px 512px;animation:hrit 1.9s 0s ease-in-out infinite">
+    <svg x="873" y="459" width="75" height="63" viewBox="1301 996 75 63" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:1093px 224px;animation:hhoche 4.6s -2s ease-in-out infinite">
+    <svg x="1079" y="177" width="54" height="60" viewBox="1382 996 54 60" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:940px 708px;animation:hsouffle 3.2s 0s ease-in-out infinite">
+    <svg x="889" y="656" width="104" height="58" viewBox="1442 996 104 58" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <g style="transform-origin:914px 676px;animation:hhoche 3.8s -1s ease-in-out infinite">
+    <svg x="893" y="629" width="48" height="51" viewBox="1552 996 48 51" preserveAspectRatio="none">
+      <image data-image width="1642" height="1276" />
+    </svg>
+  </g>
+  <path
+    d="M1146.0 268c-4.5 -5.4 4.5 -9 0 -15.3s4.5 -9 0 -14.4"
+    fill="none"
+    stroke="#FFE3B0"
+    stroke-width="2.34"
+    stroke-linecap="round"
+    style="animation:hfumee 2.8s 0s ease-out infinite;opacity:0"
+  />
+  <path
+    d="M1152.3 268c-4.5 -5.4 4.5 -9 0 -15.3s4.5 -9 0 -14.4"
+    fill="none"
+    stroke="#FFE3B0"
+    stroke-width="2.34"
+    stroke-linecap="round"
+    style="animation:hfumee 2.8s 0.7s ease-out infinite;opacity:0"
+  />
+  <path
+    d="M1158.6 268c-4.5 -5.4 4.5 -9 0 -15.3s4.5 -9 0 -14.4"
+    fill="none"
+    stroke="#FFE3B0"
+    stroke-width="2.34"
+    stroke-linecap="round"
+    style="animation:hfumee 2.8s 1.4s ease-out infinite;opacity:0"
+  />
+  <radialGradient id={`${cle}-a-maison-nuit-h1`}>
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="994"
+    cy="450"
+    r="95"
+    fill={`url(#${cle}-a-maison-nuit-h1)`}
+    style="animation:hlueur 4s ease-in-out infinite"
+  />
+  <radialGradient id={`${cle}-a-maison-nuit-h2`}>
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="314"
+    cy="408"
+    r="70"
+    fill={`url(#${cle}-a-maison-nuit-h2)`}
+    style="animation:hlueur 5s ease-in-out infinite"
+  />
+  <radialGradient id={`${cle}-a-maison-nuit-h3`}>
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="451"
+    cy="735"
+    r="45"
+    fill={`url(#${cle}-a-maison-nuit-h3)`}
+    style="animation:hlueur 6s ease-in-out infinite"
+  />
+  <radialGradient id={`${cle}-a-maison-nuit-h4`}>
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.5" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="683"
+    cy="195"
+    r="60"
+    fill={`url(#${cle}-a-maison-nuit-h4)`}
+    style="animation:hlueur 7s ease-in-out infinite"
+  />
+  <circle
+    cx="130"
+    cy="760"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 2s 0s ease-in-out infinite,hvent 5s ease-in-out infinite;transform-origin:220px 690px"
+  />
+  <circle
+    cx="210"
+    cy="830"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 3s 0.37s ease-in-out infinite,hvent 6s ease-in-out infinite;transform-origin:300px 760px"
+  />
+  <circle
+    cx="330"
+    cy="840"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 4s 0.74s ease-in-out infinite,hvent 7s ease-in-out infinite;transform-origin:420px 770px"
+  />
+  <circle
+    cx="860"
+    cy="900"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 2s 1.11s ease-in-out infinite,hvent 8s ease-in-out infinite;transform-origin:950px 830px"
+  />
+  <circle
+    cx="960"
+    cy="930"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 3s 1.48s ease-in-out infinite,hvent 5s ease-in-out infinite;transform-origin:1050px 860px"
+  />
+  <circle
+    cx="1130"
+    cy="900"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 4s 1.85s ease-in-out infinite,hvent 6s ease-in-out infinite;transform-origin:1220px 830px"
+  />
+  <circle
+    cx="1210"
+    cy="700"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 2s 2.22s ease-in-out infinite,hvent 7s ease-in-out infinite;transform-origin:1300px 630px"
+  />
+  <circle
+    cx="1380"
+    cy="840"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 3s 2.59s ease-in-out infinite,hvent 8s ease-in-out infinite;transform-origin:1470px 770px"
+  />
+  <circle
+    cx="1440"
+    cy="700"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 4s 2.96s ease-in-out infinite,hvent 5s ease-in-out infinite;transform-origin:1530px 630px"
+  />
+  <circle
+    cx="1480"
+    cy="560"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 2s 3.33s ease-in-out infinite,hvent 6s ease-in-out infinite;transform-origin:1570px 490px"
+  />
+  <circle
+    cx="80"
+    cy="640"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 3s 3.7s ease-in-out infinite,hvent 7s ease-in-out infinite;transform-origin:170px 570px"
+  />
+  <circle
+    cx="720"
+    cy="930"
+    r="3.2"
+    fill="#FFD27A"
+    style="animation:hlueur 4s 4.07s ease-in-out infinite,hvent 8s ease-in-out infinite;transform-origin:810px 860px"
+  />
+</svg>

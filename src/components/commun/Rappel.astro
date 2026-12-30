@@ -1,0 +1,112 @@
+---
+/** « On en parle ? » : le visiteur laisse son numéro, et rien d'autre. */
+interface Props {
+  /** Numéro affiché dans le champ quand il est vide. */
+  exemple?: string;
+}
+
+const { exemple = '06 12 34 56 78' } = Astro.props;
+const moments = [
+  ['matin', 'Matin'],
+  ['apres-midi', 'Après-midi'],
+  ['soir', 'Fin de journée'],
+] as const;
+---
+
+<section class="panneau panneau--foret rappel" id="rappel" aria-labelledby="rappel-titre">
+  <div class="conteneur duo">
+    <div class="pile">
+      <h2 class="titre titre--section" id="rappel-titre">
+        On en parle ?<br />
+        On vous rappelle.
+      </h2>
+      <p class="chapo">
+        Laissez votre numéro : l'échange est gratuit, par téléphone ou par SMS, sans mots compliqués et sans engagement.
+        Pour vous, un parent, un conjoint ou un patient.
+      </p>
+      <slot />
+    </div>
+    <formulaire-rappel class="rappel__carte" data-envoye="false">
+      <form class="rappel__formulaire" action="/api/rappel" method="post" aria-labelledby="rappel-formulaire">
+        <h3 class="titre titre--bloc" id="rappel-formulaire">
+          Où peut-on vous joindre ?
+        </h3>
+        <p class="rappel__memo" data-memo hidden></p>
+        <div class="champ">
+          <label class="champ__nom" for="prenom">
+            Votre prénom <span class="texte-doux">(facultatif)</span>
+          </label>
+          <input class="champ__saisie" id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60" />
+        </div>
+        <div class="champ">
+          <label class="champ__nom" for="telephone">
+            Votre numéro de téléphone
+          </label>
+          <input
+            class="champ__saisie"
+            id="telephone"
+            name="telephone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            maxlength="25"
+            placeholder={exemple}
+            aria-describedby="telephone-erreur"
+            required
+          />
+          <p class="champ__erreur" id="telephone-erreur" role="alert" data-erreur-telephone></p>
+        </div>
+        <fieldset class="champ">
+          <legend class="champ__nom">Comment vous répondre</legend>
+          <div class="champ__options">
+            <label class="pastille">
+              <input class="pastille__case" type="radio" name="reponse" value="appel" checked />
+              Par téléphone
+            </label>
+            <label class="pastille">
+              <input class="pastille__case" type="radio" name="reponse" value="sms" />
+              Par SMS
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="champ">
+          <legend class="champ__nom">Le meilleur moment</legend>
+          <div class="champ__options">
+            {moments.map(([valeur, texte], rang) => (
+              <label class="pastille">
+                <input class="pastille__case" type="radio" name="moment" value={valeur} checked={rang === 0} />
+                {texte}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="rappel__piege" aria-hidden="true">
+          <label for="site-web">Ne pas remplir</label>
+          <input id="site-web" name="site-web" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="bouton bouton--foret bouton--large" type="submit">
+          Contactez-moi, c'est gratuit
+        </button>
+        <p class="champ__erreur" role="alert" data-erreur-envoi></p>
+        <p class="rappel__note">
+          Votre numéro sert seulement à vous répondre. <a href="/confidentialite/">Voir ce qu'on en fait</a>
+        </p>
+      </form>
+      <div class="rappel__confirmation" data-confirmation>
+        <h3 class="titre titre--bloc" tabindex="-1">
+          C'est noté !
+        </h3>
+        <p class="chapo" role="status" data-merci>
+          Merci. On vous répond très vite.
+        </p>
+        <button class="puce" type="button" data-corriger>
+          Changer le numéro ou le moment
+        </button>
+      </div>
+    </formulaire-rappel>
+  </div>
+</section>
+
+<script>
+  import '~/scripts/formulaire-rappel';
+</script>

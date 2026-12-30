@@ -1,0 +1,46 @@
+---
+import SceneNuit from '~/art/SceneNuit.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { situations } from '~/data/handicap';
+
+const fixes = ['casserole', 'parent-appel', 'parent-bouton'] as const;
+const TAILLES = '(width < 60em) 90vw, 600px';
+---
+
+<section class="panneau situations" id="parents" aria-labelledby="parents-titre">
+  <selecteur-scene class="conteneur duo situations__corps" data-etat="0">
+    <div class="pile">
+      <h2 class="titre titre--section" id="parents-titre">
+        Pour vos parents : <span class="insecable">tout-en-un</span>, rien à apprendre
+      </h2>
+      <p class="chapo">
+        Pas un écran de plus. La maison fait les bons gestes au bon moment, et vous êtes rassuré sans les surveiller.
+      </p>
+    </div>
+    <div class="situations__choix pile">
+      <div class="situations__liste" role="group" aria-label="Choisir une situation">
+        {situations.map(({ texte, titre }, rang) => (
+          <button class="situations__bouton" type="button" aria-pressed={rang === 0} data-choix={rang} data-montre="">
+            <strong class="situations__titre">{titre}</strong>
+            <span>{texte}</span>
+          </button>
+        ))}
+      </div>
+      <p>On décide avec eux de ce qui est partagé, et avec qui. Sans caméra si personne n'en veut.</p>
+    </div>
+    <div class="scene scene--pile situations__scene">
+      <div class="scene__vue" role="img" aria-label={situations[0].alt} data-vue="0" data-actif="true" data-scene>
+        <SceneNuit classe="scene__dessin" />
+      </div>
+      {fixes.map((nom, rang) => (
+        <div class="scene__vue" data-vue={rang + 1} data-actif="false">
+          <SceneAnimee nom={nom} alt={situations[rang + 1]?.alt ?? ''} tailles={TAILLES} />
+        </div>
+      ))}
+    </div>
+  </selecteur-scene>
+</section>
+
+<script>
+  import '~/scripts/selecteur-scene';
+</script>

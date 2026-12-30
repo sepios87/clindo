@@ -1,0 +1,147 @@
+@use '../abstracts/outils' as *;
+
+/* Grille des bienfaits : une colonne, puis deux grandes cartes au-dessus de trois petites. */
+.bienfaits {
+  display: grid;
+  gap: rem(18);
+
+  @include a-partir(tablette) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  &__grande {
+    display: grid;
+
+    @include a-partir(tablette) {
+      grid-column: span 3;
+    }
+  }
+
+  &__petite {
+    display: grid;
+
+    @include a-partir(tablette) {
+      grid-column: span 3;
+
+      &:last-child {
+        grid-column: 2 / span 4;
+      }
+    }
+
+    @include a-partir(ordinateur) {
+      &,
+      &:last-child {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--couleur-brume);
+  border-radius: var(--rayon-carte);
+
+  &__texte {
+    @include colonne(rem(14));
+
+    padding: fluide(22, 36) fluide(20, 36) rem(22);
+  }
+
+  &__etat {
+    display: flex;
+    gap: rem(10);
+    align-items: center;
+    font-weight: 600;
+    line-height: 1.35;
+
+    &::before {
+      flex-shrink: 0;
+      width: rem(12);
+      height: rem(12);
+      content: '';
+      background: var(--couleur-safran);
+      border-radius: var(--rayon-rond);
+      transition: background-color 0.6s;
+    }
+  }
+
+  [data-etat='1'] &__etat::before {
+    background: var(--couleur-feuille);
+  }
+
+  &__scene {
+    flex: 1;
+    min-height: rem(260);
+    margin-top: auto;
+
+    @include a-partir(ordinateur) {
+      min-height: rem(300);
+    }
+  }
+
+  &__scene--piece {
+    flex: none;
+    min-height: 0;
+  }
+
+  &__dessin {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Libellés d'un bouton à deux états : un seul est affiché. */
+.libelle {
+  &--1,
+  [data-etat='1'] &--0 {
+    display: none;
+  }
+
+  [data-etat='1'] &--1 {
+    display: inline;
+  }
+}
+
+/* Grande carte cliquable, avec une illustration. */
+.carte-lien {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(14);
+  padding: fluide(22, 40);
+  background: var(--couleur-brume);
+  border-radius: var(--rayon-carte);
+  transition: background-color var(--duree-moyenne);
+
+  &--sauge {
+    background: var(--couleur-sauge);
+  }
+
+  &__scene {
+    transition: scale 0.7s var(--courbe-douce);
+  }
+
+  &:hover &__scene {
+    scale: 1.045;
+  }
+
+  /* Le lien couvre toute la carte, mais son nom reste court pour les lecteurs d'écran. */
+  &__lien {
+    align-self: flex-start;
+    padding-block: rem(8);
+    margin-top: auto;
+    font-weight: 600;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      border-radius: inherit;
+    }
+  }
+}

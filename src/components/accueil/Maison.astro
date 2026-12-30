@@ -1,0 +1,93 @@
+---
+/** Haut de l'accueil : la maison vue en coupe, ses points à toucher, le jour et la nuit. */
+import MaisonJour from '~/art/MaisonJour.astro';
+import MaisonNuit from '~/art/MaisonNuit.astro';
+import MaisonVivante from '~/art/MaisonVivante.astro';
+import Icone from '~/components/commun/Icone.astro';
+import Illustration from '~/components/commun/Illustration.astro';
+import { reperes } from '~/data/accueil';
+import { TAILLES } from '~/lib/illustrations';
+import { enStyle } from '~/lib/style';
+
+const DROITE = 55;
+const position = (x: number, y: number, rang: number): string =>
+  enStyle({ '--delai': `${(rang * 0.4).toFixed(1)}s`, '--x': `${String(x)}%`, '--y': `${String(y)}%` });
+---
+
+<maison-interactive class="panneau maison" data-moment="jour">
+  <section class="maison__contenu" aria-labelledby="accueil-titre">
+    <div class="maison__intro">
+      <h1 class="titre titre--page maison__element" id="accueil-titre">
+        Et si votre maison vous donnait un coup de main ?
+      </h1>
+      <p class="chapo maison__element">Nous installons la domotique chez vous pour vous simplifier la vie.</p>
+      <div class="actions actions--centrees maison__element">
+        <a class="bouton bouton--safran" href="#rappel">
+          Être rappelé gratuitement
+        </a>
+        <a class="bouton" href="#journee">
+          Trouver mes idées
+        </a>
+      </div>
+    </div>
+    <div class="maison__vue" data-scene>
+      <div class="maison__zoom">
+        <div class="maison__calque" data-calque="nuit" data-actif="false" data-differe>
+          <MaisonNuit classe="maison__dessin" />
+        </div>
+        <div class="maison__calque" data-calque="jour" data-actif="true">
+          <Illustration
+            nom="maison-jour"
+            alt="Une maison vue en coupe. Au salon, une femme en fauteuil roulant discute avec la grand-mère et sa fille ; le père prépare le café."
+            tailles={TAILLES.maison}
+            prioritaire
+          />
+          <MaisonJour classe="maison__dessin" />
+        </div>
+        <MaisonVivante classe="maison__vie" actifs={['jour']} />
+        <div class="maison__reperes" role="group" aria-label="Toucher un point de la maison pour voir ce qu'elle fait">
+          {reperes.map(({ nom, x, y }, rang) => (
+            <button
+              class="maison__repere"
+              type="button"
+              aria-label={nom}
+              aria-pressed="false"
+              data-repere={rang}
+              style={position(x, y, rang)}
+            />
+          ))}
+        </div>
+      </div>
+      <div class="maison__bulles" aria-live="polite">
+        {reperes.map(({ jour, nom, nuit, x, y }, rang) => (
+          <div
+            class:list={['maison__bulle', { 'maison__bulle--gauche': x > DROITE }]}
+            data-vue={rang}
+            data-actif="false"
+            style={position(x, y, rang)}
+          >
+            <p class="maison__bulle-titre">{nom}</p>
+            <p class="maison__texte--jour">{jour}</p>
+            <p class="maison__texte--nuit">{nuit}</p>
+            <button class="maison__suivant" type="button" data-suivant>
+              Idée suivante
+              <Icone nom="fleche" />
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="segments maison__moments" role="group" aria-label="Voir la maison le jour ou la nuit">
+      <button class="segments__bouton" type="button" aria-pressed="true" data-moment-choix="jour">
+        Le jour
+      </button>
+      <button class="segments__bouton" type="button" aria-pressed="false" data-moment-choix="nuit">
+        La nuit
+      </button>
+    </div>
+  </section>
+</maison-interactive>
+
+<script>
+  import '~/scripts/maison-interactive';
+</script>

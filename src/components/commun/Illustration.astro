@@ -1,0 +1,41 @@
+---
+/** Image optimisée : AVIF puis WebP, à la bonne taille pour chaque écran. */
+import { Picture } from 'astro:assets';
+
+import { illustration, reglerImage } from '~/lib/illustrations';
+
+interface Props {
+  /** Description de l'image. Vide si elle n'apporte rien de plus que le texte voisin. */
+  alt: string;
+  calque?: string | undefined;
+  classe?: string | undefined;
+  nom: string;
+  /** Vrai pour l'image principale du haut de page : elle se charge en premier. */
+  prioritaire?: boolean | undefined;
+  /** Place occupée à l'écran, pour que le navigateur choisisse le bon fichier. */
+  tailles: string;
+  visible?: boolean | undefined;
+}
+
+const { alt, calque, classe, nom, prioritaire = false, tailles, visible } = Astro.props;
+const image = illustration(nom);
+---
+
+<Picture
+  src={image}
+  alt={alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  {...reglerImage(image, prioritaire)}
+  sizes={tailles}
+  layout="none"
+  loading={prioritaire ? 'eager' : 'lazy'}
+  fetchpriority={prioritaire ? 'high' : 'auto'}
+  decoding={prioritaire ? 'sync' : 'async'}
+  class="illustration__image"
+  pictureAttributes={{
+    class: ['illustration', classe].filter(Boolean).join(' '),
+    'data-actif': visible === undefined ? undefined : String(visible),
+    'data-calque': calque,
+  }}
+/>

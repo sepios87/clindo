@@ -1,0 +1,58 @@
+/* Panneau « Confort de lecture » : taille du texte, contraste, animations. */
+@use '../abstracts/outils' as *;
+
+.confort {
+  position: fixed;
+  inset: auto var(--marge-panneau) var(--marge-panneau) auto;
+  width: min(100% - 2 * var(--marge-panneau), #{rem(420)});
+  max-height: calc(100dvh - 2 * var(--marge-panneau));
+  padding: rem(24);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--couleur-texte);
+  background: var(--couleur-blanc);
+  border: 2px solid var(--couleur-foret);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+  opacity: 0;
+  translate: 0 rem(24);
+  transition:
+    opacity var(--duree-courte),
+    translate var(--duree-moyenne) var(--courbe-douce),
+    overlay var(--duree-moyenne) allow-discrete,
+    display var(--duree-moyenne) allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 rem(24);
+    }
+  }
+
+  &__formulaire {
+    @include colonne(rem(20));
+  }
+
+  &__ouvrir {
+    display: grid;
+    place-items: center;
+    width: rem(52);
+    height: rem(52);
+    padding: 0;
+    background: var(--couleur-brume);
+    border: 0;
+    border-radius: var(--rayon-rond);
+    transition: background-color var(--duree-courte);
+
+    &:hover {
+      background: var(--couleur-sauge);
+    }
+
+    @include sans-script {
+      display: none;
+    }
+  }
+}

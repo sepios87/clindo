@@ -1,0 +1,49 @@
+---
+import Objets from '~/components/commun/Objets.astro';
+import Ouverture from '~/components/commun/Ouverture.astro';
+import Rappel from '~/components/commun/Rappel.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import Capteurs from '~/components/installation/Capteurs.astro';
+import Clarte from '~/components/installation/Clarte.astro';
+import Etapes from '~/components/installation/Etapes.astro';
+import { aVille, site } from '~/data/site';
+import Gabarit from '~/layouts/Gabarit.astro';
+import { TAILLES } from '~/lib/illustrations';
+
+const nom = "L'installation";
+---
+
+<Gabarit
+  titre={`Installation domotique${aVille} : les étapes, sans gros travaux | ${site.nom}`}
+  description="Comment se passe une installation domotique, de l'appel gratuit aux réglages. Volets, lampes et appareils non connectés compris."
+  nom={nom}
+  image={{ nom: 'arrivee-installatrice', tailles: TAILLES.ouverture }}
+>
+  <Ouverture
+    nom={nom}
+    titre="Votre maison reste la même. En plus serviable."
+    scene="arrivee-installatrice"
+    alt="Une installatrice arrive chez un papa et sa petite fille, mallette à la main"
+  >
+    <p class="chapo">
+      Pas besoin d'une maison neuve ni d'un grand chantier. Voici comment se passe une installation domotique{aVille},
+      du premier appel au jour où vous n'y pensez plus.
+    </p>
+    <a class="bouton bouton--safran" href="#rappel">
+      Être rappelé gratuitement
+    </a>
+  </Ouverture>
+  <Etapes />
+  <Objets lien={{ href: '#capteurs', texte: 'Voir tous les capteurs' }} />
+  <Capteurs />
+  <Clarte />
+  <div class="section--sous-panneau"></div>
+  <Rappel>
+    <SceneAnimee
+      nom="appel-bureau"
+      alt="Un couple au téléphone dans son bureau, un bébé dans les bras"
+      classe="scene--moyenne scene--flottante"
+      tailles="(width < 60em) 88vw, 500px"
+    />
+  </Rappel>
+</Gabarit>

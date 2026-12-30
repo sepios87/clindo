@@ -1,0 +1,66 @@
+---
+import CapteurChute from '~/art/CapteurChute.astro';
+import CapteurCo2 from '~/art/CapteurCo2.astro';
+import CapteurConsommation from '~/art/CapteurConsommation.astro';
+import CapteurFuite from '~/art/CapteurFuite.astro';
+import CapteurFumee from '~/art/CapteurFumee.astro';
+import CapteurLit from '~/art/CapteurLit.astro';
+import CapteurLuminosite from '~/art/CapteurLuminosite.astro';
+import CapteurMonoxyde from '~/art/CapteurMonoxyde.astro';
+import CapteurMouvement from '~/art/CapteurMouvement.astro';
+import CapteurOuverture from '~/art/CapteurOuverture.astro';
+import CapteurPresence from '~/art/CapteurPresence.astro';
+import CapteurTemperature from '~/art/CapteurTemperature.astro';
+import { capteurs, filtresCapteurs } from '~/data/installation';
+
+const liste = [
+  { Dessin: CapteurMouvement, ...capteurs.mouvement },
+  { Dessin: CapteurPresence, ...capteurs.presence },
+  { Dessin: CapteurOuverture, ...capteurs.ouverture },
+  { Dessin: CapteurTemperature, ...capteurs.temperature },
+  { Dessin: CapteurCo2, ...capteurs.co2 },
+  { Dessin: CapteurFumee, ...capteurs.fumee },
+  { Dessin: CapteurMonoxyde, ...capteurs.monoxyde },
+  { Dessin: CapteurFuite, ...capteurs.fuite },
+  { Dessin: CapteurLuminosite, ...capteurs.luminosite },
+  { Dessin: CapteurConsommation, ...capteurs.consommation },
+  { Dessin: CapteurLit, ...capteurs.lit },
+  { Dessin: CapteurChute, ...capteurs.chute },
+];
+---
+
+<section class="conteneur section section--avant-panneau" id="capteurs" aria-labelledby="capteurs-titre">
+  <div class="duo duo--entete">
+    <h2 class="titre titre--section" id="capteurs-titre">
+      Des capteurs qui donnent des idées
+    </h2>
+    <p class="chapo texte-doux">
+      Petits et presque tous sans fil. Chacun remarque une chose, et la maison réagit. Que cherchez-vous ?
+    </p>
+  </div>
+  <filtre-capteurs class="capteurs">
+    <div class="puces" role="group" aria-label="Filtrer les capteurs">
+      {filtresCapteurs.map(({ id, nom }, rang) => (
+        <button class="puce" type="button" aria-pressed={rang === 0} data-filtre={id}>
+          {nom}
+        </button>
+      ))}
+    </div>
+    <p class="visuellement-masque" role="status" data-compte></p>
+    <ul class="capteurs__liste" role="list" data-scene>
+      {liste.map(({ besoins, Dessin, nom, texte }) => (
+        <li class="capteurs__capteur" data-besoins={besoins.join(' ')}>
+          <Dessin classe="capteurs__dessin" />
+          <div class="capteurs__texte">
+            <h3 class="capteurs__nom">{nom}</h3>
+            <p class="capteurs__role">{texte}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </filtre-capteurs>
+</section>
+
+<script>
+  import '~/scripts/filtre-capteurs';
+</script>

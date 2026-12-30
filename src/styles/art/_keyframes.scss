@@ -1,0 +1,1359 @@
+// Animations des scènes illustrées. Elles s'arrêtent hors de l'écran (voir base/_mouvement.scss).
+
+@keyframes ailes {
+  0% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  5.5% {
+    transform: scaleY(-0.75);
+    animation-timing-function: ease-in-out;
+  }
+
+  11% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  16.5% {
+    transform: scaleY(-0.75);
+    animation-timing-function: ease-in-out;
+  }
+
+  22% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  27.5% {
+    transform: scaleY(-0.75);
+    animation-timing-function: ease-in-out;
+  }
+
+  33% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  38.5% {
+    transform: scaleY(-0.75);
+    animation-timing-function: ease-in-out;
+  }
+
+  44% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in-out;
+  }
+
+  49.5% {
+    transform: scaleY(-0.75);
+    animation-timing-function: ease-in-out;
+  }
+
+  55% {
+    transform: scaleY(0.8);
+    animation-timing-function: ease-in-out;
+  }
+
+  62% {
+    transform: scaleY(0.42);
+    animation-timing-function: ease-in-out;
+  }
+
+  80% {
+    transform: scaleY(0.34);
+    animation-timing-function: ease-in-out;
+  }
+
+  92% {
+    transform: scaleY(0.5);
+    animation-timing-function: ease-in-out;
+  }
+
+  100% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes alarme-v {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.55);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes allume {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Le cadenas s'ouvre : l'anse se soulève et pivote. */
+@keyframes anse {
+  0%,
+  12% {
+    transform: none;
+  }
+
+  28%,
+  100% {
+    transform: translateY(-14px) rotate(24deg);
+  }
+}
+
+@keyframes anse-b {
+  0%,
+  38%,
+  96%,
+  100% {
+    transform: none;
+  }
+
+  48%,
+  88% {
+    transform: translateY(-6px) rotate(26deg);
+  }
+}
+
+@keyframes appui {
+  0%,
+  8%,
+  26%,
+  100% {
+    transform: none;
+  }
+
+  14%,
+  20% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes balaie {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes batterie {
+  0%,
+  34%,
+  100% {
+    transform: none;
+  }
+
+  90% {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes brise {
+  from {
+    stroke-dashoffset: 510;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bulle {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  60% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes chute-g {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+
+  90% {
+    opacity: 1;
+    transform: translateY(112px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(116px);
+  }
+}
+
+/* Signal lumineux pour les personnes sourdes. Lent exprès : trois éclats par seconde peuvent provoquer un malaise. */
+@keyframes clignote {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+
+  45%,
+  65% {
+    opacity: 1;
+  }
+}
+
+@keyframes clin {
+  0%,
+  86%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  92% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes coeur-c {
+  0% {
+    stroke-dashoffset: 100;
+  }
+
+  55%,
+  80% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes coule {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+
+@keyframes coupe {
+  0%,
+  28%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+
+  34%,
+  90% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes courant {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes croix {
+  0%,
+  28%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  34%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes doigt {
+  0%,
+  100% {
+    transform: translateY(-10px);
+  }
+
+  14%,
+  20% {
+    transform: translateY(14px);
+  }
+
+  28% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes entre {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes envol {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.4);
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(14px, -70px) scale(1.1);
+  }
+}
+
+@keyframes feuille {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(-34px, 70px) rotate(150deg);
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(16px, 150px) rotate(330deg);
+  }
+}
+
+@keyframes fil-c {
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes file {
+  to {
+    stroke-dashoffset: -410;
+  }
+}
+
+@keyframes file2 {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes filer {
+  0%,
+  100% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes flamme {
+  0%,
+  100% {
+    transform: scale(1, 0.94);
+  }
+
+  50% {
+    transform: scale(0.94, 1.07);
+  }
+}
+
+@keyframes flaque {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes flotte {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes flotte2 {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes fum-i {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes fumee-g {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-60px, -300px) scale(2);
+  }
+}
+
+@keyframes glisse {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes haile {
+  50% {
+    transform: scaleX(0.25);
+  }
+}
+
+@keyframes hfile {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes hfumee {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  35% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes hhoche {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes hlueur {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ho {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.9);
+  }
+
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+@keyframes hrit {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  25% {
+    transform: rotate(1.5deg) translateY(-1.5px);
+  }
+
+  50% {
+    transform: rotate(-1deg);
+  }
+
+  75% {
+    transform: rotate(3deg) translateY(-1.5px);
+  }
+}
+
+@keyframes hsouffle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.008, 1.03);
+  }
+}
+
+@keyframes htape {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70% {
+    transform: rotate(-5deg);
+  }
+
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes htige {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes hvent {
+  0%,
+  100% {
+    transform: rotate(-0.9deg);
+  }
+
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+
+@keyframes hvole {
+  0% {
+    offset-distance: 0%;
+  }
+
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes jauge-c {
+  0%,
+  100% {
+    transform: scaleX(0.45);
+  }
+
+  50% {
+    transform: scaleX(1.5);
+  }
+}
+
+@keyframes jet {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes lever {
+  50% {
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes lueur-i {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes manche {
+  0%,
+  8%,
+  34%,
+  100% {
+    transform: none;
+  }
+
+  14%,
+  26% {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes marche {
+  from {
+    transform: translateX(260px);
+  }
+
+  to {
+    transform: translateX(-980px);
+  }
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+@keyframes note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 14px);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(26px, -90px);
+  }
+}
+
+@keyframes nuage {
+  50% {
+    transform: translateX(120px);
+  }
+}
+
+@keyframes nuee {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.6);
+  }
+
+  40% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.5);
+  }
+}
+
+@keyframes oclig {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes oeil {
+  0%,
+  20%,
+  100% {
+    transform: translateX(-13px);
+  }
+
+  30%,
+  80% {
+    transform: translateX(13px);
+  }
+}
+
+@keyframes ofr {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes ogoutte {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+@keyframes onde {
+  from {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes oonde {
+  from {
+    opacity: 0.95;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes otourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ovap {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  35% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes parle {
+  0%,
+  8%,
+  46%,
+  100% {
+    opacity: 0;
+  }
+
+  16%,
+  36% {
+    opacity: 1;
+  }
+}
+
+@keyframes pboit {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+
+  70%,
+  82% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes pfumee {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  35% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+
+@keyframes pgrignote {
+  0%,
+  45%,
+  100% {
+    transform: rotate(0);
+  }
+
+  65%,
+  78% {
+    transform: rotate(-16deg) translateY(-6px);
+  }
+}
+
+@keyframes phoche {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+
+  50% {
+    transform: rotate(2.6deg);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes porte {
+  0%,
+  100% {
+    transform: translateY(5px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  82% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes poussiere {
+  0%,
+  55% {
+    opacity: 0;
+  }
+
+  68%,
+  99% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ppas-a {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes ppas-b {
+  0%,
+  100% {
+    transform: rotate(9deg);
+  }
+
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes prespire {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(1.045);
+  }
+}
+
+@keyframes prit {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+
+  25% {
+    transform: rotate(1.6deg) translateY(-3px);
+  }
+
+  50% {
+    transform: rotate(-1deg);
+  }
+
+  75% {
+    transform: rotate(3.2deg) translateY(-3px);
+  }
+}
+
+@keyframes psalue {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+
+  50% {
+    transform: rotate(13deg);
+  }
+}
+
+@keyframes psalue-g {
+  0%,
+  100% {
+    transform: rotate(10deg);
+  }
+
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes psaute {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25%,
+  75% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes psouffle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.008, 1.025);
+  }
+}
+
+@keyframes ptape {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0);
+  }
+
+  65% {
+    transform: rotate(-5deg);
+  }
+
+  78% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes rayon-b {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scaleY(0.65);
+  }
+}
+
+@keyframes reflet {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+
+  72% {
+    opacity: 0.34;
+  }
+}
+
+@keyframes ride-c {
+  from {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes robinet {
+  0%,
+  8%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+
+  14%,
+  54% {
+    opacity: 1;
+  }
+}
+
+@keyframes robot-tourne {
+  0% {
+    transform: rotate(-16deg);
+  }
+
+  19% {
+    transform: rotate(-16deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  25% {
+    transform: rotate(-88deg);
+  }
+
+  42% {
+    transform: rotate(-88deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  48% {
+    transform: rotate(-168deg);
+  }
+
+  68% {
+    transform: rotate(-168deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  74% {
+    transform: rotate(-275deg);
+  }
+
+  94% {
+    transform: rotate(-275deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  100% {
+    transform: rotate(-376deg);
+  }
+}
+
+@keyframes robot-va {
+  0% {
+    transform: translate(560px, 815px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  19% {
+    transform: translate(655px, 800px);
+  }
+
+  25% {
+    transform: translate(655px, 800px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  42% {
+    transform: translate(660px, 726px);
+  }
+
+  48% {
+    transform: translate(660px, 726px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  68% {
+    transform: translate(545px, 713px);
+  }
+
+  74% {
+    transform: translate(545px, 713px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+
+  94% {
+    transform: translate(560px, 815px);
+  }
+
+  100% {
+    transform: translate(560px, 815px);
+  }
+}
+
+@keyframes rond {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes scint {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes signal {
+  0%,
+  8% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+
+  14%,
+  38% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -176;
+  }
+}
+
+@keyframes souffle2 {
+  to {
+    stroke-dashoffset: -86;
+  }
+}
+
+@keyframes tampon {
+  0%,
+  52% {
+    transform: scale(0);
+  }
+
+  60% {
+    transform: scale(1.2);
+  }
+
+  66%,
+  94% {
+    transform: none;
+  }
+
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes tasse {
+  0%,
+  8%,
+  26%,
+  100% {
+    transform: none;
+  }
+
+  14%,
+  20% {
+    transform: scale(1.04, 0.86);
+  }
+}
+
+@keyframes tombe {
+  from {
+    opacity: 0;
+    transform: translateY(-420px);
+  }
+}
+
+@keyframes tour {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes tour-a {
+  0%,
+  30%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  40%,
+  70% {
+    opacity: 1;
+  }
+}
+
+@keyframes tourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tourne-i {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes valide {
+  0%,
+  38%,
+  92%,
+  100% {
+    transform: scale(0);
+  }
+
+  46%,
+  86% {
+    transform: scale(1);
+  }
+}
+
+@keyframes vap {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  35% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+
+@keyframes vers-d {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  12%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+
+  48%,
+  88% {
+    opacity: 1;
+    transform: translateX(34px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+}
+
+@keyframes vers-g {
+  0% {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+
+  12%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+
+  48%,
+  88% {
+    opacity: 1;
+    transform: translateX(-14px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}

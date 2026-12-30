@@ -1,0 +1,66 @@
+/* Passage d'une page à l'autre, défilement doux, et respect des visiteurs qui préfèrent moins d'animations. */
+@use '../abstracts/outils' as *;
+
+@mixin animations-coupees {
+  scroll-behavior: auto;
+
+  *,
+  *::before,
+  *::after,
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    /* stylelint-disable declaration-no-important -- les scènes SVG portent leurs animations en ligne, seul !important peut les couper */
+    transition: none !important;
+    animation: none !important;
+    /* stylelint-enable declaration-no-important */
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  &[data-animations='non'] {
+    @include animations-coupees;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @include animations-coupees;
+  }
+}
+
+::view-transition-old(root) {
+  animation: page-sort 0.25s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-entre 0.5s var(--courbe-douce) both;
+}
+
+@keyframes page-sort {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes page-entre {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* Les animations d'une scène s'arrêtent quand elle n'est plus à l'écran, ou sur un calque caché. */
+[data-anime='false'],
+[data-calque][data-actif='false'] {
+  &,
+  * {
+    /* stylelint-disable-next-line declaration-no-important -- les scènes SVG portent leurs animations en ligne */
+    animation-play-state: paused !important;
+  }
+}

@@ -1,0 +1,37 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('capteurs');
+---
+
+<svg
+  viewBox="28 715 346 346"
+  width="108"
+  height="108"
+  style="flex:0 0 auto;width:108px;height:108px;font-family:inherit"
+  aria-hidden="true"
+  focusable="false"
+  class:list={[classe]}
+  {...planche}
+>
+  <svg x="28" y="715" width="346" height="346" viewBox="4 536 260 260" preserveAspectRatio="none">
+    <image data-image width="1125" height="800" />
+  </svg>
+  <radialGradient id="capteur-luminosite-cp-l">
+    <stop offset="0" stop-color="#FFC765" stop-opacity="0.85" />
+    <stop offset="1" stop-color="#FFC765" stop-opacity="0" />
+  </radialGradient>
+  <ellipse
+    cx="189"
+    cy="905"
+    rx="100"
+    ry="66"
+    fill="url(#capteur-luminosite-cp-l)"
+    style="animation:lueur-i 4s 0s ease-in-out infinite"
+  />
+</svg>

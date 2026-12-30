@@ -1,0 +1,2497 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+  /** Calques visibles au premier rendu. */
+  actifs?: readonly string[];
+}
+
+const { classe, actifs = [] } = Astro.props;
+const planche = await chargerPlanche('scene-journee');
+---
+
+<svg
+  viewBox="0 0 1200 1000"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  class:list={[classe]}
+  {...planche}
+>
+  <defs>
+    <radialGradient id="scene-journee-hc">
+      <stop offset="0" stop-color="#FFC861" stop-opacity="0.95" />
+      <stop offset="0.45" stop-color="#FFB847" stop-opacity="0.38" />
+      <stop offset="1" stop-color="#FFB847" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="scene-journee-hc2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC861" stop-opacity="0" />
+      <stop offset="0.48" stop-color="#FFC861" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#FFC861" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="scene-journee-hr">
+      <stop offset="0" stop-color="#E4572E" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#E4572E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="scene-journee-gv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C5B47" />
+      <stop offset="1" stop-color="#1B4433" />
+    </linearGradient>
+    <linearGradient id="scene-journee-gb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3B075" />
+      <stop offset="1" stop-color="#CD9556" />
+    </linearGradient>
+    <linearGradient id="scene-journee-gm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF5EC" />
+      <stop offset="1" stop-color="#E6DACA" />
+    </linearGradient>
+    <linearGradient id="scene-journee-gr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDE96" stop-opacity="0.62" />
+      <stop offset="1" stop-color="#FFDE96" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scene-journee-gf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6C27A" />
+      <stop offset="1" stop-color="#F7E3C0" />
+    </linearGradient>
+    <linearGradient id="scene-journee-gs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55" />
+    </linearGradient>
+    <clipPath id="scene-journee-c-e">
+      <rect x="130" y="110" width="340" height="722" />
+    </clipPath>
+    <clipPath id="scene-journee-c-t">
+      <rect x="0" y="0" width="118" height="196" rx="14" />
+    </clipPath>
+    <clipPath id="scene-journee-c-f">
+      <rect x="2060" y="84" width="560" height="330" />
+    </clipPath>
+  </defs>
+  <g style="transform:var(--w-cam);transition:transform var(--w-dur) cubic-bezier(0.45,0.05,0.2,1)">
+    <rect x="-9000" y="-7000" width="25000" height="9000" style="fill:var(--w-ciel);transition:fill 1.6s" />
+    <rect
+      x="-9000"
+      y="-2200"
+      width="25000"
+      height="3200"
+      fill="url(#scene-journee-gs)"
+      style="opacity:var(--w-clair);transition:opacity 1.6s"
+    />
+    <g style="transform:var(--w-sol-g);transition:transform 2s cubic-bezier(0.4,0,0.3,1)">
+      <circle cx="3300" cy="0" r="640" fill="url(#scene-journee-hc)" />
+      <circle cx="3300" cy="0" r="190" fill="#FFF0C4" />
+    </g>
+    <g style="transform:var(--w-lune-g);transition:transform 2s cubic-bezier(0.4,0,0.3,1)">
+      <path d="M3300-190a190 190 0 1 0 180 258 154 154 0 0 1-180-258Z" fill="#FFF1C9" />
+    </g>
+    <g fill="#FFF6DC" style="opacity:var(--w-noir);transition:opacity 1.6s">
+      <circle cx="-1500" cy="-500" r="12" style="animation:scint 2s 0s ease-in-out infinite" />
+      <circle cx="233" cy="-1117" r="17" style="animation:scint 3s 0.3s ease-in-out infinite" />
+      <circle cx="1966" cy="-1734" r="22" style="animation:scint 4s 0.6s ease-in-out infinite" />
+      <circle cx="3699" cy="-651" r="12" style="animation:scint 2s 0.9s ease-in-out infinite" />
+      <circle cx="5432" cy="-1268" r="17" style="animation:scint 3s 1.2s ease-in-out infinite" />
+      <circle cx="7165" cy="-1885" r="22" style="animation:scint 4s 1.5s ease-in-out infinite" />
+      <circle cx="-502" cy="-802" r="12" style="animation:scint 2s 1.8s ease-in-out infinite" />
+      <circle cx="1231" cy="-1419" r="17" style="animation:scint 3s 2.1s ease-in-out infinite" />
+      <circle cx="2964" cy="-2036" r="22" style="animation:scint 4s 2.4s ease-in-out infinite" />
+      <circle cx="4697" cy="-953" r="12" style="animation:scint 2s 2.7s ease-in-out infinite" />
+      <circle cx="6430" cy="-1570" r="17" style="animation:scint 3s 3s ease-in-out infinite" />
+      <circle cx="-1237" cy="-2187" r="22" style="animation:scint 4s 3.3s ease-in-out infinite" />
+      <circle cx="496" cy="-1104" r="12" style="animation:scint 2s 3.6s ease-in-out infinite" />
+      <circle cx="2229" cy="-1721" r="17" style="animation:scint 3s 3.9s ease-in-out infinite" />
+      <circle cx="3962" cy="-638" r="22" style="animation:scint 4s 4.2s ease-in-out infinite" />
+      <circle cx="5695" cy="-1255" r="12" style="animation:scint 2s 4.5s ease-in-out infinite" />
+      <circle cx="7428" cy="-1872" r="17" style="animation:scint 3s 4.8s ease-in-out infinite" />
+      <circle cx="-239" cy="-789" r="22" style="animation:scint 4s 5.1s ease-in-out infinite" />
+      <circle cx="1494" cy="-1406" r="12" style="animation:scint 2s 5.4s ease-in-out infinite" />
+      <circle cx="3227" cy="-2023" r="17" style="animation:scint 3s 5.7s ease-in-out infinite" />
+      <circle cx="4960" cy="-940" r="22" style="animation:scint 4s 6s ease-in-out infinite" />
+      <circle cx="6693" cy="-1557" r="12" style="animation:scint 2s 6.3s ease-in-out infinite" />
+      <circle cx="-974" cy="-2174" r="17" style="animation:scint 3s 6.6s ease-in-out infinite" />
+      <circle cx="759" cy="-1091" r="22" style="animation:scint 4s 6.9s ease-in-out infinite" />
+      <circle cx="2492" cy="-1708" r="12" style="animation:scint 2s 7.2s ease-in-out infinite" />
+      <circle cx="4225" cy="-625" r="17" style="animation:scint 3s 7.5s ease-in-out infinite" />
+    </g>
+    <g fill="#FFFFFF" style="opacity:var(--w-nuages);transition:opacity 1.6s">
+      <path
+        d="M-300-1250a110 110 0 0 1 200-70 150 150 0 0 1 280 40 95 95 0 0 1 20 190h-480a90 90 0 0 1-20-160Z"
+        style="animation:nuage 26s ease-in-out infinite"
+      />
+      <path
+        d="M5200-1650a110 110 0 0 1 200-70 150 150 0 0 1 280 40 95 95 0 0 1 20 190h-480a90 90 0 0 1-20-160Z"
+        style="animation:nuage 32s ease-in-out infinite"
+      />
+    </g>
+    <g style="fill:var(--w-colline);transition:fill 1.6s">
+      <ellipse cx="-600" cy="1000" rx="3000" ry="760" />
+      <ellipse cx="7600" cy="1050" rx="3400" ry="900" />
+      <ellipse cx="3300" cy="1100" rx="3600" ry="620" />
+    </g>
+    <svg x="-1500" y="5" width="1021.5" height="900" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <svg x="-2300" y="205" width="794.5" height="700" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <svg x="6750" y="-75" width="1112.3" height="980" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <svg x="7750" y="145" width="862.6" height="760" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <svg x="-3300" y="45" width="976.1" height="860" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <svg x="8800" y="5" width="1021.5" height="900" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <rect x="-9000" y="880" width="25000" height="3000" style="fill:var(--w-herbe);transition:fill 1.6s" />
+    <rect x="-1000" y="905" width="1000" height="70" rx="20" fill="#E8DDCC" />
+    <svg x="-420" y="560" width="226" height="347" viewBox="3194 2782 172 261" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <circle cx="-60" cy="900" r="70" fill="#5E8B4A" />
+    <circle cx="-150" cy="900" r="48" fill="#7AA35A" />
+    <circle cx="6700" cy="900" r="80" fill="#5E8B4A" />
+    <circle cx="6810" cy="900" r="54" fill="#7AA35A" />
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="colis" data-actif={actifs.includes('colis')}>
+      <g style="animation:tombe 1s cubic-bezier(0.3,1.4,0.5,1) both">
+        <svg x="-690" y="720" width="232" height="188" viewBox="1047 3225 252 205" preserveAspectRatio="none">
+          <image data-image width="4096" height="3583" />
+        </svg>
+      </g>
+      <circle cx="-250" cy="540" r="40" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+      <path
+        d="M-266 540l12 14.4 20.8 -26.4"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+    <rect x="-40" y="905" width="6700" height="80" fill="#D9CBB8" />
+    <clipPath id="scene-journee-r0">
+      <rect x="0" y="0" width="1290" height="944" />
+    </clipPath>
+    <g clip-path="url(#scene-journee-r0)">
+      <svg x="0" y="0" width="1290" height="1024" viewBox="4 4 1290 1024" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <clipPath id="scene-journee-r1290">
+      <rect x="1290" y="0" width="1420" height="944" />
+    </clipPath>
+    <g clip-path="url(#scene-journee-r1290)">
+      <svg x="1290" y="0" width="1420" height="1024" viewBox="1300 4 1420 1024" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <clipPath id="scene-journee-r2710">
+      <rect x="2710" y="0" width="1500" height="944" />
+    </clipPath>
+    <g clip-path="url(#scene-journee-r2710)">
+      <svg x="2710" y="-80" width="1500" height="1024" viewBox="4 1034 1500 1024" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <clipPath id="scene-journee-r4210">
+      <rect x="4210" y="0" width="960" height="944" />
+    </clipPath>
+    <g clip-path="url(#scene-journee-r4210)">
+      <svg x="4210" y="0" width="960" height="1024" viewBox="1510 1034 960 1024" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <clipPath id="scene-journee-r5170">
+      <rect x="5170" y="0" width="1450" height="944" />
+    </clipPath>
+    <g clip-path="url(#scene-journee-r5170)">
+      <svg x="5170" y="0" width="1450" height="1024" viewBox="2476 1034 1450 1024" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <rect x="104" y="84" width="392" height="750" rx="8" fill="#FBF6EE" />
+    <g clip-path="url(#scene-journee-c-e)">
+      <rect x="130" y="110" width="340" height="722" style="fill:var(--w-ciel);transition:fill 1.6s" />
+      <rect x="130" y="110" width="340" height="722" fill="url(#scene-journee-gs)" />
+      <ellipse cx="200" cy="800" rx="330" ry="220" style="fill:var(--w-colline);transition:fill 1.6s" />
+      <svg x="290" y="360" width="350" height="310" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <path d="M130 832V720h340v112Z" fill="#A9C08A" />
+      <path d="M230 832l50-112h50l60 112Z" fill="#EFE5D6" />
+    </g>
+    <g style="transform-origin:130px 470px;transform:var(--w-porte);transition:transform 1.3s cubic-bezier(0.4,0,0.3,1)">
+      <rect x="130" y="110" width="340" height="722" rx="4" fill="url(#scene-journee-gv)" />
+      <rect x="158" y="140" width="284" height="664" rx="10" fill="none" stroke="#3C6A55" stroke-width="5" />
+      <rect x="330" y="190" width="70" height="330" rx="10" fill="#DCE9D2" />
+      <path d="M330 440l70-90v40l-70 90Z" fill="#FFFFFF" opacity="0.6" />
+      <rect x="404" y="556" width="46" height="100" rx="20" fill="#16211C" />
+      <rect x="360" y="596" width="76" height="17" rx="8" fill="#EDE6DA" />
+      <circle cx="427" cy="580" r="8" style="fill:var(--w-led);transition:fill 0.5s" />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="ouverte" data-actif={actifs.includes('ouverte')}>
+      <path d="M130 832h340l170 112H60Z" fill="#FFE2A0" opacity="0.55" />
+    </g>
+    <rect x="536" y="270" width="120" height="176" rx="20" fill="#FFFFFF" stroke="#D9CFC0" stroke-width="4" />
+    <rect x="550" y="284" width="92" height="118" rx="10" fill="#28503F" />
+    <circle cx="596" cy="425" r="10" fill="#F2A33A" />
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="sonnette" data-actif={actifs.includes('sonnette')}>
+      <circle
+        cx="596"
+        cy="358"
+        r="90"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:596px 358px;animation:onde 2.4s 0s ease-out infinite"
+      />
+      <circle
+        cx="596"
+        cy="358"
+        r="90"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:596px 358px;animation:onde 2.4s 0.8s ease-out infinite"
+      />
+      <circle
+        cx="596"
+        cy="358"
+        r="90"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:596px 358px;animation:onde 2.4s 1.6s ease-out infinite"
+      />
+      <rect x="500" y="170" width="250" height="330" rx="30" fill="#FFFFFF" stroke="#12372A" stroke-width="8" />
+      <clipPath id="scene-journee-c-v">
+        <rect x="520" y="190" width="210" height="240" rx="16" />
+      </clipPath>
+      <g clip-path="url(#scene-journee-c-v)">
+        <rect x="520" y="190" width="210" height="240" fill="#BFD9DD" />
+        <ellipse cx="620" cy="450" rx="180" ry="90" fill="#8FB07A" />
+        <svg
+          x="520"
+          y="215"
+          width="300"
+          height="517"
+          viewBox="1106 0 346 596"
+          preserveAspectRatio="none"
+          overflow="visible"
+        >
+          <g>
+            <svg x="1136" y="30" width="286" height="562" viewBox="1465 2064 286 562" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+            <g style="transform-origin:1252px 213px;animation:prit 2.4s 0s ease-in-out infinite">
+              <svg x="1146" y="35" width="215" height="188" viewBox="1305 3225 215 188" preserveAspectRatio="none">
+                <image data-image width="4096" height="3583" />
+              </svg>
+            </g>
+            <g style="transform-origin:1328px 250px;animation:psalue 0.8s 0s ease-in-out infinite">
+              <svg x="1306" y="139" width="111" height="139" viewBox="3860 3225 111 139" preserveAspectRatio="none">
+                <image data-image width="4096" height="3583" />
+              </svg>
+            </g>
+          </g>
+        </svg>
+      </g>
+      <circle cx="596" cy="464" r="16" fill="#2F6B52" />
+      <circle cx="654" cy="464" r="16" fill="#F2A33A" />
+    </g>
+    <circle cx="596" cy="560" r="56" fill="#FFFFFF" stroke="#D9CFC0" stroke-width="4" />
+    <circle
+      cx="596"
+      cy="560"
+      r="43"
+      fill="none"
+      stroke="#F2A33A"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-dasharray="180 300"
+      style="transform-origin:596px 560px;transform:rotate(140deg)"
+    />
+    <text x="596" y="571" text-anchor="middle" font-size="31" font-weight="600" fill="#12372A" data-texte="deg">
+      20°
+    </text>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="deverrou" data-actif={actifs.includes('deverrou')}>
+      <g style="animation:pulse 2s ease-in-out infinite;transform-origin:300px 420px">
+        <circle cx="300" cy="420" r="104" fill="#FFFFFF" />
+        <g transform="translate(36 67) scale(0.86)">
+          <g style="transform-origin:334px 410px;animation:anse 4s ease-in-out infinite">
+            <path d="M266 410v-26a34 34 0 0 1 68 0v26" fill="none" stroke="#12372A" stroke-width="13" />
+          </g>
+          <rect x="250" y="406" width="100" height="74" rx="14" fill="#2F6B52" />
+          <circle cx="300" cy="440" r="10" fill="#FFFFFF" />
+        </g>
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="verrou" data-actif={actifs.includes('verrou')}>
+      <g style="animation:pulse 2s ease-in-out infinite;transform-origin:300px 420px">
+        <circle cx="300" cy="420" r="96" fill="#FFFFFF" />
+        <path d="M266 410v-26a34 34 0 0 1 68 0v26" fill="none" stroke="#12372A" stroke-width="13" />
+        <rect x="250" y="406" width="100" height="74" rx="14" fill="#F2A33A" />
+        <circle cx="300" cy="440" r="10" fill="#12372A" />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="aide-c" data-actif={actifs.includes('aide-c')}>
+      <g style="animation:pulse 2s ease-in-out infinite;transform-origin:610px 200px">
+        <svg x="540" y="110" width="170" height="144" viewBox="1885 3225 195 166" preserveAspectRatio="none">
+          <image data-image width="4096" height="3583" />
+        </svg>
+      </g>
+    </g>
+    <g
+      style="transform:var(--s-e-papa-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="e-papa"
+      data-actif={actifs.includes('e-papa')}
+    >
+      <ellipse cx="880" cy="908" rx="121.176" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="711.7"
+        y="272.8"
+        width="336.6"
+        height="641.92"
+        viewBox="480 35 495 944"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="510" y="65" width="435" height="910" viewBox="4 2064 340 712" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:742px 264px;animation:phoche 3.8s 0s ease-in-out infinite">
+            <svg x="655" y="72" width="146" height="203" viewBox="2522 3225 114 159" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:862px 400px;animation:psalue 0.95s 0s ease-in-out infinite">
+            <svg x="830" y="199" width="106" height="235" viewBox="1526 3225 83 184" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-e-fille-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="e-fille"
+      data-actif={actifs.includes('e-fille')}
+    >
+      <ellipse cx="610" cy="911" rx="103.306" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="466.52"
+        y="524.68"
+        width="286.96"
+        height="393.04"
+        viewBox="44 14 422 578"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g style="transform-origin:255px 588px;animation:psaute 0.62s ease-in-out infinite">
+          <g style="transform-origin:275px 398px;animation:ppas-b 0.62s 0s ease-in-out infinite">
+            <ellipse cx="272" cy="400" rx="38" ry="34" fill="#EFE0CB" />
+            <svg x="238" y="361" width="194" height="143" viewBox="1225 3440 152 112" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:245px 392px;animation:ppas-a 0.62s 0s ease-in-out infinite">
+            <ellipse cx="245" cy="392" rx="46" ry="34" fill="#EFE0CB" />
+            <svg x="78" y="363" width="215" height="212" viewBox="2086 3225 168 166" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <svg x="74" y="44" width="362" height="544" viewBox="733 2782 283 425" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:222px 236px;animation:phoche 1.24s 0s ease-in-out infinite">
+            <svg x="133" y="48" width="250" height="199" viewBox="2765 3225 195 156" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-e-mamie-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="e-mamie"
+      data-actif={actifs.includes('e-mamie')}
+    >
+      <ellipse cx="880" cy="908" rx="91.066" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="753.52"
+        y="372.76"
+        width="252.96"
+        height="541.96"
+        viewBox="30 105 372 797"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="60" y="135" width="312" height="763" viewBox="626 2064 244 597" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:232px 332px;animation:phoche 4.2s 0s ease-in-out infinite">
+            <svg x="135" y="140" width="169" height="207" viewBox="2260 3225 132 162" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:106px 412px;animation:psalue-g 1.05s 0s ease-in-out infinite">
+            <svg x="65" y="256" width="83" height="192" viewBox="3507 3225 65 150" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-e-maman-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="e-maman"
+      data-actif={actifs.includes('e-maman')}
+    >
+      <ellipse cx="900" cy="926" rx="120.931" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="732.04"
+        y="488"
+        width="335.92"
+        height="444.72"
+        viewBox="32 200 494 654"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="62" y="230" width="434" height="620" viewBox="2484 2064 339 485" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:252px 392px;animation:phoche 4.2s 0s ease-in-out infinite">
+            <svg x="147" y="236" width="225" height="177" viewBox="183 3440 176 138" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:204px 512px;animation:ptape 3.2s 0s ease-in-out infinite">
+            <svg x="198" y="486" width="75" height="48" viewBox="2596 3440 59 38" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <path d="M900 0v70" stroke="#1B4433" stroke-width="8" />
+    <path d="M820 130a80 68 0 0 1 160 0Z" fill="url(#scene-journee-gm)" stroke="#D9CBB8" stroke-width="3" />
+    <clipPath id="scene-journee-f-s">
+      <rect x="1420" y="120" width="420" height="310" />
+    </clipPath>
+    <rect x="1400" y="100" width="460" height="354" rx="8" fill="#1B4433" />
+    <g clip-path="url(#scene-journee-f-s)">
+      <rect x="1420" y="120" width="420" height="310" style="fill:var(--w-ciel);transition:fill 1.6s" />
+      <rect
+        x="1420"
+        y="120"
+        width="420"
+        height="310"
+        fill="url(#scene-journee-gs)"
+        style="opacity:var(--w-clair);transition:opacity 1.6s"
+      />
+      <g style="transform:var(--w-sol);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+        <circle cx="1630" cy="244" r="44" fill="#FFF3CF" />
+        <circle cx="1630" cy="244" r="120" fill="url(#scene-journee-hc)" />
+      </g>
+      <g style="transform:var(--w-lune);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+        <path d="M1680.4 169.6a44 44 0 1 0 42 60 36 36 0 0 1-42-60Z" fill="#FFF1C9" />
+      </g>
+      <g fill="#FFF6DC" style="opacity:var(--w-noir);transition:opacity 1.6s">
+        <circle cx="1470.4" cy="182" r="5" style="animation:scint 2s 0s ease-in-out infinite" />
+        <circle cx="1546" cy="231.6" r="4" style="animation:scint 3s 0.4s ease-in-out infinite" />
+        <circle cx="1520.8" cy="151" r="3" style="animation:scint 4s 0.8s ease-in-out infinite" />
+        <circle cx="1777" cy="163.4" r="4" style="animation:scint 2s 1.2s ease-in-out infinite" />
+        <circle cx="1798" cy="262.6" r="5" style="animation:scint 3s 1.6s ease-in-out infinite" />
+        <circle cx="1596.4" cy="188.2" r="3" style="animation:scint 4s 2s ease-in-out infinite" />
+      </g>
+      <ellipse cx="1504" cy="467.2" rx="260.4" ry="111.6" style="fill:var(--w-colline);transition:fill 1.6s" />
+      <svg x="1630" y="231.6" width="223.2" height="198.4" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <rect
+        x="1420"
+        y="120"
+        width="420"
+        height="310"
+        fill="#0C2A30"
+        style="opacity:var(--w-dehors);transition:opacity 1.6s"
+      />
+      <g style="transform:var(--w-volet-s);transition:transform 1.6s cubic-bezier(0.4,0,0.3,1)">
+        <rect x="1420" y="120" width="420" height="310" fill="#28503F" />
+        <rect x="1420" y="120" width="420" height="24.182" rx="4" fill="#376450" />
+        <rect x="1420" y="148.182" width="420" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="1420" y="176.364" width="420" height="24.182" rx="4" fill="#376450" />
+        <rect x="1420" y="204.545" width="420" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="1420" y="232.727" width="420" height="24.182" rx="4" fill="#376450" />
+        <rect x="1420" y="260.909" width="420" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="1420" y="289.091" width="420" height="24.182" rx="4" fill="#376450" />
+        <rect x="1420" y="317.273" width="420" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="1420" y="345.455" width="420" height="24.182" rx="4" fill="#376450" />
+        <rect x="1420" y="373.636" width="420" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="1420" y="401.818" width="420" height="24.182" rx="4" fill="#376450" />
+        <rect x="1420" y="418" width="420" height="12" fill="#1B4433" />
+      </g>
+    </g>
+    <rect x="1623" y="120" width="14" height="310" fill="url(#scene-journee-gv)" />
+    <rect x="1414" y="114" width="432" height="322" rx="4" fill="none" stroke="#28503F" stroke-width="14" />
+    <rect x="1392" y="62" width="476" height="50" rx="10" fill="url(#scene-journee-gv)" />
+    <rect x="1386" y="446" width="488" height="20" rx="8" fill="#FBF6EE" />
+    <g style="transform-origin:2050px 62px;transform:var(--w-ecran);transition:transform 1.3s cubic-bezier(0.4,0,0.3,1)">
+      <rect x="2044" y="70" width="592" height="358" rx="8" fill="#16211C" />
+      <g clip-path="url(#scene-journee-c-f)">
+        <rect x="2060" y="84" width="560" height="330" fill="url(#scene-journee-gf)" />
+        <circle cx="2360" cy="250" r="66" fill="#FFF3CF" style="animation:lever 9s ease-in-out infinite" />
+        <path d="M2060 414V330q90-90 190-10t170-40 200 60v74Z" fill="#6E9A7F" />
+        <path d="M2060 414v-50q140-60 270 0t290-20v70Z" fill="#2F6B52" />
+        <g style="animation:nuage 9s ease-in-out infinite">
+          <path
+            d="M2150 190q24-26 48 0 24-26 48 0"
+            fill="none"
+            stroke="#12372A"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M2250 150q16-18 32 0 16-18 32 0"
+            fill="none"
+            stroke="#12372A"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+        </g>
+      </g>
+    </g>
+    <rect x="2036" y="48" width="608" height="30" rx="14" fill="#FBF6EE" stroke="#D9CBB8" stroke-width="3" />
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="ray-s" data-actif={actifs.includes('ray-s')}>
+      <path d="M1420 430h420l330 500h-560Z" fill="url(#scene-journee-gr)" />
+    </g>
+    <path
+      d="M1500 912V560C1500 380 1700 380 1700 500"
+      fill="none"
+      stroke="#28503F"
+      stroke-width="13"
+      stroke-linecap="round"
+    />
+    <ellipse cx="1500" cy="912" rx="62" ry="13" fill="#1B4433" />
+    <path d="M1622 580a78 86 0 0 1 156 0Z" fill="url(#scene-journee-gm)" stroke="#D9CBB8" stroke-width="3" />
+    <svg x="2590" y="630" width="92" height="103" viewBox="2264 3440 106 85" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="boire" data-actif={actifs.includes('boire')}>
+      <svg x="2476" y="608" width="96" height="126" viewBox="3744 3225 110 144" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <path
+        d="M2524 470c-26 34-40 52-40 72a40 40 0 0 0 80 0c0-20-14-38-40-72Z"
+        fill="#8FC1C9"
+        stroke="#FFFFFF"
+        stroke-width="7"
+        style="animation:flotte2 2.6s ease-in-out infinite"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="vent" data-actif={actifs.includes('vent')}>
+      <g transform="translate(2262 560)">
+        <ellipse cy="352" rx="100" ry="13" fill="#5A4630" opacity="0.16" />
+        <rect x="-8" y="100" width="16" height="240" rx="8" fill="#28503F" />
+        <ellipse cy="340" rx="78" ry="16" fill="#28503F" />
+        <circle r="104" fill="#FFFFFF" opacity="0.55" />
+        <g fill="#3C6A55" style="animation:tourne 0.9s linear infinite">
+          <path d="M0 0C-52-20-52-84-6-90 34-88 26-34 0 0Z" />
+          <path d="M0 0C-52-20-52-84-6-90 34-88 26-34 0 0Z" transform="rotate(120)" />
+          <path d="M0 0C-52-20-52-84-6-90 34-88 26-34 0 0Z" transform="rotate(240)" />
+        </g>
+        <g fill="none" stroke="#28503F">
+          <circle r="104" stroke-width="10" />
+          <circle r="72" stroke-width="4" />
+          <circle r="42" stroke-width="4" />
+        </g>
+        <circle r="18" fill="#F2A33A" />
+        <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="150 260">
+          <path d="M-130-50q-60-26-120 0t-120 0" style="animation:file 1.8s linear infinite" />
+          <path d="M-130 10q-60-26-120 0t-120 0" style="animation:file 1.8s 0.4s linear infinite" />
+          <path d="M-130 70q-60-26-120 0t-120 0" style="animation:file 1.8s 0.8s linear infinite" />
+        </g>
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="livre" data-actif={actifs.includes('livre')}>
+      <svg x="2440" y="616" width="150" height="123" viewBox="2966 3225 189 155" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <g style="animation:note 3s 0s ease-out infinite">
+        <path d="M2470 570v-46l30-8v46" fill="none" stroke="#F2A33A" stroke-width="7" stroke-linejoin="round" />
+        <ellipse cx="2461" cy="572" rx="12" ry="9" fill="#F2A33A" />
+        <ellipse cx="2491" cy="564" rx="12" ry="9" fill="#F2A33A" />
+      </g>
+      <g style="animation:note 3s 1s ease-out infinite">
+        <path d="M2516 570v-46l30-8v46" fill="none" stroke="#F2A33A" stroke-width="7" stroke-linejoin="round" />
+        <ellipse cx="2507" cy="572" rx="12" ry="9" fill="#F2A33A" />
+        <ellipse cx="2537" cy="564" rx="12" ry="9" fill="#F2A33A" />
+      </g>
+      <g style="animation:note 3s 2s ease-out infinite">
+        <path d="M2562 570v-46l30-8v46" fill="none" stroke="#F2A33A" stroke-width="7" stroke-linejoin="round" />
+        <ellipse cx="2553" cy="572" rx="12" ry="9" fill="#F2A33A" />
+        <ellipse cx="2583" cy="564" rx="12" ry="9" fill="#F2A33A" />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="projo" data-actif={actifs.includes('projo')}>
+      <svg x="2450" y="648" width="150" height="81" viewBox="1857 3440 172 95" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="air" data-actif={actifs.includes('air')}>
+      <g style="animation:flotte2 4s ease-in-out infinite">
+        <rect x="2410" y="470" width="226" height="124" rx="28" fill="#FFFFFF" />
+        <text x="2523" y="522" text-anchor="middle" font-size="34" font-weight="600" fill="#12372A">
+          CO2 : bon
+        </text>
+        <rect x="2442" y="546" width="162" height="16" rx="8" fill="#D6DFD7" />
+        <rect x="2442" y="546" width="56" height="16" rx="8" fill="#2F6B52" />
+      </g>
+    </g>
+    <g
+      style="transform:var(--s-s-papa-t-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-papa-t"
+      data-actif={actifs.includes('s-papa-t')}
+    >
+      <ellipse cx="2380" cy="896" rx="99.144" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="2242.3"
+        y="260.8"
+        width="275.4"
+        height="641.92"
+        viewBox="25 35 405 944"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="55" y="65" width="345" height="910" viewBox="350 2064 270 712" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:230px 262px;animation:phoche 4.4s 0s ease-in-out infinite">
+            <svg x="142" y="72" width="149" height="201" viewBox="2642 3225 117 157" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:140px 430px;animation:pboit 5s 0s ease-in-out infinite">
+            <svg x="126" y="344" width="160" height="109" viewBox="2376 3440 125 85" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+            <path
+              d="M238 338c-8-9 8-16 0-27s8-16 0-26"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              style="animation:pfumee 2.8s 0s ease-out infinite;opacity:0"
+            />
+            <path
+              d="M251 338c-8-9 8-16 0-27s8-16 0-26"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              style="animation:pfumee 2.8s 0.7s ease-out infinite;opacity:0"
+            />
+            <path
+              d="M264 338c-8-9 8-16 0-27s8-16 0-26"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              style="animation:pfumee 2.8s 1.4s ease-out infinite;opacity:0"
+            />
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-fille-a-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-fille-a"
+      data-actif={actifs.includes('s-fille-a')}
+    >
+      <ellipse cx="1990" cy="908" rx="72.461" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1889.36"
+        y="531.2"
+        width="201.28"
+        height="383.52"
+        viewBox="630 32 296 564"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="660" y="62" width="236" height="530" viewBox="1022 2782 185 414" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:770px 254px;animation:prit 1.9s 0s ease-in-out infinite">
+            <svg x="665" y="67" width="227" height="198" viewBox="3161 3225 178 155" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-fille2-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-fille2"
+      data-actif={actifs.includes('s-fille2')}
+    >
+      <ellipse cx="2300" cy="908" rx="72.461" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="2199.36"
+        y="531.2"
+        width="201.28"
+        height="383.52"
+        viewBox="630 32 296 564"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="660" y="62" width="236" height="530" viewBox="1022 2782 185 414" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:770px 254px;animation:prit 1.9s 0s ease-in-out infinite">
+            <svg x="665" y="67" width="227" height="198" viewBox="3161 3225 178 155" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-papa-a-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-papa-a"
+      data-actif={actifs.includes('s-papa-a')}
+    >
+      <ellipse cx="2040" cy="908" rx="106.978" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1891.42"
+        y="395.2"
+        width="297.16"
+        height="519.52"
+        viewBox="1058 218 437 764"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="1088" y="248" width="377" height="730" viewBox="1164 2064 295 571" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:1275px 447px;animation:phoche 4s 0s ease-in-out infinite">
+            <svg x="1203" y="252" width="151" height="205" viewBox="2398 3225 118 160" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:1172px 588px;animation:pgrignote 3.4s 0s ease-in-out infinite">
+            <svg x="1152" y="495" width="141" height="110" viewBox="2148 3440 110 86" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-livre-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-livre"
+      data-actif={actifs.includes('s-livre')}
+    >
+      <ellipse cx="1960" cy="908" rx="87.638" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1838.28"
+        y="425.8"
+        width="243.44"
+        height="488.92"
+        viewBox="392 180 358 719"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="422" y="210" width="298" height="685" viewBox="1973 2064 233 536" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:572px 420px;animation:phoche 5s 0s ease-in-out infinite">
+            <svg x="477" y="214" width="165" height="215" viewBox="1750 3225 129 168" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-tel-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-tel"
+      data-actif={actifs.includes('s-tel')}
+    >
+      <ellipse cx="1960" cy="908" rx="80.294" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1848.48"
+        y="422.4"
+        width="223.04"
+        height="492.32"
+        viewBox="772 175 328 724"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="802" y="205" width="268" height="690" viewBox="1757 2064 210 540" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:935px 416px;animation:prit 4.4s 0s ease-in-out infinite">
+            <svg x="843" y="208" width="165" height="219" viewBox="1615 3225 129 171" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-maman-d-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-maman-d"
+      data-actif={actifs.includes('s-maman-d')}
+    >
+      <ellipse cx="2030" cy="926" rx="120.931" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1862.04"
+        y="488"
+        width="335.92"
+        height="444.72"
+        viewBox="1034 200 494 654"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="1064" y="230" width="434" height="620" viewBox="2829 2064 339 485" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:1250px 392px;animation:phoche 4.8s 0s ease-in-out infinite">
+            <svg x="1117" y="234" width="204" height="187" viewBox="3578 3225 160 146" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:1210px 515px;animation:ptape 3.6s 0s ease-in-out infinite">
+            <svg x="1204" y="492" width="73" height="44" viewBox="2661 3440 57 34" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-maman-g-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-maman-g"
+      data-actif={actifs.includes('s-maman-g')}
+    >
+      <ellipse cx="1690" cy="928" rx="120.931" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1522.04"
+        y="490"
+        width="335.92"
+        height="444.72"
+        viewBox="1034 200 494 654"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="1064" y="230" width="434" height="620" viewBox="2829 2064 339 485" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:1250px 392px;animation:phoche 4.8s 0s ease-in-out infinite">
+            <svg x="1117" y="234" width="204" height="187" viewBox="3578 3225 160 146" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:1210px 515px;animation:ptape 3.6s 0s ease-in-out infinite">
+            <svg x="1204" y="492" width="73" height="44" viewBox="2661 3440 57 34" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-chat-a-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-chat-a"
+      data-actif={actifs.includes('s-chat-a')}
+    >
+      <ellipse cx="1760" cy="924" rx="59.53" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="1677.32"
+        y="721.04"
+        width="165.36"
+        height="209.04"
+        viewBox="292 578 318 402"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="322" y="608" width="258" height="368" viewBox="3793 2782 154 220" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:490px 756px;animation:phoche 3.8s 0s ease-in-out infinite">
+            <svg x="398" y="613" width="179" height="154" viewBox="2035 3440 107 92" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:448px 948px;animation:ptape 2.8s 0s ease-in-out infinite">
+            <svg x="326" y="878" width="139" height="94" viewBox="2507 3440 83 56" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-s-chat-d-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="s-chat-d"
+      data-actif={actifs.includes('s-chat-d')}
+    >
+      <ellipse cx="2270" cy="932" rx="75.96" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="2164.5"
+        y="804.5"
+        width="211"
+        height="133.5"
+        viewBox="820 675 422 267"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g style="transform-origin:1031px 938px;animation:psouffle 3.6s ease-in-out infinite">
+          <svg x="850" y="705" width="362" height="233" viewBox="365 3440 208 134" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+        </g>
+      </svg>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="appel" data-actif={actifs.includes('appel')}>
+      <g style="animation:flotte2 4s ease-in-out infinite">
+        <rect x="2180" y="150" width="280" height="420" rx="42" fill="#16211C" />
+        <clipPath id="scene-journee-c-a">
+          <rect x="2196" y="166" width="248" height="388" rx="30" />
+        </clipPath>
+        <g clip-path="url(#scene-journee-c-a)">
+          <rect x="2196" y="166" width="248" height="388" fill="#C9D6CB" />
+          <svg
+            x="2184"
+            y="230"
+            width="330"
+            height="568"
+            viewBox="1106 0 346 596"
+            preserveAspectRatio="none"
+            overflow="visible"
+          >
+            <g>
+              <svg x="1136" y="30" width="286" height="562" viewBox="1465 2064 286 562" preserveAspectRatio="none">
+                <image data-image width="4096" height="3583" />
+              </svg>
+              <g style="transform-origin:1252px 213px;animation:prit 2.4s 0s ease-in-out infinite">
+                <svg x="1146" y="35" width="215" height="188" viewBox="1305 3225 215 188" preserveAspectRatio="none">
+                  <image data-image width="4096" height="3583" />
+                </svg>
+              </g>
+              <g style="transform-origin:1328px 250px;animation:psalue 0.8s 0s ease-in-out infinite">
+                <svg x="1306" y="139" width="111" height="139" viewBox="3860 3225 111 139" preserveAspectRatio="none">
+                  <image data-image width="4096" height="3583" />
+                </svg>
+              </g>
+            </g>
+          </svg>
+        </g>
+        <circle cx="2320" cy="514" r="26" fill="#F2A33A" />
+      </g>
+    </g>
+    <clipPath id="scene-journee-f-k">
+      <rect x="3300" y="60" width="290" height="240" />
+    </clipPath>
+    <rect x="3280" y="40" width="330" height="284" rx="8" fill="#1B4433" />
+    <g clip-path="url(#scene-journee-f-k)">
+      <rect x="3300" y="60" width="290" height="240" style="fill:var(--w-ciel);transition:fill 1.6s" />
+      <rect
+        x="3300"
+        y="60"
+        width="290"
+        height="240"
+        fill="url(#scene-journee-gs)"
+        style="opacity:var(--w-clair);transition:opacity 1.6s"
+      />
+      <g style="transform:var(--w-sol);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+        <circle cx="3445" cy="156" r="44" fill="#FFF3CF" />
+        <circle cx="3445" cy="156" r="120" fill="url(#scene-journee-hc)" />
+      </g>
+      <g style="transform:var(--w-lune);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+        <path d="M3479.8 98.4a44 44 0 1 0 42 60 36 36 0 0 1-42-60Z" fill="#FFF1C9" />
+      </g>
+      <g fill="#FFF6DC" style="opacity:var(--w-noir);transition:opacity 1.6s">
+        <circle cx="3334.8" cy="108" r="5" style="animation:scint 2s 0s ease-in-out infinite" />
+        <circle cx="3387" cy="146.4" r="4" style="animation:scint 3s 0.4s ease-in-out infinite" />
+        <circle cx="3369.6" cy="84" r="3" style="animation:scint 4s 0.8s ease-in-out infinite" />
+        <circle cx="3546.5" cy="93.6" r="4" style="animation:scint 2s 1.2s ease-in-out infinite" />
+        <circle cx="3561" cy="170.4" r="5" style="animation:scint 3s 1.6s ease-in-out infinite" />
+        <circle cx="3421.8" cy="112.8" r="3" style="animation:scint 4s 2s ease-in-out infinite" />
+      </g>
+      <ellipse cx="3358" cy="328.8" rx="179.8" ry="86.4" style="fill:var(--w-colline);transition:fill 1.6s" />
+      <svg x="3445" y="146.4" width="172.8" height="153.6" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <rect
+        x="3300"
+        y="60"
+        width="290"
+        height="240"
+        fill="#0C2A30"
+        style="opacity:var(--w-dehors);transition:opacity 1.6s"
+      />
+      <g style="transform:var(--w-volet-k);transition:transform 1.6s cubic-bezier(0.4,0,0.3,1)">
+        <rect x="3300" y="60" width="290" height="240" fill="#28503F" />
+        <rect x="3300" y="60" width="290" height="17.818" rx="4" fill="#376450" />
+        <rect x="3300" y="81.818" width="290" height="17.818" rx="4" fill="#3C6A55" />
+        <rect x="3300" y="103.636" width="290" height="17.818" rx="4" fill="#376450" />
+        <rect x="3300" y="125.455" width="290" height="17.818" rx="4" fill="#3C6A55" />
+        <rect x="3300" y="147.273" width="290" height="17.818" rx="4" fill="#376450" />
+        <rect x="3300" y="169.091" width="290" height="17.818" rx="4" fill="#3C6A55" />
+        <rect x="3300" y="190.909" width="290" height="17.818" rx="4" fill="#376450" />
+        <rect x="3300" y="212.727" width="290" height="17.818" rx="4" fill="#3C6A55" />
+        <rect x="3300" y="234.545" width="290" height="17.818" rx="4" fill="#376450" />
+        <rect x="3300" y="256.364" width="290" height="17.818" rx="4" fill="#3C6A55" />
+        <rect x="3300" y="278.182" width="290" height="17.818" rx="4" fill="#376450" />
+        <rect x="3300" y="288" width="290" height="12" fill="#1B4433" />
+      </g>
+    </g>
+    <rect x="3438" y="60" width="14" height="240" fill="url(#scene-journee-gv)" />
+    <rect x="3294" y="54" width="302" height="252" rx="4" fill="none" stroke="#28503F" stroke-width="14" />
+    <rect x="3272" y="2" width="346" height="50" rx="10" fill="url(#scene-journee-gv)" />
+    <rect x="3266" y="316" width="358" height="20" rx="8" fill="#FBF6EE" />
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="cafe" data-actif={actifs.includes('cafe')}>
+      <path
+        d="M2850 400v40"
+        stroke="#5A3A22"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-dasharray="10 6"
+        style="animation:file 0.8s linear infinite"
+      />
+      <path
+        d="M2846 330c-13.2 -15.4 13.2 -26.4 0 -44s13.2 -26.4 0 -44"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7.7"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0s ease-out infinite"
+      />
+      <path
+        d="M2865.8 330c-13.2 -15.4 13.2 -26.4 0 -44s13.2 -26.4 0 -44"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7.7"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0.6s ease-out infinite"
+      />
+      <path
+        d="M2885.6 330c-13.2 -15.4 13.2 -26.4 0 -44s13.2 -26.4 0 -44"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7.7"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 1.2s ease-out infinite"
+      />
+      <path
+        d="M2950 440h64v34a22 22 0 0 1-22 22h-20a22 22 0 0 1-22-22Z"
+        fill="#FFFFFF"
+        stroke="#D9CBB8"
+        stroke-width="3"
+      />
+      <path d="M3014 450h12a14 14 0 0 1 0 28h-13" fill="none" stroke="#FFFFFF" stroke-width="8" />
+      <ellipse cx="2982" cy="442" rx="29" ry="6" fill="#5A3A22" />
+      <path
+        d="M2966 424c-9.6 -11.2 9.6 -19.2 0 -32s9.6 -19.2 0 -32"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="5.6"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0s ease-out infinite"
+      />
+      <path
+        d="M2980.4 424c-9.6 -11.2 9.6 -19.2 0 -32s9.6 -19.2 0 -32"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="5.6"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0.6s ease-out infinite"
+      />
+      <path
+        d="M2994.8 424c-9.6 -11.2 9.6 -19.2 0 -32s9.6 -19.2 0 -32"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="5.6"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 1.2s ease-out infinite"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="linge" data-actif={actifs.includes('linge')}>
+      <g style="transform-origin:2862px 674px;animation:tourne 2.2s linear infinite">
+        <circle cx="2862" cy="674" r="62" fill="#A9CBD2" />
+        <path d="M2816 660q30-40 60 0t50 14a62 62 0 0 1-120 10Z" fill="#F2A33A" />
+        <path d="M2826 710q40-34 74 0a62 62 0 0 1-74 0Z" fill="#FFFFFF" />
+      </g>
+      <circle cx="2862" cy="674" r="64" fill="none" stroke="#16211C" stroke-width="5" />
+      <circle cx="3010" cy="560" r="40" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+      <path
+        d="M2994 560l12 14.4 20.8 -26.4"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="fuite" data-actif={actifs.includes('fuite')}>
+      <g style="transform-origin:2920px 845px;animation:flaque 2.4s ease-out both">
+        <path d="M2790 850c40-26 110-22 160-14s130-4 130 16-90 26-160 22-170 2-130-24Z" fill="#8FC1C9" />
+      </g>
+      <svg x="3040" y="740" width="130" height="115" viewBox="1509 3440 150 105" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <circle
+        cx="3090"
+        cy="776"
+        r="46"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:3090px 776px;animation:onde 2.4s 0s ease-out infinite"
+      />
+      <circle
+        cx="3090"
+        cy="776"
+        r="46"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:3090px 776px;animation:onde 2.4s 0.8s ease-out infinite"
+      />
+      <circle
+        cx="3090"
+        cy="776"
+        r="46"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:3090px 776px;animation:onde 2.4s 1.6s ease-out infinite"
+      />
+      <circle cx="3220" cy="730" r="40" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+      <path
+        d="M3204 730l12 14.4 20.8 -26.4"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="plaque" data-actif={actifs.includes('plaque')}>
+      <circle cx="3785" cy="480" r="150" fill="url(#scene-journee-hr)" />
+      <rect x="3700" y="484" width="170" height="8" rx="4" fill="#E4572E" />
+      <path
+        d="M3760 400c-15.6 -18.2 15.6 -31.2 0 -52s15.6 -31.2 0 -52"
+        fill="none"
+        stroke="#E9E4DB"
+        stroke-width="9.1"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0s ease-out infinite"
+      />
+      <path
+        d="M3783.4 400c-15.6 -18.2 15.6 -31.2 0 -52s15.6 -31.2 0 -52"
+        fill="none"
+        stroke="#E9E4DB"
+        stroke-width="9.1"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0.6s ease-out infinite"
+      />
+      <path
+        d="M3806.8 400c-15.6 -18.2 15.6 -31.2 0 -52s15.6 -31.2 0 -52"
+        fill="none"
+        stroke="#E9E4DB"
+        stroke-width="9.1"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 1.2s ease-out infinite"
+      />
+      <circle
+        cx="3785"
+        cy="250"
+        r="70"
+        fill="none"
+        stroke="#E4572E"
+        stroke-width="6"
+        style="transform-origin:3785px 250px;animation:onde 2.4s 0s ease-out infinite"
+      />
+      <circle
+        cx="3785"
+        cy="250"
+        r="70"
+        fill="none"
+        stroke="#E4572E"
+        stroke-width="6"
+        style="transform-origin:3785px 250px;animation:onde 2.4s 0.8s ease-out infinite"
+      />
+      <circle
+        cx="3785"
+        cy="250"
+        r="70"
+        fill="none"
+        stroke="#E4572E"
+        stroke-width="6"
+        style="transform-origin:3785px 250px;animation:onde 2.4s 1.6s ease-out infinite"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="solaire" data-actif={actifs.includes('solaire')}>
+      <g
+        fill="none"
+        stroke="#FFC861"
+        stroke-width="14"
+        stroke-linecap="round"
+        stroke-dasharray="6 34"
+        style="animation:file2 1.4s linear infinite"
+      >
+        <path d="M3900-90V20H5047v90" />
+      </g>
+    </g>
+    <svg x="4985" y="120" width="124" height="203" viewBox="3644 2782 143 230" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="solaire" data-actif={actifs.includes('solaire')}>
+      <circle cx="5047" cy="220" r="150" fill="url(#scene-journee-hc)" />
+      <path
+        d="M5030 110c-10.8 -12.6 10.8 -21.6 0 -36s10.8 -21.6 0 -36"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6.3"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0s ease-out infinite"
+      />
+      <path
+        d="M5046.2 110c-10.8 -12.6 10.8 -21.6 0 -36s10.8 -21.6 0 -36"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6.3"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0.6s ease-out infinite"
+      />
+      <path
+        d="M5062.4 110c-10.8 -12.6 10.8 -21.6 0 -36s10.8 -21.6 0 -36"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6.3"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 1.2s ease-out infinite"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="sdb" data-actif={actifs.includes('sdb')}>
+      <circle cx="4353" cy="490" r="330" fill="url(#scene-journee-hc)" />
+      <path
+        d="M4300 270c-18 -21 18 -36 0 -60s18 -36 0 -60"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="10.5"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0s ease-out infinite"
+      />
+      <path
+        d="M4327 270c-18 -21 18 -36 0 -60s18 -36 0 -60"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="10.5"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0.6s ease-out infinite"
+      />
+      <path
+        d="M4354 270c-18 -21 18 -36 0 -60s18 -36 0 -60"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="10.5"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 1.2s ease-out infinite"
+      />
+      <path
+        d="M4640 300c-12 -14 12 -24 0 -40s12 -24 0 -40"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0s ease-out infinite"
+      />
+      <path
+        d="M4658 300c-12 -14 12 -24 0 -40s12 -24 0 -40"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 0.6s ease-out infinite"
+      />
+      <path
+        d="M4676 300c-12 -14 12 -24 0 -40s12 -24 0 -40"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7"
+        stroke-linecap="round"
+        style="animation:vap 2.6s 1.2s ease-out infinite"
+      />
+    </g>
+    <clipPath id="scene-journee-f-c">
+      <rect x="5800" y="150" width="400" height="310" />
+    </clipPath>
+    <rect x="5780" y="130" width="440" height="354" rx="8" fill="#1B4433" />
+    <g clip-path="url(#scene-journee-f-c)">
+      <rect x="5800" y="150" width="400" height="310" style="fill:var(--w-ciel);transition:fill 1.6s" />
+      <rect
+        x="5800"
+        y="150"
+        width="400"
+        height="310"
+        fill="url(#scene-journee-gs)"
+        style="opacity:var(--w-clair);transition:opacity 1.6s"
+      />
+      <g style="transform:var(--w-sol);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+        <circle cx="6000" cy="274" r="44" fill="#FFF3CF" />
+        <circle cx="6000" cy="274" r="120" fill="url(#scene-journee-hc)" />
+      </g>
+      <g style="transform:var(--w-lune);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+        <path d="M6048 199.6a44 44 0 1 0 42 60 36 36 0 0 1-42-60Z" fill="#FFF1C9" />
+      </g>
+      <g fill="#FFF6DC" style="opacity:var(--w-noir);transition:opacity 1.6s">
+        <circle cx="5848" cy="212" r="5" style="animation:scint 2s 0s ease-in-out infinite" />
+        <circle cx="5920" cy="261.6" r="4" style="animation:scint 3s 0.4s ease-in-out infinite" />
+        <circle cx="5896" cy="181" r="3" style="animation:scint 4s 0.8s ease-in-out infinite" />
+        <circle cx="6140" cy="193.4" r="4" style="animation:scint 2s 1.2s ease-in-out infinite" />
+        <circle cx="6160" cy="292.6" r="5" style="animation:scint 3s 1.6s ease-in-out infinite" />
+        <circle cx="5968" cy="218.2" r="3" style="animation:scint 4s 2s ease-in-out infinite" />
+      </g>
+      <ellipse cx="5880" cy="497.2" rx="248" ry="111.6" style="fill:var(--w-colline);transition:fill 1.6s" />
+      <svg x="6000" y="261.6" width="223.2" height="198.4" viewBox="3372 2782 266 235" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <rect
+        x="5800"
+        y="150"
+        width="400"
+        height="310"
+        fill="#0C2A30"
+        style="opacity:var(--w-dehors);transition:opacity 1.6s"
+      />
+      <g style="transform:var(--w-volet-c);transition:transform 1.6s cubic-bezier(0.4,0,0.3,1)">
+        <rect x="5800" y="150" width="400" height="310" fill="#28503F" />
+        <rect x="5800" y="150" width="400" height="24.182" rx="4" fill="#376450" />
+        <rect x="5800" y="178.182" width="400" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="5800" y="206.364" width="400" height="24.182" rx="4" fill="#376450" />
+        <rect x="5800" y="234.545" width="400" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="5800" y="262.727" width="400" height="24.182" rx="4" fill="#376450" />
+        <rect x="5800" y="290.909" width="400" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="5800" y="319.091" width="400" height="24.182" rx="4" fill="#376450" />
+        <rect x="5800" y="347.273" width="400" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="5800" y="375.455" width="400" height="24.182" rx="4" fill="#376450" />
+        <rect x="5800" y="403.636" width="400" height="24.182" rx="4" fill="#3C6A55" />
+        <rect x="5800" y="431.818" width="400" height="24.182" rx="4" fill="#376450" />
+        <rect x="5800" y="448" width="400" height="12" fill="#1B4433" />
+      </g>
+    </g>
+    <rect x="5993" y="150" width="14" height="310" fill="url(#scene-journee-gv)" />
+    <rect x="5794" y="144" width="412" height="322" rx="4" fill="none" stroke="#28503F" stroke-width="14" />
+    <rect x="5772" y="92" width="456" height="50" rx="10" fill="url(#scene-journee-gv)" />
+    <rect x="5766" y="476" width="468" height="20" rx="8" fill="#FBF6EE" />
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="ray-c" data-actif={actifs.includes('ray-c')}>
+      <path d="M5800 460h400l220 470h-560Z" fill="url(#scene-journee-gr)" />
+    </g>
+    <rect x="5186" y="676" width="122" height="226" rx="16" fill="url(#scene-journee-gb)" />
+    <path d="M5196 750h102M5196 822h102" stroke="#A8743A" stroke-width="4" />
+    <circle cx="5247" cy="786" r="7" fill="#A8743A" />
+    <circle cx="5247" cy="858" r="7" fill="#A8743A" />
+    <svg x="5188" y="560" width="112" height="116" viewBox="579 3440 129 133" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="c-vide" data-actif={actifs.includes('c-vide')}>
+      <svg
+        x="5262"
+        y="574.95"
+        width="675.45"
+        height="341.05"
+        viewBox="40 109 711 359"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="70" y="139" width="651" height="325" viewBox="2537 2782 651 325" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+        </g>
+      </svg>
+    </g>
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="c-papa" data-actif={actifs.includes('c-papa')}>
+      <svg
+        x="5262"
+        y="547.4"
+        width="683.05"
+        height="368.6"
+        viewBox="786 80 719 388"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="816" y="110" width="659" height="354" viewBox="1872 2782 659 354" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:1280px 392px;animation:prespire 4s 0s ease-in-out infinite">
+            <svg x="1100" y="185" width="370" height="208" viewBox="309 3225 370 208" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="c-mamie" data-actif={actifs.includes('c-mamie')}>
+      <svg
+        x="5262"
+        y="533.15"
+        width="677.35"
+        height="382.85"
+        viewBox="39 543 713 403"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="69" y="573" width="653" height="369" viewBox="1213 2782 653 369" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:540px 872px;animation:prespire 4s 0s ease-in-out infinite">
+            <svg x="362" y="667" width="356" height="206" viewBox="685 3225 356 206" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="c-maman" data-actif={actifs.includes('c-maman')}>
+      <svg
+        x="5262"
+        y="574.95"
+        width="675.45"
+        height="341.05"
+        viewBox="40 109 711 359"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="70" y="139" width="651" height="325" viewBox="2537 2782 651 325" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+        </g>
+      </svg>
+      <g style="transform-origin:5510.9px 820.05px;transform:rotate(-21deg)">
+        <svg x="5262" y="500.85" width="686.85" height="415.15" viewBox="3174 2064 723 437" preserveAspectRatio="none">
+          <image data-image width="4096" height="3583" />
+        </svg>
+      </g>
+      <svg x="5262" y="500.85" width="686.85" height="415.15" viewBox="4 2782 723 437" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="zz" data-actif={actifs.includes('zz')}>
+      <g fill="#FFFFFF" font-weight="600">
+        <text x="5480" y="560" font-size="44" style="animation:note 3.6s 0s ease-out infinite">
+          z
+        </text>
+        <text x="5526" y="514" font-size="58" style="animation:note 3.6s 1.1s ease-out infinite">
+          z
+        </text>
+        <text x="5572" y="468" font-size="72" style="animation:note 3.6s 2.2s ease-out infinite">
+          z
+        </text>
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="radio" data-actif={actifs.includes('radio')}>
+      <svg x="6300" y="484" width="164" height="134" viewBox="2966 3225 189 155" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <g style="animation:note 3s 0s ease-out infinite">
+        <path d="M6360 440v-46l30-8v46" fill="none" stroke="#F2A33A" stroke-width="7" stroke-linejoin="round" />
+        <ellipse cx="6351" cy="442" rx="12" ry="9" fill="#F2A33A" />
+        <ellipse cx="6381" cy="434" rx="12" ry="9" fill="#F2A33A" />
+      </g>
+      <g style="animation:note 3s 1s ease-out infinite">
+        <path d="M6406 440v-46l30-8v46" fill="none" stroke="#F2A33A" stroke-width="7" stroke-linejoin="round" />
+        <ellipse cx="6397" cy="442" rx="12" ry="9" fill="#F2A33A" />
+        <ellipse cx="6427" cy="434" rx="12" ry="9" fill="#F2A33A" />
+      </g>
+      <g style="animation:note 3s 2s ease-out infinite">
+        <path d="M6452 440v-46l30-8v46" fill="none" stroke="#F2A33A" stroke-width="7" stroke-linejoin="round" />
+        <ellipse cx="6443" cy="442" rx="12" ry="9" fill="#F2A33A" />
+        <ellipse cx="6473" cy="434" rx="12" ry="9" fill="#F2A33A" />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="medic" data-actif={actifs.includes('medic')}>
+      <svg x="6440" y="540" width="162" height="86" viewBox="1665 3440 186 100" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <circle
+        cx="6520"
+        cy="570"
+        r="60"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:6520px 570px;animation:onde 2.4s 0s ease-out infinite"
+      />
+      <circle
+        cx="6520"
+        cy="570"
+        r="60"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:6520px 570px;animation:onde 2.4s 0.8s ease-out infinite"
+      />
+      <circle
+        cx="6520"
+        cy="570"
+        r="60"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:6520px 570px;animation:onde 2.4s 1.6s ease-out infinite"
+      />
+    </g>
+    <g
+      style="transition:opacity 0.7s,visibility 0.7s"
+      data-calque="nouvelles"
+      data-actif={actifs.includes('nouvelles')}
+    >
+      <g style="animation:flotte2 4s ease-in-out infinite">
+        <rect x="6230" y="170" width="190" height="330" rx="34" fill="#16211C" />
+        <rect x="6242" y="184" width="166" height="302" rx="24" fill="#F1F4F0" />
+        <circle cx="6325" cy="280" r="46" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M6306.6 280l13.8 16.56 23.92 -30.36"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="9.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <rect x="6266" y="360" width="118" height="16" rx="8" fill="#12372A" />
+        <rect x="6266" y="392" width="84" height="16" rx="8" fill="#9DB2A3" />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="bouton" data-actif={actifs.includes('bouton')}>
+      <svg x="5300" y="600" width="104" height="104" viewBox="1383 3440 120 109" preserveAspectRatio="none">
+        <image data-image width="4096" height="3583" />
+      </svg>
+      <circle
+        cx="5352"
+        cy="640"
+        r="56"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:5352px 640px;animation:onde 2.4s 0s ease-out infinite"
+      />
+      <circle
+        cx="5352"
+        cy="640"
+        r="56"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:5352px 640px;animation:onde 2.4s 0.8s ease-out infinite"
+      />
+      <circle
+        cx="5352"
+        cy="640"
+        r="56"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="6"
+        style="transform-origin:5352px 640px;animation:onde 2.4s 1.6s ease-out infinite"
+      />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="chaud" data-actif={actifs.includes('chaud')}>
+      <circle cx="5640" cy="380" r="56" fill="#FFFFFF" stroke="#D9CFC0" stroke-width="4" />
+      <circle
+        cx="5640"
+        cy="380"
+        r="43"
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-dasharray="180 300"
+        style="transform-origin:5640px 380px;transform:rotate(140deg)"
+      />
+      <text x="5640" y="391" text-anchor="middle" font-size="31" font-weight="600" fill="#12372A">
+        19°
+      </text>
+    </g>
+    <svg x="5590" y="-6" width="130" height="97" viewBox="1069 3440 150 113" preserveAspectRatio="none">
+      <image data-image width="4096" height="3583" />
+    </svg>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="fumee" data-actif={actifs.includes('fumee')}>
+      <circle
+        cx="5655"
+        cy="60"
+        r="70"
+        fill="none"
+        stroke="#2F6B52"
+        stroke-width="6"
+        style="transform-origin:5655px 60px;animation:onde 2.4s 0s ease-out infinite"
+      />
+      <circle
+        cx="5655"
+        cy="60"
+        r="70"
+        fill="none"
+        stroke="#2F6B52"
+        stroke-width="6"
+        style="transform-origin:5655px 60px;animation:onde 2.4s 0.8s ease-out infinite"
+      />
+      <circle
+        cx="5655"
+        cy="60"
+        r="70"
+        fill="none"
+        stroke="#2F6B52"
+        stroke-width="6"
+        style="transform-origin:5655px 60px;animation:onde 2.4s 1.6s ease-out infinite"
+      />
+      <circle cx="5790" cy="70" r="36" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+      <path
+        d="M5775.6 70l10.8 12.96 18.72 -23.76"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+    <g
+      style="transform:var(--s-c-papa-t-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="c-papa-t"
+      data-actif={actifs.includes('c-papa-t')}
+    >
+      <ellipse cx="6110" cy="908" rx="99.144" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="5972.3"
+        y="272.8"
+        width="275.4"
+        height="641.92"
+        viewBox="25 35 405 944"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="55" y="65" width="345" height="910" viewBox="350 2064 270 712" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:230px 262px;animation:phoche 4.4s 0s ease-in-out infinite">
+            <svg x="142" y="72" width="149" height="201" viewBox="2642 3225 117 157" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:140px 430px;animation:pboit 5s 0s ease-in-out infinite">
+            <svg x="126" y="344" width="160" height="109" viewBox="2376 3440 125 85" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+            <path
+              d="M238 338c-8-9 8-16 0-27s8-16 0-26"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              style="animation:pfumee 2.8s 0s ease-out infinite;opacity:0"
+            />
+            <path
+              d="M251 338c-8-9 8-16 0-27s8-16 0-26"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              style="animation:pfumee 2.8s 0.7s ease-out infinite;opacity:0"
+            />
+            <path
+              d="M264 338c-8-9 8-16 0-27s8-16 0-26"
+              fill="none"
+              stroke="#FFFFFF"
+              stroke-width="5"
+              stroke-linecap="round"
+              style="animation:pfumee 2.8s 1.4s ease-out infinite;opacity:0"
+            />
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-c-mamie-s-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="c-mamie-s"
+      data-actif={actifs.includes('c-mamie-s')}
+    >
+      <ellipse cx="6110" cy="908" rx="91.066" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="5983.52"
+        y="372.76"
+        width="252.96"
+        height="541.96"
+        viewBox="30 105 372 797"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="60" y="135" width="312" height="763" viewBox="626 2064 244 597" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:232px 332px;animation:phoche 4.2s 0s ease-in-out infinite">
+            <svg x="135" y="140" width="169" height="207" viewBox="2260 3225 132 162" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:106px 412px;animation:psalue-g 1.05s 0s ease-in-out infinite">
+            <svg x="65" y="256" width="83" height="192" viewBox="3507 3225 65 150" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-c-maman-s-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="c-maman-s"
+      data-actif={actifs.includes('c-maman-s')}
+    >
+      <ellipse cx="6120" cy="926" rx="97.92" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="5984"
+        y="485.28"
+        width="272"
+        height="447.44"
+        viewBox="565 198 400 658"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="595" y="228" width="340" height="624" viewBox="2212 2064 266 488" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+          <g style="transform-origin:763px 392px;animation:phoche 3.6s 0s ease-in-out infinite">
+            <svg x="636" y="233" width="221" height="178" viewBox="4 3440 173 139" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+          <g style="transform-origin:853px 476px;animation:psalue 0.95s 0s ease-in-out infinite">
+            <svg x="823" y="340" width="99" height="169" viewBox="714 3440 77 132" preserveAspectRatio="none">
+              <image data-image width="4096" height="3583" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--s-c-chat-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+      data-calque="c-chat"
+      data-actif={actifs.includes('c-chat')}
+    >
+      <ellipse cx="6290" cy="928" rx="69.883" ry="13" fill="#5A4630" opacity="0.16" />
+      <svg
+        x="6192.94"
+        y="811.02"
+        width="194.12"
+        height="122.82"
+        viewBox="820 675 422 267"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g style="transform-origin:1031px 938px;animation:psouffle 3.6s ease-in-out infinite">
+          <svg x="850" y="705" width="362" height="233" viewBox="365 3440 208 134" preserveAspectRatio="none">
+            <image data-image width="4096" height="3583" />
+          </svg>
+        </g>
+      </svg>
+    </g>
+    <rect x="1275" y="0" width="30" height="944" fill="url(#scene-journee-gm)" />
+    <rect x="2695" y="0" width="30" height="944" fill="url(#scene-journee-gm)" />
+    <rect x="4195" y="0" width="30" height="944" fill="url(#scene-journee-gm)" />
+    <rect x="5155" y="0" width="30" height="944" fill="url(#scene-journee-gm)" />
+    <rect
+      x="-44"
+      y="-8"
+      width="6708"
+      height="998"
+      style="fill:var(--w-voile);opacity:var(--w-nuit);mix-blend-mode:multiply;transition:opacity 1.4s,fill 1.4s"
+    />
+    <g style="transition:opacity 2s,visibility 2s" data-calque="lever" data-actif={actifs.includes('lever')}>
+      <rect x="5170" y="0" width="1450" height="944" fill="#FFB847" opacity="0.16" />
+      <circle cx="5244" cy="612" r="560" fill="url(#scene-journee-hc)" />
+    </g>
+    <g style="transition:opacity 1.4s,visibility 1.4s" data-calque="lampe-c" data-actif={actifs.includes('lampe-c')}>
+      <circle cx="5244" cy="612" r="330" fill="url(#scene-journee-hc)" />
+    </g>
+    <g style="opacity:var(--w-lampe-s);transition:opacity 1.4s,visibility 1.4s">
+      <circle cx="1700" cy="560" r="620" fill="url(#scene-journee-hc)" />
+      <path d="M1622 580a78 86 0 0 1 156 0Z" fill="#FFE9B8" />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="flash-e" data-actif={actifs.includes('flash-e')}>
+      <g style="animation:clignote 2.2s ease-in-out infinite">
+        <circle cx="900" cy="130" r="560" fill="url(#scene-journee-hc)" />
+        <path d="M820 130a80 68 0 0 1 160 0Z" fill="#FFE9B8" />
+        <path
+          d="M1021 162L1079 178M980 226L1019 272M900 255L900 315M820 226L781 272M779 162L721 178"
+          fill="none"
+          stroke="#F2A33A"
+          stroke-width="15"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="flash-s" data-actif={actifs.includes('flash-s')}>
+      <g style="animation:clignote 2.2s ease-in-out infinite">
+        <circle cx="1700" cy="580" r="560" fill="url(#scene-journee-hc)" />
+        <path d="M1622 580a78 86 0 0 1 156 0Z" fill="#FFE9B8" />
+        <path
+          d="M1821 612L1879 628M1780 676L1819 722M1700 705L1700 765M1620 676L1581 722M1579 612L1521 628"
+          fill="none"
+          stroke="#F2A33A"
+          stroke-width="15"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="flash-c" data-actif={actifs.includes('flash-c')}>
+      <g style="animation:clignote 2.2s ease-in-out infinite">
+        <circle cx="5244" cy="612" r="360" fill="url(#scene-journee-hc)" />
+
+        <path
+          d="M5141 574L5089 556M5181 522L5149 477M5244 502L5244 447M5307 522L5339 477M5347 574L5399 556"
+          fill="none"
+          stroke="#F2A33A"
+          stroke-width="15"
+          stroke-linecap="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="oreiller" data-actif={actifs.includes('oreiller')}>
+      <g
+        fill="none"
+        stroke="#F2A33A"
+        stroke-width="13"
+        stroke-linecap="round"
+        style="animation:clignote 1.6s ease-in-out infinite"
+      >
+        <path d="M5296 690q-34 44 0 88" />
+        <path d="M5262 668q-52 66 0 132" />
+        <path d="M5560 690q34 44 0 88" />
+        <path d="M5594 668q52 66 0 132" />
+      </g>
+    </g>
+    <g style="transition:opacity 1s,visibility 1s" data-calque="entree" data-actif={actifs.includes('entree')}>
+      <circle cx="900" cy="130" r="640" fill="url(#scene-journee-hc)" />
+      <path d="M820 130a80 68 0 0 1 160 0Z" fill="#FFE9B8" />
+      <path d="M820 130h160l260 810H560Z" fill="url(#scene-journee-gr)" />
+    </g>
+    <g style="transition:opacity 1.4s,visibility 1.4s" data-calque="cinema" data-actif={actifs.includes('cinema')}>
+      <path d="M2050 410h580l160 534h-960Z" fill="url(#scene-journee-gr)" opacity="0.7" />
+      <path d="M2466 676L2060 90v320Z" fill="#FFF3CF" opacity="0.22" />
+    </g>
+    <g style="transition:opacity 1.2s,visibility 1.2s" data-calque="chemin" data-actif={actifs.includes('chemin')}>
+      <rect x="4210" y="812" width="2410" height="12" rx="6" fill="#FFD27A" />
+      <rect x="4210" y="700" width="2410" height="244" fill="url(#scene-journee-hc2)" />
+    </g>
+    <g style="transition:opacity 0.6s,visibility 0.6s" data-calque="c-marche" data-actif={actifs.includes('c-marche')}>
+      <g style="animation:marche 12s linear infinite">
+        <g
+          style="transform:var(--s-c-marche-t);transition:opacity 0.6s,visibility 0.6s,transform 1.1s cubic-bezier(0.3,0.8,0.3,1)"
+          data-calque="c-marche"
+          data-actif={actifs.includes('c-marche')}
+        >
+          <ellipse cx="5760" cy="918" rx="102.816" ry="13" fill="#5A4630" opacity="0.16" />
+          <g transform="translate(11520 0) scale(-1 1)">
+            <svg
+              x="5617.2"
+              y="393.64"
+              width="285.6"
+              height="531.08"
+              viewBox="1102 115 420 781"
+              preserveAspectRatio="none"
+              overflow="visible"
+            >
+              <g style="transform-origin:1312px 892px;animation:psaute 1.5s ease-in-out infinite">
+                <g style="transform-origin:1262px 735px;animation:ppas-a 1.5s 0s ease-in-out infinite">
+                  <ellipse cx="1262" cy="742" rx="34" ry="30" fill="#EAD5BF" />
+                  <svg x="1136" y="719" width="150" height="153" viewBox="946 3440 117 120" preserveAspectRatio="none">
+                    <image data-image width="4096" height="3583" />
+                  </svg>
+                </g>
+                <g style="transform-origin:1352px 735px;animation:ppas-b 1.5s 0s ease-in-out infinite">
+                  <ellipse cx="1352" cy="745" rx="40" ry="30" fill="#EAD5BF" />
+                  <svg x="1300" y="726" width="183" height="155" viewBox="797 3440 143 121" preserveAspectRatio="none">
+                    <image data-image width="4096" height="3583" />
+                  </svg>
+                </g>
+                <svg x="1132" y="145" width="360" height="747" viewBox="876 2064 282 584" preserveAspectRatio="none">
+                  <image data-image width="4096" height="3583" />
+                </svg>
+                <g style="transform-origin:1320px 326px;animation:phoche 3s 0s ease-in-out infinite">
+                  <svg x="1200" y="149" width="199" height="198" viewBox="3345 3225 156 155" preserveAspectRatio="none">
+                    <image data-image width="4096" height="3583" />
+                  </svg>
+                </g>
+              </g>
+            </svg>
+          </g>
+        </g>
+      </g>
+    </g>
+    <rect x="-44" y="-8" width="44" height="960" fill="url(#scene-journee-gm)" />
+    <rect x="6620" y="-8" width="44" height="960" fill="url(#scene-journee-gm)" />
+    <rect x="-44" y="940" width="6708" height="50" fill="#CFC0AC" />
+    <rect x="-60" y="-44" width="6740" height="46" rx="8" fill="#FBF6EE" />
+    <path d="M-130-40 420-430h5780l550 390Z" fill="#28503F" />
+    <path d="M-130-40h6880v-26H-94Z" fill="#1B4433" />
+    <g>
+      <path d="M3100-110l70-250h330l-10 250Z" fill="#23324A" stroke="#DDE6EC" stroke-width="9" />
+      <path d="M3135-235h345M3230-110l40-250M3360-110l15-250" stroke="#5C7393" stroke-width="5" />
+    </g>
+    <g>
+      <path d="M3560-110l70-250h330l-10 250Z" fill="#23324A" stroke="#DDE6EC" stroke-width="9" />
+      <path d="M3595-235h345M3690-110l40-250M3820-110l15-250" stroke="#5C7393" stroke-width="5" />
+    </g>
+    <g>
+      <path d="M4020-110l70-250h330l-10 250Z" fill="#23324A" stroke="#DDE6EC" stroke-width="9" />
+      <path d="M4055-235h345M4150-110l40-250M4280-110l15-250" stroke="#5C7393" stroke-width="5" />
+    </g>
+    <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="solaire" data-actif={actifs.includes('solaire')}>
+      <g style="animation:scint 1.8s ease-in-out infinite">
+        <path d="M3100-110l70-250h330l-10 250Z" fill="#FFD27A" opacity="0.45" />
+        <path d="M3560-110l70-250h330l-10 250Z" fill="#FFD27A" opacity="0.45" />
+        <path d="M4020-110l70-250h330l-10 250Z" fill="#FFD27A" opacity="0.45" />
+      </g>
+      <path
+        d="M3900-90l-36 60h36l-20 60 70-84h-40l26-36Z"
+        fill="#F2A33A"
+        stroke="#FFFFFF"
+        stroke-width="6"
+        style="animation:pulse 1.4s ease-in-out infinite;transform-origin:3900px -40px"
+      />
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-lever" data-actif={actifs.includes('f-lever')}>
+      <g style="transform-origin:5250px 470px;animation:pulse 2.4s 0s ease-in-out infinite">
+        <circle cx="5250" cy="470" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5214.8 470l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-volet" data-actif={actifs.includes('f-volet')}>
+      <g style="transform-origin:6000px 140px;animation:pulse 2.4s 0.13s ease-in-out infinite">
+        <circle cx="6000" cy="140" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5964.8 140l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-cafe" data-actif={actifs.includes('f-cafe')}>
+      <g style="transform-origin:2850px 300px;animation:pulse 2.4s 0.26s ease-in-out infinite">
+        <circle cx="2850" cy="300" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2814.8 300l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-sdb" data-actif={actifs.includes('f-sdb')}>
+      <g style="transform-origin:4350px 240px;animation:pulse 2.4s 0.39s ease-in-out infinite">
+        <circle cx="4350" cy="240" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M4314.8 240l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-radio" data-actif={actifs.includes('f-radio')}>
+      <g style="transform-origin:6400px 470px;animation:pulse 2.4s 0.52s ease-in-out infinite">
+        <circle cx="6400" cy="470" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M6364.8 470l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-medic" data-actif={actifs.includes('f-medic')}>
+      <g style="transform-origin:6520px 520px;animation:pulse 2.4s 0.65s ease-in-out infinite">
+        <circle cx="6520" cy="520" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M6484.8 520l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-nouvelles"
+      data-actif={actifs.includes('f-nouvelles')}
+    >
+      <g style="transform-origin:6330px 220px;animation:pulse 2.4s 0.78s ease-in-out infinite">
+        <circle cx="6330" cy="220" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M6294.8 220l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-jepars" data-actif={actifs.includes('f-jepars')}>
+      <g style="transform-origin:900px 120px;animation:pulse 2.4s 1.04s ease-in-out infinite">
+        <circle cx="900" cy="120" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M864.8 120l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-verrou" data-actif={actifs.includes('f-verrou')}>
+      <g style="transform-origin:300px 420px;animation:pulse 2.4s 1.17s ease-in-out infinite">
+        <circle cx="300" cy="420" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M264.8 420l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-chauffage"
+      data-actif={actifs.includes('f-chauffage')}
+    >
+      <g style="transform-origin:596px 560px;animation:pulse 2.4s 1.3s ease-in-out infinite">
+        <circle cx="596" cy="560" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M560.8 560l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-colis" data-actif={actifs.includes('f-colis')}>
+      <g style="transform-origin:-560px 640px;animation:pulse 2.4s 1.43s ease-in-out infinite">
+        <circle cx="-560" cy="640" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M-595.2 640l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-sonnette"
+      data-actif={actifs.includes('f-sonnette')}
+    >
+      <g style="transform-origin:596px 330px;animation:pulse 2.4s 1.56s ease-in-out infinite">
+        <circle cx="596" cy="330" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M560.8 330l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-flash-e"
+      data-actif={actifs.includes('f-flash-e')}
+    >
+      <g style="transform-origin:900px 330px;animation:pulse 2.4s 0.6s ease-in-out infinite">
+        <circle cx="900" cy="330" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M864.8 330l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-flash-s"
+      data-actif={actifs.includes('f-flash-s')}
+    >
+      <g style="transform-origin:1700px 330px;animation:pulse 2.4s 0.6s ease-in-out infinite">
+        <circle cx="1700" cy="330" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M1664.8 330l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-vibreur"
+      data-actif={actifs.includes('f-vibreur')}
+    >
+      <g style="transform-origin:5430px 520px;animation:pulse 2.4s 0.6s ease-in-out infinite">
+        <circle cx="5430" cy="520" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5394.8 520l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-fumee-v"
+      data-actif={actifs.includes('f-fumee-v')}
+    >
+      <g style="transform-origin:5655px 270px;animation:pulse 2.4s 0.6s ease-in-out infinite">
+        <circle cx="5655" cy="270" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5619.8 270l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-porte" data-actif={actifs.includes('f-porte')}>
+      <g style="transform-origin:300px 250px;animation:pulse 2.4s 1.69s ease-in-out infinite">
+        <circle cx="300" cy="250" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M264.8 250l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-aide" data-actif={actifs.includes('f-aide')}>
+      <g style="transform-origin:300px 600px;animation:pulse 2.4s 1.82s ease-in-out infinite">
+        <circle cx="300" cy="600" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M264.8 600l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-entree" data-actif={actifs.includes('f-entree')}>
+      <g style="transform-origin:900px 120px;animation:pulse 2.4s 1.95s ease-in-out infinite">
+        <circle cx="900" cy="120" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M864.8 120l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-chaleur"
+      data-actif={actifs.includes('f-chaleur')}
+    >
+      <g style="transform-origin:1630px 130px;animation:pulse 2.4s 0.08s ease-in-out infinite">
+        <circle cx="1630" cy="130" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M1594.8 130l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-solaire"
+      data-actif={actifs.includes('f-solaire')}
+    >
+      <g style="transform-origin:3900px -240px;animation:pulse 2.4s 0.21s ease-in-out infinite">
+        <circle cx="3900" cy="-240" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M3864.8 -240l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-linge" data-actif={actifs.includes('f-linge')}>
+      <g style="transform-origin:2862px 674px;animation:pulse 2.4s 0.34s ease-in-out infinite">
+        <circle cx="2862" cy="674" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2826.8 674l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-air" data-actif={actifs.includes('f-air')}>
+      <g style="transform-origin:2640px 600px;animation:pulse 2.4s 0.47s ease-in-out infinite">
+        <circle cx="2640" cy="600" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2604.8 600l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-boire" data-actif={actifs.includes('f-boire')}>
+      <g style="transform-origin:2520px 590px;animation:pulse 2.4s 0.6s ease-in-out infinite">
+        <circle cx="2520" cy="590" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2484.8 590l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-appel" data-actif={actifs.includes('f-appel')}>
+      <g style="transform-origin:2320px 300px;animation:pulse 2.4s 0.73s ease-in-out infinite">
+        <circle cx="2320" cy="300" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2284.8 300l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-vent" data-actif={actifs.includes('f-vent')}>
+      <g style="transform-origin:1630px 280px;animation:pulse 2.4s 0.86s ease-in-out infinite">
+        <circle cx="1630" cy="280" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M1594.8 280l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-livre" data-actif={actifs.includes('f-livre')}>
+      <g style="transform-origin:2510px 620px;animation:pulse 2.4s 0.99s ease-in-out infinite">
+        <circle cx="2510" cy="620" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2474.8 620l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-cinema" data-actif={actifs.includes('f-cinema')}>
+      <g style="transform-origin:2340px 250px;animation:pulse 2.4s 1.12s ease-in-out infinite">
+        <circle cx="2340" cy="250" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M2304.8 250l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-lampe-s"
+      data-actif={actifs.includes('f-lampe-s')}
+    >
+      <g style="transform-origin:1700px 470px;animation:pulse 2.4s 1.25s ease-in-out infinite">
+        <circle cx="1700" cy="470" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M1664.8 470l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-plaque" data-actif={actifs.includes('f-plaque')}>
+      <g style="transform-origin:3785px 420px;animation:pulse 2.4s 1.38s ease-in-out infinite">
+        <circle cx="3785" cy="420" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M3749.8 420l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g
+      style="transition:opacity 0.8s,visibility 0.8s"
+      data-calque="f-bonnenuit"
+      data-actif={actifs.includes('f-bonnenuit')}
+    >
+      <g style="transform-origin:5480px 560px;animation:pulse 2.4s 1.64s ease-in-out infinite">
+        <circle cx="5480" cy="560" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5444.8 560l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-fumee" data-actif={actifs.includes('f-fumee')}>
+      <g style="transform-origin:5655px 70px;animation:pulse 2.4s 1.77s ease-in-out infinite">
+        <circle cx="5655" cy="70" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5619.8 70l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-fuite" data-actif={actifs.includes('f-fuite')}>
+      <g style="transform-origin:3090px 760px;animation:pulse 2.4s 1.9s ease-in-out infinite">
+        <circle cx="3090" cy="760" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M3054.8 760l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-chemin" data-actif={actifs.includes('f-chemin')}>
+      <g style="transform-origin:4850px 780px;animation:pulse 2.4s 0.03s ease-in-out infinite">
+        <circle cx="4850" cy="780" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M4814.8 780l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-bouton" data-actif={actifs.includes('f-bouton')}>
+      <g style="transform-origin:5352px 640px;animation:pulse 2.4s 0.16s ease-in-out infinite">
+        <circle cx="5352" cy="640" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5316.8 640l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+    <g style="transition:opacity 0.8s,visibility 0.8s" data-calque="f-chaud" data-actif={actifs.includes('f-chaud')}>
+      <g style="transform-origin:5640px 380px;animation:pulse 2.4s 0.29s ease-in-out infinite">
+        <circle cx="5640" cy="380" r="88" fill="#2F6B52" stroke="#FFFFFF" stroke-width="7" />
+        <path
+          d="M5604.8 380l26.4 31.68 45.76 -58.08"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="17.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+    </g>
+  </g>
+</svg>

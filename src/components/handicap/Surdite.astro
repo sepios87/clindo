@@ -1,0 +1,39 @@
+---
+/** Pour les personnes sourdes ou malentendantes : tout ce qui sonne devient visible. */
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { signaux } from '~/data/handicap';
+import { TAILLES } from '~/lib/illustrations';
+---
+
+<section class="panneau panneau--sable" id="surdite" aria-labelledby="surdite-titre">
+  <div class="conteneur pile">
+    <div class="duo duo--entete">
+      <h2 class="titre titre--section" id="surdite-titre">
+        Sourd ou malentendant ?<br />
+        Ce qui sonne se voit.
+      </h2>
+      <p class="chapo">
+        Une lumière, un message ou une vibration à la place du bruit. Et on peut tout se dire par SMS.
+      </p>
+    </div>
+    <div class="duo">
+      <SceneAnimee
+        nom="surdite"
+        alt="Dans leur salon, une femme sourde et un garçon se parlent en langue des signes ; une lampe s'allume pour signaler qu'on sonne"
+        tailles={TAILLES.ouverture}
+      />
+      <ul class="gestes" role="list">
+        {signaux.map(({ texte, titre }) => (
+          <li class="gestes__geste" data-revele>
+            <h3 class="titre titre--carte">{titre}</h3>
+            <p>{texte}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p>
+      Pour la fumée, on garde toujours un vrai détecteur, fait pour les personnes sourdes. La maison ajoute ses signaux,
+      elle ne le remplace pas.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('scene-installatrice');
+---
+
+<svg viewBox="57 160 1138 1006" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <svg x="57" y="160" width="1138" height="1006" viewBox="4 4 1138 1006" preserveAspectRatio="none">
+    <image data-image width="1416" height="1219" />
+  </svg>
+  <g style="transform-origin:805px 545px;animation:htige 6s 0s ease-in-out infinite">
+    <svg x="711" y="347" width="172" height="201" viewBox="1148 4 172 201" preserveAspectRatio="none">
+      <image data-image width="1416" height="1219" />
+    </svg>
+  </g>
+  <g style="transform-origin:613px 830px;animation:htige 4.8s -1s ease-in-out infinite">
+    <svg x="542" y="718" width="140" height="117" viewBox="599 1016 140 117" preserveAspectRatio="none">
+      <image data-image width="1416" height="1219" />
+    </svg>
+  </g>
+  <g style="transform-origin:215px 390px;animation:htige 5.5s -2s ease-in-out infinite">
+    <svg x="145" y="342" width="122" height="199" viewBox="4 1016 122 199" preserveAspectRatio="none">
+      <image data-image width="1416" height="1219" />
+    </svg>
+  </g>
+  <g style="transform-origin:330px 578px;animation:hhoche 4.4s 0s ease-in-out infinite">
+    <svg x="222" y="444" width="173" height="143" viewBox="268 1016 173 143" preserveAspectRatio="none">
+      <image data-image width="1416" height="1219" />
+    </svg>
+  </g>
+  <g style="transform-origin:616px 528px;animation:hhoche 5s -1.6s ease-in-out infinite">
+    <svg x="540" y="394" width="130" height="145" viewBox="132 1016 130 145" preserveAspectRatio="none">
+      <image data-image width="1416" height="1219" />
+    </svg>
+  </g>
+  <g style="transform-origin:958px 578px;animation:hhoche 3.6s -0.6s ease-in-out infinite">
+    <svg x="870" y="458" width="146" height="140" viewBox="447 1016 146 140" preserveAspectRatio="none">
+      <image data-image width="1416" height="1219" />
+    </svg>
+  </g>
+  <radialGradient id="scene-installatrice-a-installateur-h1">
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="660"
+    cy="350"
+    r="120"
+    fill="url(#scene-installatrice-a-installateur-h1)"
+    style="animation:hlueur 5s ease-in-out infinite"
+  />
+  <g fill="none" stroke="#F2A33A" stroke-width="5" stroke-linecap="round">
+    <path d="M1086 530a22 22 0 0 1 30-14" style="animation:hlueur 1.6s infinite" />
+    <path d="M1076 520a38 38 0 0 1 48-22" style="animation:hlueur 1.6s 0.3s infinite" />
+  </g>
+</svg>

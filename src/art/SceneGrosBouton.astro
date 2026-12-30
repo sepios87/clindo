@@ -1,0 +1,62 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('scene-gros-bouton');
+---
+
+<svg viewBox="65 189 1124 970" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <svg x="65" y="189" width="1124" height="970" viewBox="4 4 1124 970" preserveAspectRatio="none">
+    <image data-image width="1336" height="1135" />
+  </svg>
+  <g style="transform-origin:400px 400px;animation:htige 6s 0s ease-in-out infinite">
+    <svg x="332" y="327" width="145" height="199" viewBox="1134 4 145 199" preserveAspectRatio="none">
+      <image data-image width="1336" height="1135" />
+    </svg>
+  </g>
+  <g style="transform-origin:572px 618px;animation:hhoche 4.8s 0s ease-in-out infinite">
+    <svg x="505" y="480" width="137" height="151" viewBox="4 980 137 151" preserveAspectRatio="none">
+      <image data-image width="1336" height="1135" />
+    </svg>
+  </g>
+  <g style="transform-origin:702px 690px;animation:htape 3s 0s ease-in-out infinite">
+    <svg x="699" y="673" width="79" height="53" viewBox="147 980 79 53" preserveAspectRatio="none">
+      <image data-image width="1336" height="1135" />
+    </svg>
+  </g>
+  <radialGradient id="scene-gros-bouton-a-bouton-h1">
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="818"
+    cy="650"
+    r="150"
+    fill="url(#scene-gros-bouton-a-bouton-h1)"
+    style="animation:hlueur 3.6s ease-in-out infinite"
+  />
+  <ellipse
+    cx="775"
+    cy="732"
+    rx="34"
+    ry="14"
+    fill="none"
+    stroke="#F2A33A"
+    stroke-width="4"
+    style="transform-origin:775px 732px;animation:ho 3s 2.1s ease-out infinite;opacity:0"
+  />
+  <ellipse
+    cx="775"
+    cy="732"
+    rx="34"
+    ry="14"
+    fill="none"
+    stroke="#F2A33A"
+    stroke-width="4"
+    style="transform-origin:775px 732px;animation:ho 3s 2.5s ease-out infinite;opacity:0"
+  />
+</svg>

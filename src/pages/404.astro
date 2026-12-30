@@ -1,0 +1,30 @@
+---
+import MaisonNuit from '~/art/MaisonNuit.astro';
+import { navigation } from '~/data/navigation';
+import Gabarit from '~/layouts/Gabarit.astro';
+---
+
+<Gabarit
+  titre="Cette page n'existe pas | Clindo"
+  description="La page demandée n'existe pas ou a changé d'adresse."
+  nom="Page introuvable"
+  indexable={false}
+  avecRappel={false}
+>
+  <div class="conteneur message">
+    <div class="scene scene--moyenne" data-scene>
+      <MaisonNuit classe="scene__dessin" />
+    </div>
+    <h1 class="titre titre--page titre--interieur">Personne dans cette pièce</h1>
+    <p class="chapo">Cette page n'existe pas, ou elle a changé d'adresse. Par ici, la lumière est allumée :</p>
+    <ul class="actions actions--centrees" role="list">
+      {navigation.map(({ href, texte }) => (
+        <li>
+          <a class="bouton bouton--foret" href={href}>
+            {texte}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Gabarit>

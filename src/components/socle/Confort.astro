@@ -1,0 +1,59 @@
+---
+/** Panneau de confort : chaque réglage est gardé sur l'appareil du visiteur, jamais envoyé. */
+const reglages = [
+  {
+    choix: [
+      ['normal', 'Normale'],
+      ['grand', 'Grande'],
+      ['tres-grand', 'Très grande'],
+    ],
+    nom: 'taille',
+    titre: 'Taille du texte',
+  },
+  {
+    choix: [
+      ['normal', 'Normal'],
+      ['fort', 'Renforcé'],
+    ],
+    nom: 'contraste',
+    titre: 'Contraste',
+  },
+  {
+    choix: [
+      ['normal', 'Activées'],
+      ['non', 'Arrêtées'],
+    ],
+    nom: 'animations',
+    titre: 'Animations',
+  },
+] as const;
+---
+
+<aside class="confort" id="confort" aria-labelledby="confort-titre" popover>
+  <form class="confort__formulaire" data-confort>
+    <h2 class="titre titre--carte" id="confort-titre">
+      Confort de lecture
+    </h2>
+    {reglages.map(({ choix, nom, titre }) => (
+      <fieldset class="champ">
+        <legend class="champ__nom">{titre}</legend>
+        <div class="champ__options">
+          {choix.map(([valeur, texte], rang) => (
+            <label class="pastille">
+              <input class="pastille__case" type="radio" name={nom} value={valeur} checked={rang === 0} />
+              {texte}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="actions">
+      <button class="bouton bouton--brume bouton--compact" type="reset">
+        Tout remettre
+      </button>
+      <button class="bouton bouton--foret bouton--compact" type="submit">
+        Fermer
+      </button>
+    </div>
+  </form>
+</aside>

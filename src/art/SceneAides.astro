@@ -1,0 +1,52 @@
+---
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+---
+
+<svg viewBox="0 0 560 190" aria-hidden="true" style="width:100%;height:auto;margin-top:auto" class:list={[classe]}>
+  <rect width="560" height="190" rx="26" fill="#F8D8A6" />
+  <g>
+    <rect x="222" y="22" width="116" height="150" rx="14" fill="#FFFFFF" />
+    <rect x="240" y="42" width="54" height="10" rx="5" fill="#12372A" />
+    <path
+      d="M240 74h80M240 94h80M240 114h50"
+      fill="none"
+      stroke="#C9D6CB"
+      stroke-width="8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <g style="transform-origin:320px 146px;animation:tampon 7s 0s ease-in-out infinite">
+      <circle cx="320" cy="146" r="24" fill="#2F6B52" />
+      <path
+        d="m309 146 8 9 14-18"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="5.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+  </g>
+  <g style="animation:vers-d 7s 0s ease-in-out infinite">
+    <rect x="70" y="34" width="96" height="46" rx="23" fill="#12372A" />
+    <text x="118" y="65" text-anchor="middle" font-size="22" font-weight="600" fill="#FFFFFF">
+      PCH
+    </text>
+  </g>
+  <g style="animation:vers-d 7s 0.35s ease-in-out infinite">
+    <rect x="60" y="106" width="106" height="46" rx="23" fill="#12372A" />
+    <text x="113" y="137" text-anchor="middle" font-size="22" font-weight="600" fill="#FFFFFF">
+      APA
+    </text>
+  </g>
+  <g style="animation:vers-g 7s 0.7s ease-in-out infinite">
+    <rect x="366" y="72" width="180" height="46" rx="23" fill="#12372A" />
+    <text x="456" y="103" text-anchor="middle" font-size="22" font-weight="600" fill="#FFFFFF">
+      MaPrimeAdapt'
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,166 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+  /** Calques visibles au premier rendu. */
+  actifs?: readonly string[];
+}
+
+const { classe, actifs = [] } = Astro.props;
+const planche = await chargerPlanche('carte-air');
+---
+
+<div class:list={[classe]} {...planche}>
+  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+    <defs>
+      <linearGradient id="carte-air-ar-c" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9CCBD6" />
+        <stop offset="1" stop-color="#E4F1EE" />
+      </linearGradient>
+      <clipPath id="carte-air-ar-f">
+        <rect x="190" y="28" width="260" height="234" />
+      </clipPath>
+    </defs>
+    <svg x="0" y="0" width="720" height="390" viewBox="380 340 1060 574" preserveAspectRatio="none">
+      <svg x="0" y="0" width="1450" height="1024" viewBox="4 4 1133 800" preserveAspectRatio="none">
+        <image data-image width="1277" height="1161" />
+      </svg>
+    </svg>
+    <rect x="178" y="16" width="284" height="258" rx="6" fill="#16402F" />
+    <g clip-path="url(#carte-air-ar-f)">
+      <rect x="190" y="28" width="260" height="234" fill="url(#carte-air-ar-c)" />
+      <circle cx="400" cy="72" r="22" fill="#FFF3CF" />
+      <path d="M170 214q70-56 150-22t160-14v100H170Z" fill="#A9C79A" />
+      <path d="M170 240q90-34 170-8t140-8v60H170Z" fill="#7FAA74" />
+      <svg x="232" y="104" width="142" height="125" viewBox="273 810 163 144" preserveAspectRatio="none">
+        <image data-image width="1277" height="1161" />
+      </svg>
+    </g>
+    <rect x="166" y="262" width="308" height="16" rx="6" fill="#FFFFFF" />
+    <rect x="166" y="274" width="308" height="5" rx="2" fill="#D9CDBC" />
+  </svg>
+  <div
+    aria-hidden="true"
+    style="position:absolute;left:26.389%;top:7.179%;width:18.056%;height:60%;perspective:620px;perspective-origin:150% 50%"
+  >
+    <div style="position:absolute;inset:0;transform-origin:0% 50%;transform:var(--air-bg);transition:transform 1.3s cubic-bezier(0.45,0,0.2,1);box-sizing:border-box;border:clamp(5px,0.62vw,9px) solid #1F4C39;background:linear-gradient(115deg,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0.12) 34%,rgba(255,255,255,0.34) 35%,rgba(255,255,255,0.1) 62%);box-shadow:inset 0 0 0 1px rgba(12,36,28,0.35)">
+      <span style="position:absolute;left:0;right:0;top:48%;height:4%;background:#1F4C39" />
+      <span style="position:absolute;right:5%;top:50%;width:7%;height:15%;border-radius:4px;background:#F2A33A;display:none" />
+    </div>
+  </div>
+  <div
+    aria-hidden="true"
+    style="position:absolute;left:44.444%;top:7.179%;width:18.056%;height:60%;perspective:620px;perspective-origin:-50% 50%"
+  >
+    <div style="position:absolute;inset:0;transform-origin:100% 50%;transform:var(--air-bd);transition:transform 1.3s cubic-bezier(0.45,0,0.2,1);box-sizing:border-box;border:clamp(5px,0.62vw,9px) solid #1F4C39;background:linear-gradient(115deg,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0.12) 34%,rgba(255,255,255,0.34) 35%,rgba(255,255,255,0.1) 62%);box-shadow:inset 0 0 0 1px rgba(12,36,28,0.35)">
+      <span style="position:absolute;left:0;right:0;top:48%;height:4%;background:#1F4C39" />
+      <span style="position:absolute;left:5%;top:50%;width:7%;height:15%;border-radius:4px;background:#F2A33A;display:block" />
+    </div>
+  </div>
+  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+    <g style="transition:opacity 1.2s,visibility 1.2s" data-calque="lourd" data-actif={actifs.includes('lourd')}>
+      <rect width="720" height="390" fill="#B98A4B" opacity="0.2" />
+      <g fill="none" stroke="#A67A3E" stroke-width="7" stroke-linecap="round" opacity="0.55">
+        <path d="M196 92q22-20 44 0t44 0 44 0" style="animation:flotte 5s ease-in-out infinite" />
+        <path d="M352 140q22-20 44 0t44 0 44 0" style="animation:flotte 6s 0.8s ease-in-out infinite" />
+        <path d="M220 196q22-20 44 0t44 0 44 0" style="animation:flotte 5.5s 1.6s ease-in-out infinite" />
+      </g>
+    </g>
+    <g
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="7"
+      stroke-linecap="round"
+      style="transition:opacity 0.9s 0.5s,visibility 0.9s 0.5s"
+      data-calque="frais"
+      data-actif={actifs.includes('frais')}
+    >
+      <path
+        d="M300 110C370 90 430 150 520 116S640 60 700 92"
+        stroke-dasharray="90 420"
+        style="animation:brise 2.6s linear infinite"
+      />
+      <path
+        d="M280 170C360 150 440 214 540 172S660 130 720 150"
+        stroke-dasharray="120 390"
+        style="animation:brise 3.2s 0.6s linear infinite"
+      />
+      <path
+        d="M300 226C250 250 210 200 160 226S70 250 0 214"
+        stroke-dasharray="90 420"
+        style="animation:brise 3s 0.3s linear infinite"
+      />
+    </g>
+    <svg x="556" y="98" width="116" height="93" viewBox="442 810 133 107" preserveAspectRatio="none">
+      <image data-image width="1277" height="1161" />
+    </svg>
+    <g style="transition:opacity 0.6s,visibility 0.6s" data-calque="lourd" data-actif={actifs.includes('lourd')}>
+      <circle cx="605" cy="137" r="20" fill="#F2A33A" />
+      <path d="M605 127v12M605 146v.1" stroke="#12372A" stroke-width="5.5" stroke-linecap="round" />
+    </g>
+    <g style="transition:opacity 0.6s,visibility 0.6s" data-calque="frais" data-actif={actifs.includes('frais')}>
+      <circle cx="605" cy="137" r="20" fill="#C9E4C9" />
+      <path
+        d="m596 137 7 8 12-15"
+        fill="none"
+        stroke="#12372A"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+    <ellipse cx="98" cy="377" rx="78" ry="8" fill="#12372A" opacity="0.16" />
+    <rect x="30" y="262" width="136" height="112" rx="30" fill="#2F6B52" />
+    <rect x="30" y="262" width="136" height="34" rx="17" fill="#3B7D61" />
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="p1" data-actif={actifs.includes('p1')}>
+      <svg
+        x="37"
+        y="110"
+        width="122"
+        height="269"
+        viewBox="772 175 328 724"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="802" y="205" width="268" height="690" viewBox="152 810 115 295" preserveAspectRatio="none">
+            <image data-image width="1277" height="1161" />
+          </svg>
+          <g style="transform-origin:935px 416px;animation:prit 4.4s 0s ease-in-out infinite">
+            <svg x="843" y="208" width="165" height="219" viewBox="581 810 71 94" preserveAspectRatio="none">
+              <image data-image width="1277" height="1161" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="p2" data-actif={actifs.includes('p2')}>
+      <svg
+        x="24"
+        y="64"
+        width="147"
+        height="315"
+        viewBox="30 105 372 797"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="60" y="135" width="312" height="763" viewBox="4 810 142 347" preserveAspectRatio="none">
+            <image data-image width="1277" height="1161" />
+          </svg>
+          <g style="transform-origin:232px 332px;animation:phoche 4.2s 0s ease-in-out infinite">
+            <svg x="135" y="140" width="169" height="207" viewBox="658 810 77 94" preserveAspectRatio="none">
+              <image data-image width="1277" height="1161" />
+            </svg>
+          </g>
+          <g style="transform-origin:106px 412px;animation:psalue-g 1.05s 0s ease-in-out infinite">
+            <svg x="65" y="256" width="83" height="192" viewBox="741 810 38 87" preserveAspectRatio="none">
+              <image data-image width="1277" height="1161" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </svg>
+</div>

@@ -1,0 +1,173 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+  /** Calques visibles au premier rendu. */
+  actifs?: readonly string[];
+}
+
+const { classe, actifs = [] } = Astro.props;
+const planche = await chargerPlanche('carte-camera');
+---
+
+<div class:list={[classe]} {...planche}>
+  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+    <defs>
+      <linearGradient id="carte-camera-cm-c" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#BFDDE4" />
+        <stop offset="1" stop-color="#EAF3EE" />
+      </linearGradient>
+      <linearGradient id="carte-camera-cm-r" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#F2A33A" stop-opacity="0.62" />
+        <stop offset="1" stop-color="#F2A33A" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="carte-camera-cm-p">
+        <rect x="40" y="26" width="164" height="325" />
+      </clipPath>
+    </defs>
+    <svg x="0" y="0" width="720" height="390" viewBox="200 360 960 520" preserveAspectRatio="none">
+      <svg x="0" y="0" width="1290" height="1024" viewBox="4 4 1113 883" preserveAspectRatio="none">
+        <image data-image width="1327" height="1090" />
+      </svg>
+    </svg>
+    <path d="M28 351V14h188v337h-12V26H40v325Z" fill="#FFFFFF" />
+    <g clip-path="url(#carte-camera-cm-p)">
+      <rect x="40" y="26" width="164" height="325" fill="url(#carte-camera-cm-c)" />
+      <path d="M20 260q90-60 200-10v110H20Z" fill="#8FB07A" />
+      <path d="m98 351 18-74h26l24 74Z" fill="#EFE4D2" />
+      <svg x="36" y="146" width="116" height="103" viewBox="337 893 133 118" preserveAspectRatio="none">
+        <image data-image width="1327" height="1090" />
+      </svg>
+    </g>
+  </svg>
+  <div
+    aria-hidden="true"
+    style="position:absolute;left:5.556%;top:6.667%;width:22.778%;height:83.333%;perspective:900px;perspective-origin:160% 50%"
+  >
+    <div style="position:absolute;inset:0;transform-origin:0% 50%;transform:var(--cam-porte);transition:transform 1.1s cubic-bezier(0.45,0,0.2,1);background:linear-gradient(100deg,#2C5B47,#1B4433);border-radius:2px">
+      <span style="position:absolute;left:62%;top:12%;width:13%;height:46%;border-radius:4px;background:#CFE2DF" />
+      <span style="position:absolute;right:7%;top:52%;width:7%;height:9%;border-radius:4px;background:#F2A33A" />
+    </div>
+  </div>
+  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+    <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="vide" data-actif={actifs.includes('vide')}>
+      <path
+        d="M560 94 210 30V360Z"
+        fill="url(#carte-camera-cm-r)"
+        style="transform-origin:560px 94px;animation:balaie 5s ease-in-out infinite"
+      />
+      <svg
+        x="236"
+        y="262"
+        width="92"
+        height="116"
+        viewBox="292 578 318 402"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="322" y="608" width="258" height="368" viewBox="245 893 86 122" preserveAspectRatio="none">
+            <image data-image width="1327" height="1090" />
+          </svg>
+          <g style="transform-origin:490px 756px;animation:phoche 3.8s 0s ease-in-out infinite">
+            <svg x="398" y="613" width="179" height="154" viewBox="758 893 60 51" preserveAspectRatio="none">
+              <image data-image width="1327" height="1090" />
+            </svg>
+          </g>
+          <g style="transform-origin:448px 948px;animation:ptape 2.8s 0s ease-in-out infinite">
+            <svg x="326" y="878" width="139" height="94" viewBox="899 893 46 31" preserveAspectRatio="none">
+              <image data-image width="1327" height="1090" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <svg x="524" y="40" width="88" height="123" viewBox="138 893 101 141" preserveAspectRatio="none">
+      <image data-image width="1327" height="1090" />
+    </svg>
+    <g style="transition:opacity 0.4s,visibility 0.4s" data-calque="vide" data-actif={actifs.includes('vide')}>
+      <circle cx="559" cy="112" r="5" fill="#FF5A36" style="animation:oclig 1.4s infinite" />
+    </g>
+    <g
+      style="transform:var(--cam-volet);transition:opacity 0.3s 0.7s,visibility 0.3s 0.7s,transform 0.6s 0.7s cubic-bezier(0.3,1.3,0.5,1)"
+      data-calque="la"
+      data-actif={actifs.includes('la')}
+    >
+      <ellipse cx="559" cy="87" rx="28" ry="34" fill="#F6EFE4" />
+      <path d="M546 84q13 12 26 0" fill="none" stroke="#12372A" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+    <g
+      style="transform:var(--cam-t1);transition:opacity 0.4s 0.35s,visibility 0.4s 0.35s,transform 1s 0.35s cubic-bezier(0.25,0.8,0.3,1)"
+      data-calque="la"
+      data-actif={actifs.includes('la')}
+    >
+      <ellipse cx="300" cy="379" rx="66" ry="7" fill="#12372A" opacity="0.16" />
+      <svg
+        x="222"
+        y="78"
+        width="158"
+        height="302"
+        viewBox="480 35 495 944"
+        preserveAspectRatio="none"
+        overflow="visible"
+      >
+        <g>
+          <svg x="510" y="65" width="435" height="910" viewBox="1123 4 160 334" preserveAspectRatio="none">
+            <image data-image width="1327" height="1090" />
+          </svg>
+          <g style="transform-origin:742px 264px;animation:phoche 3.8s 0s ease-in-out infinite">
+            <svg x="655" y="72" width="146" height="203" viewBox="521 893 54 75" preserveAspectRatio="none">
+              <image data-image width="1327" height="1090" />
+            </svg>
+          </g>
+          <g style="transform-origin:862px 400px;animation:psalue 0.95s 0s ease-in-out infinite">
+            <svg x="830" y="199" width="106" height="235" viewBox="476 893 39 86" preserveAspectRatio="none">
+              <image data-image width="1327" height="1090" />
+            </svg>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g
+      style="transform:var(--cam-t2);transition:opacity 0.4s 0.6s,visibility 0.4s 0.6s,transform 1.1s 0.6s cubic-bezier(0.25,0.8,0.3,1)"
+      data-calque="la"
+      data-actif={actifs.includes('la')}
+    >
+      <g transform="translate(520 0) scale(-1 1)">
+        <svg
+          x="0"
+          y="200"
+          width="130"
+          height="178"
+          viewBox="44 14 422 578"
+          preserveAspectRatio="none"
+          overflow="visible"
+        >
+          <g style="transform-origin:255px 588px;animation:psaute 0.62s ease-in-out infinite">
+            <g style="transform-origin:275px 398px;animation:ppas-b 0.62s 0s ease-in-out infinite">
+              <ellipse cx="272" cy="400" rx="38" ry="34" fill="#EFE0CB" />
+              <svg x="238" y="361" width="194" height="143" viewBox="824 893 69 51" preserveAspectRatio="none">
+                <image data-image width="1327" height="1090" />
+              </svg>
+            </g>
+            <g style="transform-origin:245px 392px;animation:ppas-a 0.62s 0s ease-in-out infinite">
+              <ellipse cx="245" cy="392" rx="46" ry="34" fill="#EFE0CB" />
+              <svg x="78" y="363" width="215" height="212" viewBox="581 893 76 75" preserveAspectRatio="none">
+                <image data-image width="1327" height="1090" />
+              </svg>
+            </g>
+            <svg x="74" y="44" width="362" height="544" viewBox="4 893 128 193" preserveAspectRatio="none">
+              <image data-image width="1327" height="1090" />
+            </svg>
+            <g style="transform-origin:222px 236px;animation:phoche 1.24s 0s ease-in-out infinite">
+              <svg x="133" y="48" width="250" height="199" viewBox="663 893 89 70" preserveAspectRatio="none">
+                <image data-image width="1327" height="1090" />
+              </svg>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+  </svg>
+</div>

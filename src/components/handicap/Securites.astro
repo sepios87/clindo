@@ -1,0 +1,39 @@
+---
+import SceneAides from '~/art/SceneAides.astro';
+import ScenePlanB from '~/art/ScenePlanB.astro';
+---
+
+<div class="conteneur duo duo--cartes section--espacee">
+  <section class="bloc-info bloc-info--foret" aria-labelledby="plan-b-titre" data-revele>
+    <h2 class="titre titre--bloc" id="plan-b-titre">
+      Toujours un plan B
+    </h2>
+    <p>
+      Chaque commande importante garde un secours : l'interrupteur au mur, une télécommande, une vraie clé. Une batterie
+      peut prendre le relais pour l'essentiel en cas de coupure.
+    </p>
+    <p>
+      La domotique complète l'aide humaine, le bouton d'appel d'urgence et le matériel médical. Elle ne les remplace
+      pas.
+    </p>
+    <div class="bloc-info__scene" data-scene>
+      <ScenePlanB />
+    </div>
+  </section>
+  <section class="bloc-info bloc-info--safran" aria-labelledby="aides-titre" data-revele>
+    <h2 class="titre titre--bloc" id="aides-titre">
+      Des aides peuvent réduire la facture
+    </h2>
+    <p>
+      Selon l'âge, la situation et le projet : PCH auprès de la MDPH, APA auprès du département, MaPrimeAdapt' pour
+      certains travaux.
+    </p>
+    <p>
+      On vous indique les pistes et on détaille le devis pour le dossier. Attendez l'accord de l'organisme avant de
+      lancer les travaux.
+    </p>
+    <div class="bloc-info__scene" data-scene>
+      <SceneAides />
+    </div>
+  </section>
+</div>

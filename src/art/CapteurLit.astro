@@ -1,0 +1,34 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('capteurs');
+---
+
+<svg
+  viewBox="719 731 346 346"
+  width="108"
+  height="108"
+  style="flex:0 0 auto;width:108px;height:108px;font-family:inherit"
+  aria-hidden="true"
+  focusable="false"
+  class:list={[classe]}
+  {...planche}
+>
+  <svg x="719" y="731" width="346" height="346" viewBox="536 536 260 260" preserveAspectRatio="none">
+    <image data-image width="1125" height="800" />
+  </svg>
+  <path
+    d="M822 981h50"
+    stroke="#FFC04D"
+    stroke-width="22"
+    stroke-linecap="round"
+    opacity="0.5"
+    style="animation:lueur-i 2.4s 0s ease-in-out infinite"
+  />
+  <path d="M822 981h50" stroke="#F2A33A" stroke-width="10" stroke-linecap="round" />
+</svg>

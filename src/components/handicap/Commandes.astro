@@ -1,0 +1,59 @@
+---
+import SceneCommande from '~/art/SceneCommande.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { commandes } from '~/data/handicap';
+---
+
+<section class="conteneur section section--espacee" aria-labelledby="commandes-titre">
+  <div class="duo duo--entete">
+    <h2 class="titre titre--section" id="commandes-titre">
+      Avec quoi <span class="insecable">pouvez-vous</span> commander ?
+    </h2>
+    <p class="chapo texte-doux">Une seule action fiable suffit pour piloter toute la maison. Choisissez la vôtre.</p>
+  </div>
+  <selecteur-scene class="duo duo--cartes medaillons" data-etat="0">
+    <div class="commandes__liste" role="group" aria-label="Choisir une commande">
+      {commandes.map(({ calque, icone, nom }, rang) => (
+        <button
+          class="commandes__bouton"
+          type="button"
+          aria-pressed={rang === 0}
+          data-choix={rang}
+          data-montre={calque}
+        >
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <path
+              d={icone}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          {nom}
+        </button>
+      ))}
+    </div>
+    <div class="commandes__reponse" aria-live="polite">
+      <div class="vues">
+        {commandes.map(({ description, serrure, titre }, rang) => (
+          <Vue nom={rang} actif={rang === 0} classe="commandes__vue">
+            <h3 class="titre titre--bloc">{titre}</h3>
+            <p class="chapo">{description}</p>
+            <p>
+              <strong class="commandes__fort">Pour déverrouiller la porte.</strong> {serrure}
+            </p>
+          </Vue>
+        ))}
+      </div>
+      <div class="scene scene--cadree scene--piece scene--commande" data-scene>
+        <SceneCommande classe="carte__dessin" actifs={['o0']} />
+      </div>
+    </div>
+  </selecteur-scene>
+</section>
+
+<script>
+  import '~/scripts/selecteur-scene';
+</script>

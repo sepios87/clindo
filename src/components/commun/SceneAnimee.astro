@@ -1,0 +1,70 @@
+---
+/** Illustration fixe rendue vivante : lueur des lampes, ondes des appareils, vapeur. */
+import { listerEffets, type NomScene } from '~/data/effets';
+import { illustration } from '~/lib/illustrations';
+
+import Illustration from './Illustration.astro';
+
+interface Props {
+  alt: string;
+  classe?: string;
+  nom: NomScene;
+  prioritaire?: boolean;
+  tailles: string;
+}
+
+const { alt, classe, nom, prioritaire, tailles } = Astro.props;
+const { height, width } = illustration(nom);
+const effets = listerEffets(nom);
+const lueur = `lueur-${nom}`;
+const lueurs = effets.filter(({ type }) => type === 'lueur');
+const ondes = effets.filter(({ type }) => type === 'onde');
+const vapeurs = effets.filter(({ type }) => type === 'vapeur');
+---
+
+<div class:list={['scene', classe]} data-scene>
+  <Illustration nom={nom} alt={alt} tailles={tailles} prioritaire={prioritaire} />
+  {effets.length > 0 && (
+    <svg
+      class="scene__effets"
+      viewBox={`0 0 600 ${String(Math.round((600 * height) / width))}`}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <radialGradient id={lueur}>
+          <stop offset="0" stop-color="#FFC861" stop-opacity=".6" />
+          <stop offset="1" stop-color="#FFC861" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      {lueurs.map(({ rayon, x, y }) => (
+        <circle cx={x} cy={y} r={rayon} fill={`url(#${lueur})`} style="animation:lueur-i 3.6s ease-in-out infinite" />
+      ))}
+      {ondes.map(({ couleur = '#F2A33A', rayon, x, y }) =>
+        [0, 1.4].map((delai) => (
+          <circle
+            cx={x}
+            cy={y}
+            r={rayon}
+            fill="none"
+            stroke={couleur}
+            stroke-width="3"
+            style={`transform-origin:${String(x)}px ${String(y)}px;animation:onde 2.8s ${String(delai)}s ease-out infinite`}
+          />
+        )),
+      )}
+      {vapeurs.map(({ x, y }) =>
+        [0, 1].map((rang) => (
+          <path
+            d={`M${String(x + rang * 7)} ${String(y)}c-4-5 4-9 0-14s4-9 0-14`}
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="3"
+            stroke-linecap="round"
+            style={`animation:fum-i 3s ${String(rang * 0.7)}s ease-out infinite`}
+          />
+        )),
+      )}
+    </svg>
+  )}
+</div>

@@ -1,0 +1,297 @@
+/* La grande maison de l'accueil, de jour et de nuit. */
+@use '../abstracts/outils' as *;
+
+.maison {
+  --couleur-focus: var(--couleur-foret);
+
+  display: block;
+  padding-block: fluide(16, 24) fluide(14, 22);
+  overflow: hidden;
+  background: var(--couleur-brume);
+  transition:
+    background-color var(--duree-longue),
+    color var(--duree-longue);
+
+  &[data-moment='nuit'] {
+    color: var(--couleur-blanc);
+    background: var(--couleur-foret);
+  }
+
+  /* Grand écran : le texte à gauche, la maison à droite. Tout tient dans la hauteur de l'écran. */
+  &__contenu {
+    max-width: rem(1500);
+    margin-inline: auto;
+
+    @include a-partir(ordinateur) {
+      display: grid;
+      grid-template-rows: auto auto;
+      grid-template-columns: minmax(0, fluide(330, 450)) minmax(0, 1fr);
+      gap: clamp(#{rem(12)}, 2.6svh, #{rem(26)}) fluide(12, 28);
+      align-content: center;
+      padding-left: var(--marge-page);
+    }
+  }
+
+  &__intro {
+    @include colonne(clamp(#{rem(12)}, 1.9svh, #{rem(22)}));
+
+    align-items: center;
+    padding-inline: var(--marge-page);
+    text-align: center;
+
+    @include a-partir(ordinateur) {
+      align-items: flex-start;
+      align-self: end;
+      padding: 0;
+      text-align: left;
+    }
+  }
+
+  &__intro .titre {
+    @include a-partir(ordinateur) {
+      font-size: min(#{fluide(34, 56)}, 7svh);
+    }
+  }
+
+  &__intro .actions {
+    gap: rem(8) rem(12);
+
+    @include a-partir(ordinateur) {
+      justify-content: flex-start;
+    }
+  }
+
+  &__intro .chapo {
+    line-height: 1.4;
+  }
+
+  &__element {
+    animation: entre 0.7s var(--courbe-douce) both;
+
+    &:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+  }
+
+  /* Sur téléphone la maison déborde un peu : elle reste grande et tous ses points se touchent facilement. */
+  &__vue {
+    position: relative;
+    width: 108%;
+    margin: rem(2) 0 0 -4%;
+
+    @include a-partir(tablette) {
+      width: min(94%, #{rem(860)});
+      margin-inline: auto;
+    }
+
+    /* La largeur suit la hauteur libre sous l'en-tête, dans le format de l'image. */
+    @include a-partir(ordinateur) {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      place-self: center;
+      width: min(100%, (100svh - #{rem(170)}) * 1.531);
+      margin: 0;
+    }
+  }
+
+  &__zoom {
+    position: relative;
+    aspect-ratio: 1510 / 986;
+    transition: transform 1s cubic-bezier(0.3, 0.8, 0.3, 1);
+
+    @include a-partir(ordinateur) {
+      transform-origin: var(--repere-x, 50%) var(--repere-y, 50%);
+
+      .maison[data-repere] & {
+        transform: scale(1.09);
+      }
+    }
+  }
+
+  &__calque {
+    position: absolute;
+    inset: 0;
+    transition:
+      opacity 1.2s,
+      visibility 1.2s;
+  }
+
+  &__dessin {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--duree-moyenne);
+
+    &[data-planche='prete'] {
+      opacity: 1;
+    }
+  }
+
+  /* Tant que la maison n'est pas affichée, rien ne flotte au-dessus du vide. */
+  &__vie,
+  &__reperes {
+    transition: opacity var(--duree-moyenne);
+
+    @include avec-script {
+      .maison__vue:not([data-illustration='prete']) & {
+        opacity: 0;
+      }
+    }
+  }
+
+  &__repere {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: rem(44);
+    height: rem(44);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--rayon-rond);
+    translate: -50% -50%;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset: rem(9);
+      content: '';
+      background: var(--couleur-safran);
+      border-radius: var(--rayon-rond);
+    }
+
+    &::before {
+      animation: onde 2.6s var(--delai) ease-out infinite;
+    }
+
+    &::after {
+      border: 4px solid var(--couleur-blanc);
+      box-shadow: 0 6px 16px var(--couleur-ombre);
+      transition:
+        inset var(--duree-courte),
+        background-color var(--duree-courte);
+    }
+
+    &:hover::after {
+      inset: rem(6);
+    }
+
+    &[aria-pressed='true']::after {
+      inset: rem(2);
+      background: var(--couleur-foret);
+    }
+
+    @include a-partir(ordinateur) {
+      width: rem(60);
+      height: rem(60);
+
+      &::before,
+      &::after {
+        inset: rem(16);
+      }
+    }
+
+    @include sans-script {
+      display: none;
+    }
+  }
+
+  /* Sur téléphone, la bulle s'ouvre sous la maison. Sur grand écran, à côté du point touché. */
+  &__bulles {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    padding-inline: 4%;
+
+    @include a-partir(ordinateur) {
+      position: static;
+      padding: 0;
+    }
+  }
+
+  &__bulle {
+    display: none;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    gap: rem(6);
+    max-width: rem(460);
+    padding: rem(18) rem(22) rem(12);
+    margin-inline: auto;
+    color: var(--couleur-foret);
+    background: var(--couleur-blanc);
+    border-radius: rem(28);
+    box-shadow: var(--ombre-carte);
+    transform-origin: 50% 0;
+    animation: bulle 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+
+    &[data-actif='true'] {
+      display: flex;
+    }
+
+    @include a-partir(ordinateur) {
+      position: absolute;
+      top: calc(var(--y) - #{rem(70)});
+      left: calc(var(--x) + #{rem(42)});
+      width: rem(330);
+      transform-origin: 0 rem(70);
+
+      &--gauche {
+        left: calc(var(--x) - #{rem(372)});
+        transform-origin: 100% rem(70);
+      }
+    }
+  }
+
+  &__bulle-titre {
+    font-size: rem(24);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  &__texte--nuit,
+  &[data-moment='nuit'] &__texte--jour {
+    display: none;
+  }
+
+  &[data-moment='nuit'] &__texte--nuit {
+    display: block;
+  }
+
+  &__suivant {
+    display: inline-flex;
+    gap: rem(10);
+    align-items: center;
+    align-self: flex-start;
+    min-height: rem(48);
+    padding: 0;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+    background: none;
+    border: 0;
+  }
+
+  &__moments {
+    position: relative;
+    z-index: 3;
+    width: min(100% - 2 * var(--marge-page), #{rem(314)});
+    margin: rem(6) auto 0;
+    box-shadow: 0 20px 44px -22px var(--couleur-ombre);
+
+    @include a-partir(ordinateur) {
+      align-self: start;
+      margin: 0;
+    }
+
+    .segments__bouton[aria-pressed='true'] {
+      color: var(--couleur-blanc);
+      background: var(--couleur-foret);
+    }
+  }
+}

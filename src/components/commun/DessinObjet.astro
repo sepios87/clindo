@@ -1,0 +1,29 @@
+---
+import type { objets } from '~/data/objets';
+
+/** Le dessin d'un objet de la maison, d'après son nom. */
+import ObjetCafetiere from '~/art/ObjetCafetiere.astro';
+import ObjetLampe from '~/art/ObjetLampe.astro';
+import ObjetLaveLinge from '~/art/ObjetLaveLinge.astro';
+import ObjetPorte from '~/art/ObjetPorte.astro';
+import ObjetRadiateur from '~/art/ObjetRadiateur.astro';
+import ObjetVolet from '~/art/ObjetVolet.astro';
+
+interface Props {
+  classe: string;
+  id: (typeof objets)[number]['id'];
+}
+
+const { classe, id } = Astro.props;
+const dessins = {
+  cafetiere: ObjetCafetiere,
+  lampe: ObjetLampe,
+  'lave-linge': ObjetLaveLinge,
+  porte: ObjetPorte,
+  radiateur: ObjetRadiateur,
+  volet: ObjetVolet,
+};
+const Dessin = dessins[id];
+---
+
+<Dessin classe={classe} />

@@ -1,0 +1,40 @@
+@use '../abstracts/outils' as *;
+
+/* Les points forts du métier, avec un filet qui se trace au défilement. */
+.etapes {
+  display: grid;
+  gap: rem(20) rem(24);
+
+  @include a-partir(grand-telephone) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__etape {
+    @include colonne(rem(4));
+
+    position: relative;
+    padding-top: rem(18);
+    counter-increment: etape;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: rem(3);
+      content: '';
+      background: var(--couleur-safran);
+      transform-origin: 0 50%;
+      scale: var(--filet, 1) 1;
+    }
+  }
+
+  &__titre::before {
+    content: counter(etape) '. ';
+  }
+
+  &__texte {
+    line-height: 1.5;
+    color: var(--couleur-texte-doux);
+  }
+}

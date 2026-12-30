@@ -1,0 +1,28 @@
+---
+/** Version courte de « Gardez vos objets ». Le détail de chaque objet est sur la page Installation. */
+import DessinObjet from '~/components/commun/DessinObjet.astro';
+import { chemins } from '~/data/navigation';
+import { objets } from '~/data/objets';
+---
+
+<section class="conteneur section section--espacee objets-resume" aria-labelledby="objets-titre">
+  <div class="objets-resume__tete">
+    <h2 class="titre titre--section" id="objets-titre">
+      Gardez vos objets, on les rend malins
+    </h2>
+    <a class="bouton bouton--foret" href={`${chemins.installation}#objets`}>
+      Voir comment ça marche
+    </a>
+  </div>
+  <ul class="objets-resume__liste" role="list" data-scene>
+    {objets.map(({ court, id, titre }) => (
+      <li class="objets-resume__objet">
+        <DessinObjet id={id} classe="objets-resume__dessin" />
+        <div>
+          <h3 class="objets-resume__nom">{titre}</h3>
+          <p class="objets-resume__texte">{court}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

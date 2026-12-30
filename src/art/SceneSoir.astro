@@ -1,0 +1,47 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('scene-soir');
+---
+
+<svg viewBox="81 212 1096 967" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <svg x="81" y="212" width="1096" height="967" viewBox="4 4 1096 967" preserveAspectRatio="none">
+    <image data-image width="1321" height="1084" />
+  </svg>
+  <g style="transform-origin:705px 532px;animation:hhoche 4.4s 0s ease-in-out infinite">
+    <svg x="637" y="433" width="105" height="103" viewBox="4 977 105 103" preserveAspectRatio="none">
+      <image data-image width="1321" height="1084" />
+    </svg>
+  </g>
+  <g style="transform-origin:515px 574px;animation:hhoche 5s -1s ease-in-out infinite">
+    <svg x="446" y="484" width="112" height="99" viewBox="115 977 112 99" preserveAspectRatio="none">
+      <image data-image width="1321" height="1084" />
+    </svg>
+  </g>
+  <g style="transform-origin:625px 607px;animation:hrit 1.9s 0s ease-in-out infinite">
+    <svg x="554" y="525" width="111" height="81" viewBox="233 977 111 81" preserveAspectRatio="none">
+      <image data-image width="1321" height="1084" />
+    </svg>
+  </g>
+  <g style="transform-origin:915px 617px;animation:htige 6s 0s ease-in-out infinite">
+    <svg x="834" y="461" width="172" height="154" viewBox="1106 4 172 154" preserveAspectRatio="none">
+      <image data-image width="1321" height="1084" />
+    </svg>
+  </g>
+  <radialGradient id="scene-soir-a-s-soir-h1">
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="765"
+    cy="395"
+    r="170"
+    fill="url(#scene-soir-a-s-soir-h1)"
+    style="animation:hlueur 5s ease-in-out infinite"
+  />
+</svg>

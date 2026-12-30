@@ -1,0 +1,109 @@
+@use '../abstracts/outils' as *;
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-page);
+  padding-inline: var(--marge-page);
+  margin-inline: auto;
+}
+
+/* Écart entre l'en-tête et le premier panneau. */
+.entete + main > .panneau:first-child {
+  margin-top: var(--marge-panneau);
+}
+
+/* Bande arrondie de couleur, presque aussi large que l'écran. */
+.panneau {
+  position: relative;
+  padding-block: var(--espace-section);
+  margin-inline: var(--marge-panneau);
+  overflow: hidden;
+  border-radius: var(--rayon-panneau);
+
+  &--brume {
+    background: var(--couleur-brume);
+  }
+
+  &--sable {
+    background: var(--couleur-sable);
+  }
+
+  &--sauge {
+    background: var(--couleur-sauge);
+  }
+
+  &--foret {
+    --couleur-focus: var(--couleur-safran);
+    --couleur-focus-contour: var(--couleur-foret);
+
+    color: var(--couleur-blanc);
+    background: var(--couleur-foret);
+  }
+}
+
+.section {
+  @include colonne(var(--espace-bloc));
+
+  &--espacee {
+    padding-block: var(--espace-section);
+  }
+
+  &--sous-panneau {
+    padding-top: var(--espace-section);
+  }
+
+  &--avant-panneau {
+    padding-bottom: var(--espace-section);
+  }
+}
+
+/* Deux colonnes dès qu'il y a la place, une seule sur téléphone. */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espace-bloc) fluide(32, 76);
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  &--entete {
+    gap: rem(14) fluide(32, 76);
+
+    @include a-partir(ordinateur) {
+      align-items: end;
+    }
+  }
+
+  &--haut {
+    @include a-partir(ordinateur) {
+      align-items: start;
+    }
+  }
+
+  &--cartes {
+    gap: rem(18);
+    align-items: stretch;
+  }
+}
+
+.pile {
+  @include colonne(rem(22));
+
+  align-items: flex-start;
+
+  &--serree {
+    gap: rem(12);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(12);
+
+  &--centrees {
+    justify-content: center;
+  }
+}

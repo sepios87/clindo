@@ -1,0 +1,14 @@
+---
+/** Un texte parmi plusieurs, affiché quand le choix correspondant est actif. À placer dans un bloc `.vues`. */
+interface Props {
+  actif: boolean;
+  classe?: string;
+  nom: number | string;
+}
+
+const { actif, classe, nom } = Astro.props;
+---
+
+<div class:list={['vues__vue', classe]} data-vue={nom} data-actif={String(actif)}>
+  <slot />
+</div>

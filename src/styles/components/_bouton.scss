@@ -1,0 +1,61 @@
+@use '../abstracts/outils' as *;
+
+.bouton {
+  @include au-survol(0 -3px);
+
+  display: inline-flex;
+  gap: rem(12);
+  align-items: center;
+  justify-content: center;
+  min-height: rem(58);
+  padding: rem(12) rem(28);
+  font-size: rem(19);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--couleur-foret);
+  text-align: center;
+  text-decoration: none;
+  background: var(--couleur-blanc);
+  border: 2px solid transparent;
+  border-radius: var(--rayon-pilule);
+  transition:
+    background-color var(--duree-courte),
+    box-shadow var(--duree-courte),
+    translate var(--duree-courte),
+    scale var(--duree-courte);
+
+  &:hover {
+    box-shadow: 0 14px 24px -14px var(--couleur-ombre);
+  }
+
+  &:active {
+    scale: 0.97;
+  }
+
+  &--safran {
+    background: var(--couleur-safran);
+  }
+
+  &--foret {
+    color: var(--couleur-blanc);
+    background: var(--couleur-foret);
+  }
+
+  &--brume {
+    background: var(--couleur-brume-claire);
+  }
+
+  &--compact {
+    min-height: rem(50);
+    padding: rem(8) rem(22);
+    font-size: rem(18);
+  }
+
+  &--large {
+    width: 100%;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.6;
+  }
+}

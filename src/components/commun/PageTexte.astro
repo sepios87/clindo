@@ -1,0 +1,23 @@
+---
+/** Page de texte simple : mentions légales, données personnelles, accessibilité. */
+import Gabarit from '~/layouts/Gabarit.astro';
+
+import Ariane from './Ariane.astro';
+
+interface Props {
+  description: string;
+  titre: string;
+}
+
+const { description, titre } = Astro.props;
+---
+
+<Gabarit titre={`${titre} | Clindo`} description={description} nom={titre} avecRappel={false}>
+  <article class="conteneur">
+    <div class="prose">
+      <Ariane nom={titre} />
+      <h1 class="titre titre--section">{titre}</h1>
+      <slot />
+    </div>
+  </article>
+</Gabarit>

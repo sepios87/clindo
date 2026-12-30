@@ -1,0 +1,30 @@
+---
+interface Props {
+  classe?: string;
+  nom: keyof typeof traces;
+  taille?: number;
+}
+
+const traces = {
+  coche: { boite: '0 0 18 18', trace: 'm3 9 4 5 8-10' },
+  confort: { boite: '0 0 24 24', trace: 'M2 19 7.500 5 13 19M4 14.500h7M15 19l3.500-9 3.500 9M16.200 16h4.600' },
+  fermer: { boite: '0 0 18 18', trace: 'm3 3 12 12M15 3 3 15' },
+  fleche: { boite: '0 0 20 16', trace: 'M1 8h17M12 2l6 6-6 6' },
+  menu: { boite: '0 0 24 24', trace: 'M3 7h18M3 12h18M3 17h12' },
+  plus: { boite: '0 0 22 22', trace: 'M11 2v18M2 11h18' },
+} as const;
+
+const { classe, nom, taille = 20 } = Astro.props;
+const { boite, trace } = traces[nom];
+---
+
+<svg class:list={[classe]} width={taille} height={taille} viewBox={boite} aria-hidden="true" focusable="false">
+  <path
+    d={trace}
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+</svg>

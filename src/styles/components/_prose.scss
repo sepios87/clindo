@@ -1,0 +1,33 @@
+/* Pages de texte : mentions légales, données personnelles, accessibilité, messages. */
+@use '../abstracts/outils' as *;
+
+.prose {
+  @include colonne(rem(18));
+
+  max-width: rem(820);
+  padding-block: fluide(28, 56) var(--espace-section);
+
+  &__titre {
+    margin-top: rem(18);
+  }
+
+  &__liste {
+    @include colonne(rem(8));
+
+    padding-left: 1.2em;
+  }
+}
+
+/* Haut des pages secondaires : texte d'un côté, illustration de l'autre. */
+.ouverture {
+  padding-block: fluide(20, 40) fluide(28, 64);
+  view-transition-name: ouverture;
+}
+
+.message {
+  @include colonne(rem(24));
+
+  align-items: center;
+  padding-block: fluide(28, 56) var(--espace-section);
+  text-align: center;
+}

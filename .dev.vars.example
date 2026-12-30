@@ -1,0 +1,5 @@
+# Copier ce fichier en .dev.vars pour essayer le formulaire en local (npm run apercu).
+# En ligne : npx wrangler secret put BREVO_API_KEY (puis les deux autres).
+BREVO_API_KEY=
+EMAIL_DESTINATAIRE=
+EMAIL_EXPEDITEUR=

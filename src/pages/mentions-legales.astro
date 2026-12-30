@@ -1,0 +1,40 @@
+---
+import ACompleter from '~/components/commun/ACompleter.astro';
+import PageTexte from '~/components/commun/PageTexte.astro';
+import { site } from '~/data/site';
+
+const adresse = [site.adresse, site.codePostal, site.ville].filter(Boolean).join(' ');
+---
+
+<PageTexte titre="Mentions légales" description="Qui édite et héberge le site Clindo, et comment nous joindre.">
+  <h2 class="titre titre--carte prose__titre">Éditeur du site</h2>
+  <ul class="prose__liste">
+    <li>
+      Raison sociale : <ACompleter valeur={site.raisonSociale} />
+    </li>
+    <li>
+      Forme juridique : <ACompleter valeur={site.formeJuridique} />
+    </li>
+    <li>
+      SIRET : <ACompleter valeur={site.siret} />
+    </li>
+    <li>
+      Adresse : <ACompleter valeur={adresse} />
+    </li>
+    <li>
+      E-mail : <ACompleter valeur={site.email} />
+    </li>
+    <li>
+      Directeur ou directrice de la publication : <ACompleter valeur={site.directeurPublication} />
+    </li>
+  </ul>
+  <h2 class="titre titre--carte prose__titre">Hébergement</h2>
+  <p>
+    Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.{' '}
+    <a href="https://www.cloudflare.com/fr-fr/" rel="noopener">
+      www.cloudflare.com
+    </a>
+  </p>
+  <h2 class="titre titre--carte prose__titre">Textes et illustrations</h2>
+  <p>Les textes, le logo et les illustrations de ce site ne peuvent pas être repris sans accord écrit.</p>
+</PageTexte>

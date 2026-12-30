@@ -1,0 +1,206 @@
+/* Sections de la page « Handicap et grand âge ». */
+@use '../abstracts/outils' as *;
+
+.commandes {
+  &__liste {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(12);
+
+    @include sans-script {
+      display: none;
+    }
+  }
+
+  &__bouton {
+    @include colonne(rem(16));
+    @include au-survol(0 -3px);
+
+    justify-content: space-between;
+    min-height: fluide(124, 150);
+    padding: fluide(16, 24);
+    font-size: fluide(18, 21);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--couleur-foret);
+    text-align: left;
+    letter-spacing: -0.02em;
+    background: var(--couleur-brume-claire);
+    border: 0;
+    border-radius: rem(28);
+    transition:
+      background-color var(--duree-courte),
+      translate var(--duree-courte);
+
+    &[aria-pressed='true'] {
+      background: var(--couleur-safran);
+    }
+  }
+
+  &__reponse {
+    @include colonne(rem(20));
+
+    padding: fluide(22, 48);
+    color: var(--couleur-blanc);
+    background: var(--couleur-foret);
+    border-radius: var(--rayon-carte);
+  }
+
+  &__vue {
+    @include colonne(rem(16));
+  }
+
+  &__fort {
+    font-weight: 600;
+    color: var(--couleur-safran);
+  }
+}
+
+.evolution {
+  @include colonne(fluide(24, 32));
+
+  padding: fluide(20, 48);
+  background: var(--couleur-blanc);
+  border-radius: var(--rayon-carte);
+
+  &__frise {
+    display: grid;
+    gap: rem(8);
+
+    @include a-partir(tablette) {
+      position: relative;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      justify-items: center;
+
+      &::before,
+      &::after {
+        position: absolute;
+        top: calc(50% - #{rem(2)});
+        right: 16%;
+        left: 16%;
+        height: rem(4);
+        content: '';
+        background: var(--couleur-filet);
+      }
+
+      &::after {
+        background: var(--couleur-safran);
+        transform-origin: 0 50%;
+        scale: calc(var(--rang, 0) / 2) 1;
+        transition: scale 0.8s var(--courbe-douce);
+      }
+    }
+
+    @include sans-script {
+      display: none;
+    }
+  }
+
+  &__moment {
+    position: relative;
+    z-index: 1;
+    background: var(--couleur-brume);
+  }
+
+  &__vue {
+    @include colonne(rem(16));
+  }
+}
+
+.gestes {
+  display: grid;
+  gap: rem(28) rem(40);
+
+  @include a-partir(grand-telephone) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__geste {
+    @include colonne(rem(6));
+  }
+}
+
+.situations {
+  background: var(--couleur-brume);
+  transition:
+    background-color 0.8s,
+    color 0.8s;
+
+  &:has([data-etat='0'], [data-etat='3']) {
+    --couleur-focus: var(--couleur-safran);
+    --couleur-focus-contour: var(--couleur-foret);
+
+    color: var(--couleur-blanc);
+    background: var(--couleur-foret);
+  }
+
+  /* Téléphone : titre, image, choix. Grand écran : l'image à droite, sur toute la hauteur. */
+  &__scene {
+    order: 1;
+
+    @include a-partir(ordinateur) {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      order: 0;
+    }
+  }
+
+  &__choix {
+    order: 2;
+  }
+
+  &__liste {
+    @include colonne(rem(10));
+
+    width: 100%;
+  }
+
+  &__bouton {
+    @include colonne(rem(4));
+    @include au-survol(rem(4));
+
+    width: 100%;
+    min-height: rem(70);
+    padding: rem(16) rem(22);
+    line-height: 1.45;
+    color: var(--couleur-foret);
+    text-align: left;
+    background: var(--couleur-blanc);
+    border: 0;
+    border-radius: rem(24);
+    transition:
+      background-color var(--duree-courte),
+      translate var(--duree-courte);
+
+    &[aria-pressed='true'] {
+      background: var(--couleur-safran);
+    }
+  }
+
+  &__titre {
+    font-size: rem(21);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+.bloc-info {
+  @include colonne(rem(18));
+
+  padding: fluide(22, 48);
+  border-radius: var(--rayon-carte);
+
+  &--foret {
+    color: var(--couleur-blanc);
+    background: var(--couleur-foret);
+  }
+
+  &--safran {
+    background: var(--couleur-safran);
+  }
+
+  &__scene {
+    padding-top: rem(12);
+    margin-top: auto;
+  }
+}

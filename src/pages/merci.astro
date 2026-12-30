@@ -1,0 +1,24 @@
+---
+import SceneAppel from '~/art/SceneAppel.astro';
+import { chemins } from '~/data/navigation';
+import Gabarit from '~/layouts/Gabarit.astro';
+---
+
+<Gabarit
+  titre="C'est noté, on vous répond | Clindo"
+  description="Votre demande de rappel est bien arrivée."
+  nom="Merci"
+  indexable={false}
+  avecRappel={false}
+>
+  <div class="conteneur message">
+    <div class="scene scene--petite" data-scene>
+      <SceneAppel classe="scene__dessin" />
+    </div>
+    <h1 class="titre titre--page titre--interieur">C'est noté !</h1>
+    <p class="chapo">Votre demande est bien arrivée. On vous répond au moment choisi.</p>
+    <a class="bouton bouton--foret" href={chemins.accueil}>
+      Retour à l'accueil
+    </a>
+  </div>
+</Gabarit>

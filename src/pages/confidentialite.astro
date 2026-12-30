@@ -1,0 +1,47 @@
+---
+import ACompleter from '~/components/commun/ACompleter.astro';
+import PageTexte from '~/components/commun/PageTexte.astro';
+import { site } from '~/data/site';
+---
+
+<PageTexte
+  titre="Vos données"
+  description="Ce que Clindo fait du numéro que vous laissez, combien de temps il est gardé et comment le faire supprimer."
+>
+  <p class="chapo">Vous laissez votre numéro pour être rappelé ou recevoir un SMS. Il ne sert à rien d'autre.</p>
+  <h2 class="titre titre--carte prose__titre">Ce qui est envoyé</h2>
+  <p>
+    Votre prénom si vous l'écrivez, votre numéro de téléphone, le moment qui vous arrange et votre préférence entre un
+    appel et un SMS.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Ce qui n'est jamais envoyé</h2>
+  <p>
+    Les envies cochées dans votre journée restent dans votre navigateur. Elles s'effacent quand vous fermez la page.
+    Nous ne vous demandons aucune information de santé sur ce site.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Qui reçoit votre demande</h2>
+  <p>
+    {site.nom}, qui vous répond. La demande est transmise par e-mail avec le service Brevo, et le site est hébergé par
+    Cloudflare. Ces deux prestataires ne peuvent pas s'en servir pour autre chose.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Combien de temps</h2>
+  <p>
+    Si l'échange ne donne pas de suite, votre numéro est supprimé au plus tard trois mois après votre demande. Si un
+    projet démarre, il est gardé avec le dossier.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Cookies</h2>
+  <p>
+    Aucun cookie, aucune mesure d'audience. Vos réglages de confort de lecture sont gardés sur votre appareil, et nulle
+    part ailleurs.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Vos droits</h2>
+  <p>
+    Vous pouvez demander à voir, corriger ou supprimer vos données, à cette adresse : <ACompleter valeur={site.email} />
+    . La base légale est votre demande : c'est vous qui choisissez d'être contacté. Si la réponse ne vous convient pas,
+    vous pouvez saisir la{' '}
+    <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">
+      CNIL
+    </a>
+    .
+  </p>
+</PageTexte>

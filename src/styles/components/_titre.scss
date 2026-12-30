@@ -1,0 +1,74 @@
+@use '../abstracts/outils' as *;
+
+.titre {
+  font-weight: 600;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+
+  &--page {
+    max-width: 13em;
+    font-size: var(--taille-titre-1);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+  }
+
+  /* Pages intérieures : le titre partage la largeur avec une illustration. */
+  &--interieur {
+    font-size: fluide(38, 74);
+  }
+
+  &--section {
+    font-size: var(--taille-titre-2);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+
+  &--bloc {
+    font-size: fluide(28, 44);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  &--carte {
+    font-size: var(--taille-titre-3);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+
+  &--court {
+    max-width: 15em;
+  }
+}
+
+.chapo {
+  max-width: 34em;
+  font-size: var(--taille-chapo);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.texte-doux {
+  color: var(--couleur-texte-doux);
+}
+
+.ariane {
+  font-size: var(--taille-petit);
+
+  &__liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 rem(10);
+  }
+
+  &__etape {
+    display: inline-flex;
+    gap: rem(10);
+    align-items: center;
+    min-height: rem(44);
+
+    &:not(:last-child)::after {
+      content: '/' / '';
+      opacity: 0.6;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+---
+/** Questions fréquentes : un personnage différent accueille chaque question. */
+import SceneQuestions from '~/art/SceneQuestions.astro';
+import Icone from '~/components/commun/Icone.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { bulleAccueil, questions } from '~/data/questions';
+
+const paroles = [bulleAccueil, ...questions.map(({ bulle }) => bulle)];
+---
+
+<section class="conteneur section--avant-panneau" aria-labelledby="questions-titre">
+  <accordeon-scene class="personnages" data-etat="0" data-repos="0">
+    <div class="duo duo--haut">
+      <div class="pile">
+        <h2 class="titre titre--section" id="questions-titre">
+          Vous vous demandez sûrement…
+        </h2>
+        <div class="scene scene--cadree scene--questions" aria-hidden="true" data-scene>
+          <SceneQuestions actifs={['o0']} />
+          <div class="parole vues">
+            {paroles.map((parole, rang) => (
+              <Vue nom={rang} actif={rang === 0}>
+                <p class="parole__bulle">{parole}</p>
+              </Vue>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="accordeon">
+        {questions.map(({ question, reponse }, rang) => (
+          <details class="accordeon__bloc" name="questions" data-etape={rang + 1}>
+            <summary class="accordeon__titre">
+              <h3 class="accordeon__question">{question}</h3>
+              <Icone nom="plus" taille={22} classe="accordeon__signe" />
+            </summary>
+            <p class="accordeon__reponse">{reponse}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </accordeon-scene>
+</section>
+
+<script>
+  import '~/scripts/accordeon-scene';
+</script>

@@ -1,0 +1,20 @@
+---
+import Rappel from '~/components/commun/Rappel.astro';
+import Gabarit from '~/layouts/Gabarit.astro';
+---
+
+<Gabarit
+  titre="Votre demande n'est pas partie | Clindo"
+  description="La demande de rappel n'a pas pu être envoyée."
+  nom="Demande non envoyée"
+  indexable={false}
+>
+  <div class="conteneur message">
+    <h1 class="titre titre--page titre--interieur">Votre demande n'est pas partie</h1>
+    <p class="chapo">
+      Vérifiez que votre numéro contient bien 10 chiffres, puis réessayez. Pour un SMS, il doit commencer par 06 ou 07.
+      Si le problème continue, attendez une minute avant de recommencer.
+    </p>
+  </div>
+  <Rappel />
+</Gabarit>

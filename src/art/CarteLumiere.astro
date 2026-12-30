@@ -1,0 +1,300 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+  /** Calques visibles au premier rendu. */
+  actifs?: readonly string[];
+}
+
+const { classe, actifs = [] } = Astro.props;
+const planche = await chargerPlanche('carte-lumiere');
+---
+
+<svg
+  viewBox="0 100 1140 800"
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  focusable="false"
+  class:list={[classe]}
+  {...planche}
+>
+  <defs>
+    <radialGradient id="carte-lumiere-l-hc">
+      <stop offset="0" stop-color="#FFC861" stop-opacity="0.95" />
+      <stop offset="0.45" stop-color="#FFB847" stop-opacity="0.38" />
+      <stop offset="1" stop-color="#FFB847" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="carte-lumiere-l-hr">
+      <stop offset="0" stop-color="#E4572E" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#E4572E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="carte-lumiere-l-gv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2C5B47" />
+      <stop offset="1" stop-color="#1B4433" />
+    </linearGradient>
+    <linearGradient id="carte-lumiere-l-gb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3B075" />
+      <stop offset="1" stop-color="#CD9556" />
+    </linearGradient>
+    <linearGradient id="carte-lumiere-l-gm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF5EC" />
+      <stop offset="1" stop-color="#E6DACA" />
+    </linearGradient>
+    <linearGradient id="carte-lumiere-l-gr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDE96" stop-opacity="0.62" />
+      <stop offset="1" stop-color="#FFDE96" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="carte-lumiere-l-gf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6C27A" />
+      <stop offset="1" stop-color="#F7E3C0" />
+    </linearGradient>
+    <linearGradient id="carte-lumiere-l-gs" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.55" />
+    </linearGradient>
+    <clipPath id="carte-lumiere-l-c-e">
+      <rect x="130" y="110" width="340" height="722" />
+    </clipPath>
+    <clipPath id="carte-lumiere-l-c-t">
+      <rect x="0" y="0" width="118" height="196" rx="14" />
+    </clipPath>
+    <clipPath id="carte-lumiere-l-c-f">
+      <rect x="2060" y="84" width="560" height="330" />
+    </clipPath>
+  </defs>
+  <svg x="0" y="-60" width="1450" height="1024" viewBox="4 4 1450 1024" preserveAspectRatio="none">
+    <image data-image width="2001" height="1683" />
+  </svg>
+  <clipPath id="carte-lumiere-f-l">
+    <rect x="640" y="70" width="420" height="310" />
+  </clipPath>
+  <rect x="620" y="50" width="460" height="354" rx="8" fill="#1B4433" />
+  <g clip-path="url(#carte-lumiere-f-l)">
+    <rect x="640" y="70" width="420" height="310" style="fill:var(--lum-ciel);transition:fill 1.6s" />
+    <rect
+      x="640"
+      y="70"
+      width="420"
+      height="310"
+      fill="url(#carte-lumiere-l-gs)"
+      style="opacity:var(--lum-clair);transition:opacity 1.6s"
+    />
+    <g style="transform:var(--lum-sol);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+      <circle cx="850" cy="194" r="44" fill="#FFF3CF" />
+      <circle cx="850" cy="194" r="120" fill="url(#carte-lumiere-l-hc)" />
+    </g>
+    <g style="transform:var(--lum-lune);transition:transform 1.8s cubic-bezier(0.4,0,0.3,1)">
+      <path d="M900.4 119.6a44 44 0 1 0 42 60 36 36 0 0 1-42-60Z" fill="#FFF1C9" />
+    </g>
+    <g fill="#FFF6DC" style="opacity:var(--lum-noir);transition:opacity 1.6s">
+      <circle cx="690.4" cy="132" r="5" style="animation:scint 2s 0s ease-in-out infinite" />
+      <circle cx="766" cy="181.6" r="4" style="animation:scint 3s 0.4s ease-in-out infinite" />
+      <circle cx="740.8" cy="101" r="3" style="animation:scint 4s 0.8s ease-in-out infinite" />
+      <circle cx="997" cy="113.4" r="4" style="animation:scint 2s 1.2s ease-in-out infinite" />
+      <circle cx="1018" cy="212.6" r="5" style="animation:scint 3s 1.6s ease-in-out infinite" />
+      <circle cx="816.4" cy="138.2" r="3" style="animation:scint 4s 2s ease-in-out infinite" />
+    </g>
+    <ellipse cx="724" cy="417.2" rx="260.4" ry="111.6" style="fill:var(--lum-colline);transition:fill 1.6s" />
+    <svg x="850" y="181.6" width="223.2" height="198.4" viewBox="1546 1034 246 217" preserveAspectRatio="none">
+      <image data-image width="2001" height="1683" />
+    </svg>
+    <rect
+      x="640"
+      y="70"
+      width="420"
+      height="310"
+      fill="#0C2A30"
+      style="opacity:var(--lum-dehors);transition:opacity 1.6s"
+    />
+    <g style="transform:var(--lum-volet);transition:transform 1.6s cubic-bezier(0.4,0,0.3,1)">
+      <rect x="640" y="70" width="420" height="310" fill="#28503F" />
+      <rect x="640" y="70" width="420" height="24.182" rx="4" fill="#376450" />
+      <rect x="640" y="98.182" width="420" height="24.182" rx="4" fill="#3C6A55" />
+      <rect x="640" y="126.364" width="420" height="24.182" rx="4" fill="#376450" />
+      <rect x="640" y="154.545" width="420" height="24.182" rx="4" fill="#3C6A55" />
+      <rect x="640" y="182.727" width="420" height="24.182" rx="4" fill="#376450" />
+      <rect x="640" y="210.909" width="420" height="24.182" rx="4" fill="#3C6A55" />
+      <rect x="640" y="239.091" width="420" height="24.182" rx="4" fill="#376450" />
+      <rect x="640" y="267.273" width="420" height="24.182" rx="4" fill="#3C6A55" />
+      <rect x="640" y="295.455" width="420" height="24.182" rx="4" fill="#376450" />
+      <rect x="640" y="323.636" width="420" height="24.182" rx="4" fill="#3C6A55" />
+      <rect x="640" y="351.818" width="420" height="24.182" rx="4" fill="#376450" />
+      <rect x="640" y="368" width="420" height="12" fill="#1B4433" />
+    </g>
+  </g>
+  <rect x="843" y="70" width="14" height="310" fill="url(#carte-lumiere-l-gv)" />
+  <rect x="634" y="64" width="432" height="322" rx="4" fill="none" stroke="#28503F" stroke-width="14" />
+  <rect x="612" y="12" width="476" height="50" rx="10" fill="url(#carte-lumiere-l-gv)" />
+  <rect x="606" y="396" width="488" height="20" rx="8" fill="#FBF6EE" />
+  <path
+    d="M640 380h420l200 560H560Z"
+    fill="url(#carte-lumiere-l-gr)"
+    style="opacity:var(--lum-rayon);transition:opacity 1.4s"
+  />
+  <rect x="26" y="616" width="122" height="226" rx="16" fill="url(#carte-lumiere-l-gb)" />
+  <path d="M36 690h102M36 762h102" stroke="#A8743A" stroke-width="4" />
+  <svg x="28" y="500" width="112" height="116" viewBox="792 1473 123 127" preserveAspectRatio="none">
+    <image data-image width="2001" height="1683" />
+  </svg>
+  <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="vide" data-actif={actifs.includes('vide')}>
+    <svg
+      x="102"
+      y="514.95"
+      width="675.45"
+      height="341.05"
+      viewBox="40 109 711 359"
+      preserveAspectRatio="none"
+      overflow="visible"
+    >
+      <g>
+        <svg x="70" y="139" width="651" height="325" viewBox="889 1034 651 325" preserveAspectRatio="none">
+          <image data-image width="2001" height="1683" />
+        </svg>
+      </g>
+    </svg>
+  </g>
+  <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="nuit-p" data-actif={actifs.includes('nuit-p')}>
+    <svg
+      x="102"
+      y="473.15"
+      width="677.35"
+      height="382.85"
+      viewBox="39 543 713 403"
+      preserveAspectRatio="none"
+      overflow="visible"
+    >
+      <g>
+        <svg x="69" y="573" width="653" height="369" viewBox="230 1034 653 369" preserveAspectRatio="none">
+          <image data-image width="2001" height="1683" />
+        </svg>
+        <g style="transform-origin:540px 872px;animation:prespire 4s 0s ease-in-out infinite">
+          <svg x="362" y="667" width="356" height="206" viewBox="4 1473 356 206" preserveAspectRatio="none">
+            <image data-image width="2001" height="1683" />
+          </svg>
+        </g>
+      </g>
+    </svg>
+  </g>
+  <g
+    style="transform:var(--lum-t-matin-p);transition:opacity 0.6s,visibility 0.6s,transform 0.9s cubic-bezier(0.3,0.8,0.3,1)"
+    data-calque="matin-p"
+    data-actif={actifs.includes('matin-p')}
+  >
+    <svg
+      x="788.25"
+      y="197.2"
+      width="283.5"
+      height="660.8"
+      viewBox="25 35 405 944"
+      preserveAspectRatio="none"
+      overflow="visible"
+    >
+      <g>
+        <svg x="55" y="65" width="345" height="910" viewBox="1460 4 266 701" preserveAspectRatio="none">
+          <image data-image width="2001" height="1683" />
+        </svg>
+        <g style="transform-origin:230px 262px;animation:phoche 4.4s 0s ease-in-out infinite">
+          <svg x="142" y="72" width="149" height="201" viewBox="499 1473 115 155" preserveAspectRatio="none">
+            <image data-image width="2001" height="1683" />
+          </svg>
+        </g>
+        <g style="transform-origin:140px 430px;animation:pboit 5s 0s ease-in-out infinite">
+          <svg x="126" y="344" width="160" height="109" viewBox="1012 1473 123 84" preserveAspectRatio="none">
+            <image data-image width="2001" height="1683" />
+          </svg>
+          <path
+            d="M238 338c-8-9 8-16 0-27s8-16 0-26"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="5"
+            stroke-linecap="round"
+            style="animation:pfumee 2.8s 0s ease-out infinite;opacity:0"
+          />
+          <path
+            d="M251 338c-8-9 8-16 0-27s8-16 0-26"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="5"
+            stroke-linecap="round"
+            style="animation:pfumee 2.8s 0.7s ease-out infinite;opacity:0"
+          />
+          <path
+            d="M264 338c-8-9 8-16 0-27s8-16 0-26"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="5"
+            stroke-linecap="round"
+            style="animation:pfumee 2.8s 1.4s ease-out infinite;opacity:0"
+          />
+        </g>
+      </g>
+    </svg>
+  </g>
+  <g
+    style="transform:var(--lum-t-jour-p);transition:opacity 0.6s,visibility 0.6s,transform 0.9s cubic-bezier(0.3,0.8,0.3,1)"
+    data-calque="jour-p"
+    data-actif={actifs.includes('jour-p')}
+  >
+    <svg
+      x="808.9"
+      y="440.8"
+      width="242.2"
+      height="417.2"
+      viewBox="1106 0 346 596"
+      preserveAspectRatio="none"
+      overflow="visible"
+    >
+      <g>
+        <svg x="1136" y="30" width="286" height="562" viewBox="4 1034 220 433" preserveAspectRatio="none">
+          <image data-image width="2001" height="1683" />
+        </svg>
+        <g style="transform-origin:1252px 213px;animation:prit 2.4s 0s ease-in-out infinite">
+          <svg x="1146" y="35" width="215" height="188" viewBox="620 1473 166 145" preserveAspectRatio="none">
+            <image data-image width="2001" height="1683" />
+          </svg>
+        </g>
+        <g style="transform-origin:1328px 250px;animation:psalue 0.8s 0s ease-in-out infinite">
+          <svg x="1306" y="139" width="111" height="139" viewBox="921 1473 85 107" preserveAspectRatio="none">
+            <image data-image width="2001" height="1683" />
+          </svg>
+        </g>
+      </g>
+    </svg>
+  </g>
+  <g
+    style="transform:var(--lum-t-soir-p);transition:opacity 0.6s,visibility 0.6s,transform 0.9s cubic-bezier(0.3,0.8,0.3,1)"
+    data-calque="soir-p"
+    data-actif={actifs.includes('soir-p')}
+  >
+    <svg
+      x="434.7"
+      y="368.7"
+      width="250.6"
+      height="503.3"
+      viewBox="392 180 358 719"
+      preserveAspectRatio="none"
+      overflow="visible"
+    >
+      <g>
+        <svg x="422" y="210" width="298" height="685" viewBox="1732 4 229 527" preserveAspectRatio="none">
+          <image data-image width="2001" height="1683" />
+        </svg>
+        <g style="transform-origin:572px 420px;animation:phoche 5s 0s ease-in-out infinite">
+          <svg x="477" y="214" width="165" height="215" viewBox="366 1473 127 166" preserveAspectRatio="none">
+            <image data-image width="2001" height="1683" />
+          </svg>
+        </g>
+      </g>
+    </svg>
+  </g>
+  <rect
+    width="1450"
+    height="1000"
+    style="fill:var(--lum-voile);opacity:var(--lum-force);mix-blend-mode:multiply;transition:fill 1.4s,opacity 1.4s"
+  />
+  <g style="opacity:var(--lum-lampe);transition:opacity 1.4s">
+    <circle cx="84" cy="556" r="620" fill="url(#carte-lumiere-l-hc)" />
+    <circle cx="84" cy="556" r="260" fill="url(#carte-lumiere-l-hc)" />
+  </g>
+</svg>

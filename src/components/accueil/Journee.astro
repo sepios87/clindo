@@ -1,0 +1,134 @@
+---
+/** « Composez votre journée » : la première image est calculée à la construction du site, la suite dans le navigateur. */
+import SceneJournee from '~/art/SceneJournee.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { journee, profils } from '~/data/journee';
+import { choisirConseils } from '~/lib/conseils';
+import { calculerMonde } from '~/lib/monde';
+import { enStyle } from '~/lib/style';
+
+const depart = calculerMonde({ envies: [], etroit: true, film: null, focus: null, heure: 0, profil: 0 });
+const conseils = choisirConseils({ envies: [], profil: 0 });
+const moments = journee.flatMap(({ choix, heure, textes, titre }, rang) =>
+  choix.map((envies, profil) => ({
+    envies,
+    heure,
+    nom: `${String(rang)}-${String(profil)}`,
+    texte: textes[profil],
+    titre,
+  })),
+);
+---
+
+<journee-composee
+  class="panneau journee"
+  id="journee"
+  data-mode="compose"
+  data-ton="jour"
+  style={enStyle(depart.variables)}
+>
+  <section class="conteneur journee__contenu" aria-labelledby="journee-titre">
+    <div class="journee__tete">
+      <h2 class="titre titre--section journee__titre" id="journee-titre">
+        Composez votre journée, regardez-la vivre
+      </h2>
+      <div class="journee__consigne">
+        <p>Cochez vos envies, on vous dit par où commencer.</p>
+        <div class="puces journee__profils" role="group" aria-label="Pour qui est la maison">
+          {profils.map((profil, rang) => (
+            <button class="puce puce--blanche" type="button" aria-pressed={rang === 0} data-profil={rang}>
+              {profil}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="journee__heures" role="group" aria-label="Choisir une heure">
+      {journee.map(({ heure }, rang) => (
+        <button
+          class="journee__heure"
+          type="button"
+          aria-pressed={rang === 0}
+          data-heure={rang}
+          data-passe={String(rang === 0)}
+        >
+          {heure}
+        </button>
+      ))}
+      <button class="journee__heure" type="button" aria-pressed="false" data-heure="5" data-passe="false">
+        <span class="journee__heure-long">Ma journée</span>
+        <span class="journee__heure-court">Film</span>
+      </button>
+    </div>
+    <div class="journee__corps">
+      <div class="journee__scene" data-scene>
+        <div class="journee__cadre" role="img" aria-label={journee[0]?.alt} data-journee-scene>
+          <SceneJournee classe="journee__dessin" actifs={[...depart.calques]} />
+        </div>
+        <div class="journee__bulle" aria-live="polite" data-legende></div>
+      </div>
+      <div class="journee__choix">
+        <div class="vues">
+          {moments.map(({ envies, heure, nom, texte, titre }, rang) => (
+            <Vue nom={nom} actif={rang === 0}>
+              <fieldset class="journee__moment">
+                <legend class="titre titre--bloc">
+                  <span class="visuellement-masque">{heure} : </span>
+                  {titre}
+                </legend>
+                <p>{texte}</p>
+                <div class="journee__envies">
+                  {envies.map((envie) => (
+                    <label class="interrupteur">
+                      {envie.texte}
+                      <input class="interrupteur__case" type="checkbox" role="switch" value={envie.id} />
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </Vue>
+          ))}
+        </div>
+        <div>
+          <button class="bouton bouton--safran" type="button" data-suite>
+            La suite de la journée
+          </button>
+        </div>
+      </div>
+      <div class="journee__lecture">
+        <div class="journee__frise" aria-hidden="true"></div>
+        <div class="actions journee__en-cours">
+          <button class="bouton" type="button" data-pause>
+            Pause
+          </button>
+          <button class="bouton" type="button" data-passer>
+            Voir mes conseils
+          </button>
+        </div>
+        <div class="journee__bilan" aria-live="polite">
+          <h3 class="journee__bilan-titre">Par où commencer chez vous</h3>
+          <ol class="journee__conseils" role="list">
+            {conseils.map(({ texte, titre }) => (
+              <li class="journee__conseil" data-conseil>
+                <h4 class="journee__conseil-titre">{titre}</h4>
+                <p class="journee__conseil-texte">{texte}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="actions journee__fin">
+          <a class="bouton bouton--safran" href="#rappel">
+            On en parle
+          </a>
+          <button class="bouton" type="button" data-revoir>
+            Revoir le film
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</journee-composee>
+
+<script>
+  import '~/scripts/journee-composee';
+</script>

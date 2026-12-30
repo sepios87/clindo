@@ -1,0 +1,39 @@
+---
+import SceneAppel from '~/art/SceneAppel.astro';
+import Bienfaits from '~/components/accueil/Bienfaits.astro';
+import Journee from '~/components/accueil/Journee.astro';
+import Maison from '~/components/accueil/Maison.astro';
+import Metier from '~/components/accueil/Metier.astro';
+import ObjetsResume from '~/components/accueil/ObjetsResume.astro';
+import Publics from '~/components/accueil/Publics.astro';
+import Questions from '~/components/accueil/Questions.astro';
+import Rappel from '~/components/commun/Rappel.astro';
+import { aVille, site } from '~/data/site';
+import Gabarit from '~/layouts/Gabarit.astro';
+import { TAILLES } from '~/lib/illustrations';
+---
+
+<Gabarit
+  titre={`${site.nom} | Installateur domotique${aVille}, maison connectée pour tous`}
+  description={`Clindo installe la domotique chez vous${aVille} : volets, lumières, chauffage, serrure et sécurité. Pour toute la famille, le handicap et le grand âge. Premier échange gratuit.`}
+  nom="Accueil"
+  image={{ nom: 'maison-jour', tailles: TAILLES.maison }}
+>
+  <Maison />
+  <Metier />
+  <Bienfaits />
+  <Journee />
+  <Publics />
+  <ObjetsResume />
+  <Questions />
+  <Rappel>
+    <div
+      class="scene scene--moyenne scene--flottante"
+      role="img"
+      aria-label="Une grand-mère souriante au téléphone, à la table de sa cuisine"
+      data-scene
+    >
+      <SceneAppel classe="scene__dessin" />
+    </div>
+  </Rappel>
+</Gabarit>

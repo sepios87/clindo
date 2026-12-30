@@ -1,0 +1,142 @@
+/* Cadre des illustrations animées. */
+@use '../abstracts/outils' as *;
+
+.scene {
+  position: relative;
+  width: 100%;
+
+  &__dessin {
+    width: 100%;
+    height: auto;
+  }
+
+  &--cadree {
+    overflow: hidden;
+    border-radius: var(--rayon-bloc);
+  }
+
+  /* Le dessin occupe tout le cadre, dont la hauteur est fixée par le format. */
+  &--piece {
+    aspect-ratio: 720 / 390;
+    overflow: hidden;
+    background: var(--couleur-sable);
+  }
+
+  &--commande {
+    aspect-ratio: 720 / 330;
+  }
+
+  &--evolution {
+    aspect-ratio: 720 / 320;
+    background: var(--couleur-brume);
+  }
+
+  &--questions {
+    aspect-ratio: 720 / 370;
+    background: var(--couleur-sauge);
+  }
+
+  &--flottante {
+    animation: flotte 7s ease-in-out infinite;
+  }
+
+  &--moyenne {
+    max-width: rem(500);
+    margin-inline: auto;
+  }
+
+  &--petite {
+    max-width: rem(310);
+    margin-inline: auto;
+  }
+
+  /* Plusieurs illustrations superposées, une seule visible. */
+  &--pile {
+    aspect-ratio: 1;
+  }
+
+  &__vue {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    visibility: hidden;
+    place-items: center;
+    opacity: 0;
+    transform: translateY(8%) scale(0.94);
+    transition:
+      opacity 0.6s,
+      visibility 0.6s,
+      transform 0.8s var(--courbe-douce);
+
+    &[data-actif='true'] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &__effets {
+    @include avec-script {
+      .scene:not([data-illustration='prete']) > & {
+        opacity: 0;
+      }
+    }
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+}
+
+.illustration {
+  display: block;
+  width: 100%;
+
+  &__image {
+    width: 100%;
+    height: auto;
+  }
+
+  &--pleine {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  &--pleine &__image {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+[data-calque] {
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+
+  &[data-actif='false'] {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* Fond clair derrière les illustrations des étapes. */
+.scene--fond {
+  /* Sur téléphone, l'image passe avant les étapes : on la voit changer quand on touche. */
+  order: -1;
+  background: var(--couleur-brume);
+  border-radius: var(--rayon-panneau);
+
+  @include a-partir(ordinateur) {
+    position: sticky;
+    top: rem(24);
+    order: 0;
+  }
+
+  .scene__vue {
+    inset: 4%;
+  }
+}

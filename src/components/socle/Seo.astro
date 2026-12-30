@@ -1,0 +1,39 @@
+---
+import { pretPourLigne, site } from '~/data/site';
+import { decrirePage } from '~/lib/donnees-structurees';
+
+interface Props {
+  description: string;
+  /** Faux pour les pages sans intérêt dans un moteur de recherche. */
+  indexable: boolean;
+  /** Nom court de la page, pour le fil d'Ariane. */
+  nom: string;
+  titre: string;
+}
+
+const { description, indexable, nom, titre } = Astro.props;
+const chemin = Astro.url.pathname;
+const canonique = new URL(chemin, site.url).href;
+const partage = new URL('/partage.jpg', site.url).href;
+const robots = indexable && pretPourLigne ? 'index, follow, max-image-preview:large' : 'noindex';
+---
+
+<title>{titre}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+<link rel="canonical" href={canonique} />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content={site.nom} />
+<meta property="og:title" content={titre} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonique} />
+<meta property="og:image" content={partage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="La maison Clindo vue en coupe, avec toute la famille" />
+<meta name="twitter:card" content="summary_large_image" />
+
+{/* eslint-disable-next-line astro/no-set-html-directive -- textes du projet, sans saisie de visiteur, et « < » est échappé */}
+<script is:inline type="application/ld+json" set:html={decrirePage({ chemin, description, nom, titre })} />

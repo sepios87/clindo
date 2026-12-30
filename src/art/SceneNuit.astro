@@ -1,0 +1,32 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('scene-nuit');
+---
+
+<svg viewBox="95 214 1063 946" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <svg x="95" y="214" width="1063" height="946" viewBox="4 4 1063 946" preserveAspectRatio="none">
+    <image data-image width="1259" height="954" />
+  </svg>
+  <g style="transform-origin:615px 627px;animation:hhoche 3.4s 0s ease-in-out infinite">
+    <svg x="549" y="544" width="106" height="94" viewBox="1073 4 106 94" preserveAspectRatio="none">
+      <image data-image width="1259" height="954" />
+    </svg>
+  </g>
+  <radialGradient id="scene-nuit-a-s-nuit-h1">
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.8" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="645"
+    cy="440"
+    r="110"
+    fill="url(#scene-nuit-a-s-nuit-h1)"
+    style="animation:hlueur 4s ease-in-out infinite"
+  />
+</svg>

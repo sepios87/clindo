@@ -1,0 +1,149 @@
+/* Questions et étapes à déplier : des éléments <details> natifs, qui marchent sans JavaScript. */
+@use '../abstracts/outils' as *;
+
+accordeon-scene {
+  display: block;
+}
+
+.accordeon {
+  @include colonne(rem(12));
+
+  &__bloc {
+    background: var(--couleur-brume-claire);
+    border-radius: var(--rayon-bloc);
+    transition:
+      background-color var(--duree-courte),
+      color var(--duree-courte);
+
+    &::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height var(--duree-moyenne) var(--courbe-douce),
+        opacity var(--duree-moyenne),
+        content-visibility var(--duree-moyenne) allow-discrete;
+    }
+
+    &[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+
+  &__titre {
+    display: flex;
+    gap: rem(18);
+    align-items: center;
+    justify-content: space-between;
+    min-height: rem(68);
+    padding: rem(12) fluide(18, 26);
+    font-size: fluide(19, 21);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+    border-radius: inherit;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__question {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  &__signe {
+    flex-shrink: 0;
+    transition: rotate var(--duree-courte);
+
+    [open] > .accordeon__titre & {
+      rotate: 45deg;
+    }
+  }
+
+  &__reponse {
+    padding: 0 fluide(18, 26) rem(22);
+  }
+
+  /* Variante numérotée, pour les étapes d'une installation. */
+  &--etapes {
+    counter-reset: rang;
+  }
+
+  &--etapes &__bloc {
+    counter-increment: rang;
+
+    &[open] {
+      --couleur-focus: var(--couleur-safran);
+      --couleur-focus-contour: var(--couleur-foret);
+
+      color: var(--couleur-blanc);
+      background: var(--couleur-foret);
+    }
+  }
+
+  &--etapes &__titre {
+    justify-content: flex-start;
+    font-size: fluide(20, 24);
+
+    &::before {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: rem(44);
+      height: rem(44);
+      color: var(--couleur-foret);
+      content: counter(rang) / '';
+      background: var(--couleur-sauge);
+      border-radius: var(--rayon-rond);
+      transition: background-color var(--duree-courte);
+    }
+  }
+
+  &--etapes [open] &__titre::before {
+    background: var(--couleur-safran);
+  }
+
+  &--etapes &__reponse {
+    padding-left: calc(#{fluide(18, 26)} + #{rem(62)});
+  }
+}
+
+.parole {
+  position: absolute;
+  top: 9%;
+  right: 5%;
+  left: 37%;
+
+  &__bulle {
+    position: relative;
+    padding: fluide(9, 14) fluide(14, 22);
+    font-size: fluide(16, 22);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--couleur-foret);
+    letter-spacing: -0.02em;
+    background: var(--couleur-blanc);
+    border-radius: rem(24);
+    box-shadow: 0 18px 36px -20px var(--couleur-ombre);
+
+    &::before {
+      position: absolute;
+      top: calc(50% - #{rem(10)});
+      left: rem(-13);
+      content: '';
+      border: 10px solid transparent;
+      border-right: 16px solid var(--couleur-blanc);
+      border-left: 0;
+    }
+  }
+
+  @include sans-script {
+    display: none;
+  }
+}

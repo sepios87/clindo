@@ -1,0 +1,33 @@
+---
+/** Haut des pages secondaires. */
+import type { NomScene } from '~/data/effets';
+
+import { TAILLES } from '~/lib/illustrations';
+
+import Ariane from './Ariane.astro';
+import SceneAnimee from './SceneAnimee.astro';
+
+interface Props {
+  alt: string;
+  nom: string;
+  scene: NomScene;
+  titre: string;
+}
+
+const { alt, nom, scene, titre } = Astro.props;
+---
+
+<section class="panneau panneau--brume ouverture" aria-labelledby="page-titre">
+  <div class="conteneur">
+    <Ariane nom={nom} />
+    <div class="duo">
+      <div class="pile">
+        <h1 class="titre titre--page titre--interieur" id="page-titre">
+          {titre}
+        </h1>
+        <slot />
+      </div>
+      <SceneAnimee nom={scene} alt={alt} classe="scene--flottante" tailles={TAILLES.ouverture} prioritaire />
+    </div>
+  </div>
+</section>

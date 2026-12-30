@@ -1,0 +1,33 @@
+import sitemap from '@astrojs/sitemap';
+import { defineConfig, passthroughImageService } from 'astro/config';
+
+import { site } from './src/data/site';
+
+/** Pages utiles au visiteur, mais sans intérêt dans les moteurs de recherche. */
+const pagesHorsPlan = ['/404/', '/demande-non-envoyee/', '/merci/'];
+
+const enTravail = process.argv.includes('dev');
+
+export default defineConfig({
+  build: { inlineStylesheets: 'auto' },
+  image: {
+    layout: 'constrained',
+    responsiveStyles: false,
+    // En travail, les images d'origine sont servies telles quelles : sinon chacune est recalculée à chaque visite.
+    ...(enTravail && { service: passthroughImageService() }),
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => pagesHorsPlan.every((chemin) => !page.endsWith(chemin)),
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-FR' } },
+    }),
+  ],
+  output: 'static',
+  prefetch: { defaultStrategy: 'hover', prefetchAll: true },
+  site: site.url,
+  trailingSlash: 'always',
+  vite: {
+    // Aucun script en ligne : la politique de sécurité (public/_headers) les interdit.
+    build: { assetsInlineLimit: 0 },
+  },
+});

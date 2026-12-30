@@ -1,0 +1,133 @@
+---
+interface Props {
+  classe?: string;
+  /** Calques visibles au premier rendu. */
+  actifs?: readonly string[];
+}
+
+const { classe, actifs = [] } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 1536 1024"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  class:list={[classe]}
+>
+  <defs>
+    <radialGradient id="carte-alerte-dg-v">
+      <stop offset="0" stop-color="#FFB52E" stop-opacity="0.95" />
+      <stop offset="0.25" stop-color="#FFB52E" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#FFB52E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="carte-alerte-dg-f">
+      <stop offset="0" stop-color="#6F6B64" stop-opacity="0.42" />
+      <stop offset="1" stop-color="#6F6B64" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="o0" data-actif={actifs.includes('o0')}>
+    <circle
+      cx="300"
+      cy="480"
+      r="70"
+      fill="url(#carte-alerte-dg-f)"
+      style="transform-origin:300px 480px;animation:fumee-g 7s 0s linear infinite"
+    />
+    <circle
+      cx="330"
+      cy="440"
+      r="84"
+      fill="url(#carte-alerte-dg-f)"
+      style="transform-origin:330px 440px;animation:fumee-g 7s -1.15s linear infinite"
+    />
+    <circle
+      cx="290"
+      cy="460"
+      r="66"
+      fill="url(#carte-alerte-dg-f)"
+      style="transform-origin:290px 460px;animation:fumee-g 7s -2.3s linear infinite"
+    />
+    <circle
+      cx="380"
+      cy="400"
+      r="90"
+      fill="url(#carte-alerte-dg-f)"
+      style="transform-origin:380px 400px;animation:fumee-g 7s -3.45s linear infinite"
+    />
+    <circle
+      cx="320"
+      cy="420"
+      r="76"
+      fill="url(#carte-alerte-dg-f)"
+      style="transform-origin:320px 420px;animation:fumee-g 7s -4.6s linear infinite"
+    />
+    <circle
+      cx="350"
+      cy="450"
+      r="70"
+      fill="url(#carte-alerte-dg-f)"
+      style="transform-origin:350px 450px;animation:fumee-g 7s -5.75s linear infinite"
+    />
+    <circle
+      cx="756"
+      cy="106"
+      r="62"
+      fill="url(#carte-alerte-dg-v)"
+      style="transform-origin:756px 106px;animation:alarme-v 1.5s 0s ease-in-out infinite"
+    />
+  </g>
+  <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="o1" data-actif={actifs.includes('o1')}>
+    <circle
+      cx="268"
+      cy="376"
+      r="56"
+      fill="url(#carte-alerte-dg-v)"
+      opacity="0.5"
+      style="animation:lueur-i 2.6s 0s ease-in-out infinite"
+    />
+    <circle
+      cx="680"
+      cy="314"
+      r="66"
+      fill="url(#carte-alerte-dg-v)"
+      style="transform-origin:680px 314px;animation:alarme-v 1.5s 0s ease-in-out infinite"
+    />
+  </g>
+  <g style="transition:opacity 0.7s,visibility 0.7s" data-calque="o2" data-actif={actifs.includes('o2')}>
+    <ellipse
+      cx="780"
+      cy="910"
+      rx="66"
+      ry="15"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="4"
+      style="transform-origin:780px 910px;animation:ride-c 2.4s 0s ease-out infinite"
+    />
+    <ellipse
+      cx="780"
+      cy="910"
+      rx="66"
+      ry="15"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="4"
+      style="transform-origin:780px 910px;animation:ride-c 2.4s 1.2s ease-out infinite"
+    />
+    <path
+      d="M786 768c7 12 11 18 11 25a11 11 0 0 1-22 0c0-7 4-13 11-25Z"
+      fill="#A9C6CF"
+      stroke="#7FA3AE"
+      stroke-width="2"
+      style="animation:chute-g 1.2s 0s ease-in infinite"
+    />
+    <circle
+      cx="931"
+      cy="904"
+      r="54"
+      fill="url(#carte-alerte-dg-v)"
+      style="transform-origin:931px 904px;animation:alarme-v 1.5s 0s ease-in-out infinite"
+    />
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+---
+/** Information légale. Tant qu'elle manque, la page l'annonce clairement (et le site reste hors des moteurs de recherche). */
+interface Props {
+  valeur: string;
+}
+
+const { valeur } = Astro.props;
+---
+
+{valeur === '' ? <em>à compléter avant la mise en ligne</em> : valeur}

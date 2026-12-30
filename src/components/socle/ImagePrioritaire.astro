@@ -1,0 +1,30 @@
+---
+/** Demande l'image du haut de page dès les premiers octets du HTML, avant les styles et les scripts. */
+import { getImage } from 'astro:assets';
+
+import { illustration, reglerImage } from '~/lib/illustrations';
+
+interface Props {
+  nom: string;
+  tailles: string;
+}
+
+const { nom, tailles } = Astro.props;
+const source = illustration(nom);
+const image = await getImage({
+  ...reglerImage(source, true),
+  format: 'avif',
+  layout: 'none',
+  sizes: tailles,
+  src: source,
+});
+---
+
+<link
+  rel="preload"
+  as="image"
+  type="image/avif"
+  imagesrcset={image.srcSet.attribute}
+  imagesizes={tailles}
+  fetchpriority="high"
+/>

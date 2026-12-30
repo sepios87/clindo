@@ -1,0 +1,45 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('objets');
+---
+
+<svg viewBox="0 0 331 414" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <g>
+    <svg width="331" height="414" viewBox="226 4 281 352" preserveAspectRatio="none">
+      <image data-image width="933" height="994" />
+    </svg>
+    <circle
+      cx="165.5"
+      cy="124.2"
+      r="40"
+      fill="none"
+      stroke="#F2A33A"
+      stroke-width="7"
+      style="transform-origin:165.5px 124.2px;animation:oonde 2.4s 0s ease-out infinite"
+    />
+    <circle
+      cx="165.5"
+      cy="124.2"
+      r="40"
+      fill="none"
+      stroke="#F2A33A"
+      stroke-width="7"
+      style="transform-origin:165.5px 124.2px;animation:oonde 2.4s 0.8s ease-out infinite"
+    />
+    <circle
+      cx="165.5"
+      cy="124.2"
+      r="40"
+      fill="none"
+      stroke="#F2A33A"
+      stroke-width="7"
+      style="transform-origin:165.5px 124.2px;animation:oonde 2.4s 1.6s ease-out infinite"
+    />
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+/* Liste des capteurs, avec ses filtres. */
+@use '../abstracts/outils' as *;
+
+.capteurs {
+  @include colonne(rem(24));
+
+  &__liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(#{rem(330)}, 100%), 1fr));
+    gap: rem(14);
+
+    /* Pendant le changement de filtre, la hauteur bouge : les cartes gardent la leur. */
+    align-content: start;
+  }
+
+  &__capteur {
+    display: flex;
+    gap: rem(14);
+    align-items: center;
+    padding: rem(18) rem(20) rem(18) rem(14);
+    background: var(--couleur-brume-claire);
+    border-radius: var(--rayon-bloc);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__dessin {
+    flex-shrink: 0;
+    width: fluide(92, 108);
+    height: fluide(92, 108);
+  }
+
+  &__texte {
+    @include colonne(rem(5));
+
+    min-width: 0;
+  }
+
+  &__nom {
+    font-size: rem(21);
+    line-height: 1.2;
+  }
+
+  &__role {
+    font-size: var(--taille-petit);
+    line-height: 1.42;
+    color: var(--couleur-texte-doux);
+  }
+}

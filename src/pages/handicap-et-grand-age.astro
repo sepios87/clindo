@@ -1,0 +1,57 @@
+---
+import Ouverture from '~/components/commun/Ouverture.astro';
+import Rappel from '~/components/commun/Rappel.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import Commandes from '~/components/handicap/Commandes.astro';
+import Evolution from '~/components/handicap/Evolution.astro';
+import Gestes from '~/components/handicap/Gestes.astro';
+import Parents from '~/components/handicap/Parents.astro';
+import Securites from '~/components/handicap/Securites.astro';
+import Surdite from '~/components/handicap/Surdite.astro';
+import { aVille, site } from '~/data/site';
+import Gabarit from '~/layouts/Gabarit.astro';
+import { TAILLES } from '~/lib/illustrations';
+
+const nom = 'Handicap et grand âge';
+---
+
+<Gabarit
+  titre={`Domotique handicap et grand âge${aVille} | ${site.nom}`}
+  description={`Commande à la voix, au regard ou d'une pression : la domotique qui simplifie la vie avec une SLA, une tétraplégie, une surdité ou une perte d'autonomie${aVille}.`}
+  nom={nom}
+  image={{ nom: 'visite', tailles: TAILLES.ouverture }}
+>
+  <Ouverture
+    nom={nom}
+    titre="Commander sa maison. Sans demander à personne."
+    scene="visite"
+    alt="Un jeune homme en fauteuil roulant a déverrouillé la serrure, son amie pousse la porte, un bouquet à la main"
+  >
+    <p class="chapo">
+      La domotique simplifie la vie avec un handicap ou en avançant en âge{aVille} : on part des gestes que vous pouvez
+      faire aujourd'hui, et on prépare ceux de demain.
+    </p>
+    <div class="actions">
+      <a class="bouton bouton--safran" href="#rappel">
+        Être rappelé gratuitement
+      </a>
+      <a class="bouton" href="#parents">
+        Pour un parent âgé
+      </a>
+    </div>
+  </Ouverture>
+  <Commandes />
+  <Evolution />
+  <Gestes />
+  <Surdite />
+  <Parents />
+  <Securites />
+  <Rappel>
+    <SceneAnimee
+      nom="appel-terrasse"
+      alt="Une femme en fauteuil roulant rit au téléphone sur sa terrasse, son chien à côté"
+      classe="scene--moyenne scene--flottante"
+      tailles="(width < 60em) 88vw, 500px"
+    />
+  </Rappel>
+</Gabarit>

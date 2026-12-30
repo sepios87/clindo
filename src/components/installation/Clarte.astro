@@ -1,0 +1,49 @@
+---
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { franchises, gardes } from '~/data/installation';
+
+const blocs = [
+  {
+    alt: 'Une petite fille allume la lumière avec un interrupteur classique, sa grand-mère boit son thé',
+    points: gardes,
+    scene: 'interrupteur',
+    titre: 'Ce qui ne change pas',
+  },
+  {
+    alt: 'Un installateur montre le tableau électrique à un papa qui prend des notes',
+    points: franchises,
+    scene: 'tableau-electrique',
+    titre: "Ce qu'on vous dit avant",
+  },
+] as const;
+---
+
+<section class="panneau panneau--sauge" aria-labelledby="clarte-titre">
+  <div class="conteneur section">
+    <div class="duo duo--entete">
+      <h2 class="titre titre--section" id="clarte-titre">
+        Tout est clair avant de commencer
+      </h2>
+      <p class="chapo">
+        Ce que vous gardez, et ce qui demande un peu plus de travail. On vous le dit avant, jamais après.
+      </p>
+    </div>
+    <div class="duo duo--cartes">
+      {blocs.map(({ alt, points, scene, titre }) => (
+        <article class="clarte" data-revele>
+          <SceneAnimee nom={scene} alt={alt} classe="scene--moyenne" tailles="(width < 60em) 84vw, 500px" />
+          <h3 class="titre titre--bloc">{titre}</h3>
+          <dl>
+            {points.map((point) => (
+              <div class="clarte__point">
+                <dt class="clarte__nom">{point.titre}</dt>
+                <dd class="texte-doux">{point.texte}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+    <p class="clarte__note">Dans chaque cas, on vous explique l'alternative et son prix avant de commencer.</p>
+  </div>
+</section>

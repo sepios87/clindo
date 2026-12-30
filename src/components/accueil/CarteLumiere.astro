@@ -1,0 +1,37 @@
+---
+import DessinLumiere from '~/art/CarteLumiere.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { lumieres } from '~/data/accueil';
+
+const calques = ['vide matin-p', 'vide jour-p', 'vide soir-p', 'nuit-p'] as const;
+---
+
+<selecteur-scene class="carte lumiere" data-etat="0" data-revele>
+  <div class="carte__texte">
+    <h3 class="titre titre--carte">La bonne lumière, à la bonne heure</h3>
+    <div class="vues" aria-live="polite">
+      {lumieres.map(({ texte }, rang) => (
+        <Vue nom={rang} actif={rang === 0}>
+          <p>{texte}</p>
+        </Vue>
+      ))}
+    </div>
+    <div class="segments" role="group" aria-label="Moment de la journée">
+      {lumieres.map(({ alt, nom }, rang) => (
+        <button
+          class="segments__bouton"
+          type="button"
+          aria-pressed={rang === 0}
+          data-choix={rang}
+          data-montre={calques[rang]}
+          data-alt={alt}
+        >
+          {nom}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="scene carte__scene" role="img" aria-label={lumieres[0].alt} data-scene>
+    <DessinLumiere classe="carte__dessin" actifs={['vide', 'matin-p']} />
+  </div>
+</selecteur-scene>

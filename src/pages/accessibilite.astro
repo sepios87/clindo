@@ -1,0 +1,42 @@
+---
+import ACompleter from '~/components/commun/ACompleter.astro';
+import PageTexte from '~/components/commun/PageTexte.astro';
+import { site } from '~/data/site';
+---
+
+<PageTexte
+  titre="Accessibilité"
+  description="Comment ce site est conçu pour être lu et utilisé par tous, et comment signaler une difficulté."
+>
+  <p class="chapo">
+    Ce site s'adresse à des personnes qui ne lisent, n'entendent ou ne cliquent pas toutes de la même façon.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Ce que vous pouvez régler</h2>
+  <p>
+    Le bouton « Aa », en haut de chaque page, ouvre le confort de lecture : texte plus grand, contraste renforcé,
+    animations arrêtées. Vos choix sont gardés pour votre prochaine visite.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Ce qui est prévu dans le site</h2>
+  <ul class="prose__liste">
+    <li>Tout se fait au clavier, avec un repère bien visible.</li>
+    <li>Les boutons sont larges, y compris sur téléphone.</li>
+    <li>Les images porteuses de sens sont décrites pour les lecteurs d'écran.</li>
+    <li>Les animations s'arrêtent si votre appareil le demande.</li>
+    <li>Le formulaire ne demande que votre numéro. Le prénom est facultatif.</li>
+  </ul>
+  <h2 class="titre titre--carte prose__titre">Où nous en sommes</h2>
+  <p>
+    Le site vise les règles WCAG 2.2, niveau AA. Des contrôles automatiques sont faits à chaque modification. Aucun
+    audit de conformité au RGAA n'a encore été réalisé.
+  </p>
+  <h2 class="titre titre--carte prose__titre">Une difficulté ?</h2>
+  <p>
+    Dites-nous ce qui bloque, on cherche une solution avec vous : <ACompleter valeur={site.email} />. Vous pouvez aussi
+    laisser votre numéro <a href="/#rappel">sur la page d'accueil</a>, on vous répond par téléphone ou par SMS. Sans
+    réponse satisfaisante, vous pouvez saisir le{' '}
+    <a href="https://formulaire.defenseurdesdroits.fr/" rel="noopener">
+      Défenseur des droits
+    </a>
+    .
+  </p>
+</PageTexte>

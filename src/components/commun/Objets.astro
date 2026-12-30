@@ -1,0 +1,72 @@
+---
+/** « Gardez vos objets » : on touche un objet, on voit ce qu'il devient. */
+import { objets } from '~/data/objets';
+
+import DessinObjet from './DessinObjet.astro';
+import Icone from './Icone.astro';
+import Vue from './Vue.astro';
+
+interface Props {
+  /** Où mène la dernière carte. */
+  lien: { href: string; texte: string };
+}
+
+const { lien } = Astro.props;
+---
+
+<section class="conteneur section section--espacee" id="objets" aria-labelledby="objets-titre">
+  <div class="duo duo--entete">
+    <h2 class="titre titre--section" id="objets-titre">
+      Gardez vos objets, on les rend malins
+    </h2>
+    <p class="chapo texte-doux">
+      Pas besoin de tout racheter. Touchez un objet : la réponse s'affiche juste en dessous.
+    </p>
+  </div>
+  <selecteur-scene class="objets" data-etat="0">
+    <ul class="objets__liste" role="list" data-scene>
+      {objets.map(({ id, titre }, rang) => (
+        <li class="objets__case">
+          <button class="objets__objet" type="button" aria-pressed={rang === 0} data-choix={rang}>
+            <DessinObjet id={id} classe="objets__dessin" />
+            {titre}
+            <span class="objets__signe">
+              <Icone nom="plus" taille={16} classe="objets__plus" />
+              <Icone nom="coche" taille={16} classe="objets__coche" />
+            </span>
+          </button>
+        </li>
+      ))}
+      <li class="objets__case">
+        <a class="objets__objet objets__objet--lien" href={lien.href}>
+          <span class="objets__fleche">
+            <Icone nom="fleche" taille={44} />
+          </span>
+          {lien.texte}
+        </a>
+      </li>
+    </ul>
+    <div class="objets__reponse vues" aria-live="polite">
+      {objets.map(({ ajout, apres, avant, nom }, rang) => (
+        <Vue nom={rang} actif={rang === 0} classe="objets__vue">
+          <div class="objets__etape">
+            <h3 class="objets__nom">{nom} aujourd'hui</h3>
+            <p>{avant}</p>
+          </div>
+          <div class="objets__etape">
+            <h4 class="objets__nom">Ce qu'on installe</h4>
+            <p>{ajout}</p>
+          </div>
+          <div class="objets__resultat">
+            <h4>Ce que ça change</h4>
+            <p class="objets__promesse">{apres}</p>
+          </div>
+        </Vue>
+      ))}
+    </div>
+  </selecteur-scene>
+</section>
+
+<script>
+  import '~/scripts/selecteur-scene';
+</script>

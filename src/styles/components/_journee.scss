@@ -1,0 +1,376 @@
+/* « Composez votre journée » et son film. */
+@use '../abstracts/outils' as *;
+
+.journee {
+  display: block;
+
+  /* Toute la partie tient dans la hauteur d'un écran d'ordinateur : l'image suit la hauteur disponible (`svh`). */
+  padding-block: fluide(26, 32) fluide(22, 24);
+  background: var(--journee-fond, var(--couleur-brume));
+  transition:
+    background-color 0.9s,
+    color 0.9s;
+
+  &[data-ton='nuit'] {
+    --couleur-focus: var(--couleur-safran);
+    --couleur-focus-contour: var(--couleur-foret);
+    --couleur-rail: var(--couleur-rail-nuit);
+
+    color: var(--couleur-blanc);
+  }
+
+  &__contenu {
+    @include colonne(fluide(16, 20));
+  }
+
+  &__tete {
+    @include colonne(rem(12));
+  }
+
+  &__titre {
+    font-size: fluide(32, 42);
+  }
+
+  /* Le mode d'emploi et les profils : l'un sous l'autre sur téléphone, sur une ligne ensuite. */
+  &__consigne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(12) rem(32);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &[data-mode='film'] &__profils,
+  &[data-mode='film'] &__choix,
+  &[data-mode='compose'] &__lecture {
+    display: none;
+  }
+
+  &[data-ton='nuit'] .puce[aria-pressed='true'] {
+    color: var(--couleur-foret);
+    background: var(--couleur-safran);
+  }
+
+  /* Le fil de la journée, de 7 h au film. */
+  &__heures {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: calc(50% - #{rem(2)});
+      right: 8.33%;
+      left: 8.33%;
+      height: rem(4);
+      content: '';
+      background: var(--couleur-rail);
+      border-radius: 2px;
+    }
+
+    &::after {
+      background: var(--couleur-safran);
+      transform-origin: 0 50%;
+      scale: calc(var(--journee-avancee, 0) / 5) 1;
+      transition: scale 0.9s cubic-bezier(0.3, 0.8, 0.3, 1);
+    }
+
+    @include sans-script {
+      display: none;
+    }
+  }
+
+  &__heure {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    min-width: min(100%, #{rem(50)});
+    min-height: rem(48);
+    padding: rem(4) fluide(3, 18);
+    font-size: fluide(14, 20);
+    font-weight: 600;
+    color: var(--couleur-foret);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    background: var(--couleur-blanc);
+    border: 0;
+    border-radius: var(--rayon-pilule);
+    transition:
+      background-color var(--duree-moyenne),
+      scale var(--duree-courte) var(--courbe-ressort);
+
+    &:hover {
+      scale: 1.06;
+    }
+
+    &[data-passe='true'] {
+      background: var(--couleur-safran);
+    }
+
+    &[aria-pressed='true'] {
+      box-shadow: inset 0 0 0 3px var(--couleur-foret);
+    }
+  }
+
+  &__heure-long {
+    display: none;
+
+    @include a-partir(ordinateur) {
+      display: inline;
+    }
+  }
+
+  &__heure-court {
+    @include a-partir(ordinateur) {
+      display: none;
+    }
+  }
+
+  &__corps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: rem(18) rem(44);
+    align-items: center;
+
+    @include a-partir(ordinateur) {
+      grid-template-columns: min(#{rem(580)}, 63svh, 50%) minmax(0, 1fr);
+    }
+  }
+
+  &[data-mode='film'] &__corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__scene {
+    position: relative;
+    width: 100%;
+    padding-bottom: rem(24);
+    margin-inline: auto;
+
+    @include a-partir(ordinateur) {
+      .journee[data-mode='film'] & {
+        max-width: 108svh;
+        transition: max-width 0.8s var(--courbe-douce);
+      }
+
+      /* À la fin, l'image laisse la place aux conseils. */
+      .journee[data-mode='film'][data-lecture='fini'] & {
+        max-width: 54svh;
+      }
+    }
+  }
+
+  &__cadre {
+    position: relative;
+    aspect-ratio: 1.2;
+    overflow: hidden;
+    border-radius: rem(32);
+    box-shadow: 0 30px 60px -34px var(--couleur-ombre);
+
+    @include a-partir(ordinateur) {
+      .journee[data-mode='film'] & {
+        aspect-ratio: 2.4;
+      }
+    }
+  }
+
+  &__dessin {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__bulle {
+    position: absolute;
+    right: fluide(10, 24);
+    bottom: 0;
+    left: fluide(10, 24);
+    display: flex;
+    min-height: rem(60);
+    pointer-events: none;
+  }
+
+  &__legende {
+    align-self: flex-end;
+    padding: rem(12) rem(22);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--couleur-foret);
+    background: var(--couleur-blanc);
+    border-radius: rem(24);
+    box-shadow: 0 14px 30px -14px var(--couleur-ombre);
+    transform-origin: 0 100%;
+    animation: bulle 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  &__legende-heure {
+    font-weight: 600;
+    color: var(--couleur-heure);
+  }
+
+  &__choix {
+    @include colonne(rem(14));
+  }
+
+  &__moment {
+    display: grid;
+    gap: rem(12);
+
+    > legend {
+      margin-bottom: rem(8);
+      font-size: fluide(26, 34);
+    }
+  }
+
+  &__envies {
+    padding: rem(4) fluide(18, 24);
+    color: var(--couleur-foret);
+    background: var(--couleur-blanc);
+    border-radius: rem(28);
+  }
+
+  &__lecture {
+    @include colonne(rem(14));
+
+    align-items: center;
+
+    @include a-partir(ordinateur) {
+      flex-flow: row wrap;
+      justify-content: center;
+    }
+  }
+
+  &__bilan {
+    @include colonne(rem(12));
+
+    width: 100%;
+    animation: pop 0.7s var(--courbe-douce) both;
+  }
+
+  &__bilan-titre {
+    font-size: fluide(23, 28);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+
+    @include a-partir(ordinateur) {
+      text-align: center;
+    }
+  }
+
+  &__conseils {
+    display: grid;
+    gap: rem(10);
+
+    @include a-partir(ordinateur) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__conseil {
+    padding: rem(14) rem(20) rem(16);
+    color: var(--couleur-foret);
+    background: var(--couleur-blanc);
+    border-radius: rem(24);
+  }
+
+  &__conseil-titre {
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  &__conseil-texte {
+    margin-top: rem(4);
+    font-size: var(--taille-petit);
+    line-height: 1.4;
+    color: var(--couleur-texte-doux);
+  }
+
+  &__frise {
+    width: min(100%, #{rem(420)});
+    height: rem(8);
+    overflow: hidden;
+    background: var(--couleur-rail);
+    border-radius: var(--rayon-pilule);
+
+    &::after {
+      display: block;
+      height: 100%;
+      content: '';
+      background: var(--couleur-safran);
+      transform-origin: 0 50%;
+      scale: var(--film-avancee, 0) 1;
+    }
+  }
+
+  &[data-lecture='fini'] &__en-cours,
+  &[data-lecture='fini'] &__frise,
+  &[data-lecture='fini'] &__bulle,
+  &:not([data-lecture='fini']) &__bilan,
+  &:not([data-lecture='fini']) &__fin {
+    display: none;
+  }
+}
+
+/* Interrupteur : une vraie case à cocher, dessinée comme un interrupteur. */
+.interrupteur {
+  display: flex;
+  gap: rem(18);
+  align-items: center;
+  justify-content: space-between;
+  min-height: rem(50);
+  padding-block: rem(6);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+
+  & + & {
+    border-top: 1.5px solid var(--couleur-brume);
+  }
+
+  &__case {
+    position: relative;
+    flex-shrink: 0;
+    width: rem(64);
+    height: rem(36);
+    margin: 0;
+    appearance: none;
+    cursor: pointer;
+    background: var(--couleur-eteint);
+    border: 0;
+    border-radius: var(--rayon-pilule);
+    transition: background-color var(--duree-courte);
+
+    &::before {
+      position: absolute;
+      inset: rem(4) auto auto rem(4);
+      width: rem(28);
+      height: rem(28);
+      content: '';
+      background: var(--couleur-blanc);
+      border-radius: var(--rayon-rond);
+      transition: translate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+    }
+
+    &:checked {
+      background: var(--couleur-feuille);
+
+      &::before {
+        translate: rem(28);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    &__case {
+      appearance: auto;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}

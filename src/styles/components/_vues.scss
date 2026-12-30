@@ -1,0 +1,36 @@
+/* Plusieurs textes au même endroit, un seul visible. La place du plus long est réservée : la page ne saute jamais. */
+@use '../abstracts/outils' as *;
+
+.vues {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  &__vue {
+    visibility: hidden;
+    grid-area: 1 / 1;
+    opacity: 0;
+    translate: 0 rem(12);
+    transition:
+      opacity var(--duree-courte),
+      visibility var(--duree-courte),
+      translate var(--duree-moyenne) var(--courbe-douce);
+
+    &[data-actif='true'] {
+      visibility: visible;
+      opacity: 1;
+      translate: 0;
+    }
+  }
+
+  /* Sans JavaScript, tous les textes se lisent à la suite. */
+  @include sans-script {
+    gap: rem(16);
+
+    &__vue {
+      visibility: visible;
+      grid-area: auto;
+      opacity: 1;
+      translate: 0;
+    }
+  }
+}

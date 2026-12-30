@@ -1,0 +1,54 @@
+/* Version courte de « Gardez vos objets », sur l'accueil. */
+@use '../abstracts/outils' as *;
+
+.objets-resume {
+  &__tete {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(16) rem(40);
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  &__liste {
+    display: grid;
+    gap: rem(10);
+
+    @include a-partir(grand-telephone) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include a-partir(ordinateur) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: rem(14);
+    }
+  }
+
+  &__objet {
+    display: flex;
+    gap: rem(14);
+    align-items: center;
+    padding: rem(12) rem(18) rem(12) rem(12);
+    background: var(--couleur-brume-claire);
+    border-radius: rem(24);
+  }
+
+  &__dessin {
+    flex-shrink: 0;
+    width: fluide(72, 88);
+    height: fluide(72, 88);
+  }
+
+  &__nom {
+    font-size: rem(20);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  &__texte {
+    font-size: var(--taille-petit);
+    line-height: 1.35;
+    color: var(--couleur-texte-doux);
+  }
+}

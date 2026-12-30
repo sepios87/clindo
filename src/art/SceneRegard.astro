@@ -1,0 +1,56 @@
+---
+import { planche as chargerPlanche } from '~/lib/planches';
+
+interface Props {
+  classe?: string;
+}
+
+const { classe } = Astro.props;
+const planche = await chargerPlanche('scene-regard');
+---
+
+<svg viewBox="65 157 1123 985" aria-hidden="true" focusable="false" class:list={[classe]} {...planche}>
+  <svg x="65" y="157" width="1123" height="985" viewBox="4 4 1123 985" preserveAspectRatio="none">
+    <image data-image width="1365" height="1154" />
+  </svg>
+  <g style="transform-origin:630px 300px;animation:htige 6s 0s ease-in-out infinite">
+    <svg x="545" y="221" width="154" height="201" viewBox="1133 4 154 201" preserveAspectRatio="none">
+      <image data-image width="1365" height="1154" />
+    </svg>
+  </g>
+  <g style="transform-origin:955px 702px;animation:htige 5s -1s ease-in-out infinite">
+    <svg x="895" y="598" width="133" height="109" viewBox="286 995 133 109" preserveAspectRatio="none">
+      <image data-image width="1365" height="1154" />
+    </svg>
+  </g>
+  <g style="transform-origin:440px 488px;animation:hhoche 4.6s 0s ease-in-out infinite">
+    <svg x="361" y="346" width="155" height="155" viewBox="4 995 155 155" preserveAspectRatio="none">
+      <image data-image width="1365" height="1154" />
+    </svg>
+  </g>
+  <g style="transform-origin:585px 565px;animation:hhoche 5s -1s ease-in-out infinite">
+    <svg x="522" y="427" width="115" height="154" viewBox="165 995 115 154" preserveAspectRatio="none">
+      <image data-image width="1365" height="1154" />
+    </svg>
+  </g>
+  <radialGradient id="scene-regard-a-regard-h1">
+    <stop offset="0" stop-color="#FFC25A" stop-opacity="0.75" />
+    <stop offset="1" stop-color="#FFC25A" stop-opacity="0" />
+  </radialGradient>
+  <circle
+    cx="905"
+    cy="440"
+    r="190"
+    fill="url(#scene-regard-a-regard-h1)"
+    style="animation:hlueur 3.2s ease-in-out infinite"
+  />
+  <path
+    d="M640 498C720 480 800 462 885 448"
+    fill="none"
+    stroke="#F2A33A"
+    stroke-width="7"
+    stroke-linecap="round"
+    stroke-dasharray="7 13"
+    style="animation:hfile 1.5s linear infinite"
+  />
+</svg>

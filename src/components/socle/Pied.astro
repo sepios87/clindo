@@ -1,0 +1,26 @@
+---
+import { liensLegaux, navigation } from '~/data/navigation';
+import { site } from '~/data/site';
+
+const liens = [...navigation.slice(1), ...liensLegaux];
+const signature = site.ville === '' ? 'installateur domotique' : `installateur domotique à ${site.ville} et alentours`;
+---
+
+<footer class="pied">
+  <div class="conteneur pied__contenu">
+    <p>
+      {site.nom}, {signature}
+    </p>
+    <nav aria-label="Pied de page">
+      <ul class="pied__liens" role="list">
+        {liens.map(({ href, texte }) => (
+          <li>
+            <a class="pied__lien" href={href}>
+              {texte}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</footer>

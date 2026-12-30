@@ -1,0 +1,144 @@
+@use '../abstracts/outils' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+  scroll-padding-top: rem(24);
+  interpolate-size: allow-keywords;
+
+  &[data-taille='grand'] {
+    font-size: 115%;
+  }
+
+  &[data-taille='tres-grand'] {
+    font-size: 132%;
+  }
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: var(--police);
+  font-size: var(--taille-texte);
+  line-height: 1.55;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+legend {
+  padding: 0;
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[hidden] {
+  /* stylelint-disable-next-line declaration-no-important -- un élément caché doit le rester, quel que soit son composant */
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 4px solid var(--couleur-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--couleur-focus-contour);
+}
+
+/* Les titres reçoivent le clavier après une action : inutile de les encadrer. */
+[tabindex='-1']:focus-visible {
+  outline-color: transparent;
+  box-shadow: unset;
+}
+
+.insecable {
+  white-space: nowrap;
+}
+
+.visuellement-masque {
+  position: absolute;
+  width: rem(1);
+  height: rem(1);
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.lien-evitement {
+  position: fixed;
+  top: rem(12);
+  left: rem(12);
+  z-index: 20;
+  padding: rem(14) rem(24);
+  font-weight: 600;
+  color: var(--couleur-blanc);
+  background: var(--couleur-foret);
+  border-radius: var(--rayon-pilule);
+  translate: 0 -200%;
+  transition: translate var(--duree-courte);
+
+  &:focus {
+    translate: 0;
+  }
+}
+
+@media print {
+  .entete,
+  .rappel,
+  .confort {
+    display: none;
+  }
+}

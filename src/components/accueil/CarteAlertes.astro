@@ -1,0 +1,46 @@
+---
+import DessinAlerte from '~/art/CarteAlerte.astro';
+import Illustration from '~/components/commun/Illustration.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { alertes } from '~/data/accueil';
+---
+
+<selecteur-scene class="carte" data-etat="0" data-revele>
+  <div class="carte__texte">
+    <h3 class="titre titre--carte">Elle vous prévient à temps</h3>
+    <div class="vues" aria-live="polite">
+      {alertes.map(({ texte }, rang) => (
+        <Vue nom={rang} actif={rang === 0}>
+          <p>{texte}</p>
+        </Vue>
+      ))}
+    </div>
+    <div class="segments" role="group" aria-label="Choisir une alerte">
+      {alertes.map(({ alt, nom }, rang) => (
+        <button
+          class="segments__bouton"
+          type="button"
+          aria-pressed={rang === 0}
+          data-choix={rang}
+          data-montre={`o${String(rang)}`}
+          data-alt={alt}
+        >
+          {nom}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="scene carte__scene" role="img" aria-label={alertes[0].alt} data-scene>
+    {alertes.map(({ image }, rang) => (
+      <Illustration
+        nom={image}
+        alt=""
+        tailles="(width < 48em) 96vw, 640px"
+        classe="illustration--pleine"
+        calque={`o${String(rang)}`}
+        visible={rang === 0}
+      />
+    ))}
+    <DessinAlerte classe="carte__dessin" actifs={['o0']} />
+  </div>
+</selecteur-scene>

@@ -1,0 +1,15 @@
+{
+  "root": true,
+  "extends": ["html-validate:recommended", "html-validate:document", "html-validate:a11y"],
+  "rules": {
+    "doctype-style": "off",
+    "long-title": "off",
+    "form-dup-name": ["error", { "shared": ["radio", "checkbox", "button", "reset", "submit"] }],
+    "no-inline-style": "off",
+    "no-redundant-role": "off",
+    "no-trailing-whitespace": "off",
+    "void-style": "off",
+    "require-sri": "off",
+    "tel-non-breaking": "off"
+  }
+}

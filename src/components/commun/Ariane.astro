@@ -1,0 +1,18 @@
+---
+interface Props {
+  nom: string;
+}
+
+const { nom } = Astro.props;
+---
+
+<nav class="ariane" aria-label="Fil d'Ariane">
+  <ol class="ariane__liste" role="list">
+    <li class="ariane__etape">
+      <a href="/">Accueil</a>
+    </li>
+    <li class="ariane__etape">
+      <span aria-current="page">{nom}</span>
+    </li>
+  </ol>
+</nav>

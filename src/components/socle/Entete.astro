@@ -1,0 +1,51 @@
+---
+import Icone from '~/components/commun/Icone.astro';
+import { navigation } from '~/data/navigation';
+
+import Logo from './Logo.astro';
+
+interface Props {
+  avecRappel: boolean;
+}
+
+const page = Astro.url.pathname;
+/** Les pages sans formulaire renvoient à celui de l'accueil. */
+const { avecRappel } = Astro.props;
+const lienRappel = avecRappel ? '#rappel' : '/#rappel';
+---
+
+<header class="entete">
+  <Logo />
+  <nav class="menu" id="menu" aria-label="Navigation principale" popover>
+    <ul class="menu__liste" role="list">
+      {navigation.map(({ href, texte }) => (
+        <li>
+          <a class="menu__lien" href={href} aria-current={href === page ? 'page' : undefined}>
+            {texte}
+          </a>
+        </li>
+      ))}
+      <li class="menu__element--rappel">
+        <a class="menu__lien" href={lienRappel}>
+          Être rappelé
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <div class="entete__actions">
+    <a class="bouton bouton--foret bouton--compact entete__rappel" href={lienRappel}>
+      Être rappelé
+    </a>
+    <button
+      class="confort__ouvrir"
+      type="button"
+      popovertarget="confort"
+      aria-label="Confort de lecture : texte, contraste, animations"
+    >
+      <Icone nom="confort" taille={26} />
+    </button>
+    <button class="menu__ouvrir" type="button" popovertarget="menu" aria-label="Menu">
+      <Icone nom="menu" taille={24} />
+    </button>
+  </div>
+</header>

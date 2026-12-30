@@ -1,0 +1,64 @@
+---
+import SceneEvolution from '~/art/SceneEvolution.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { evolution } from '~/data/handicap';
+---
+
+<section class="panneau panneau--sauge" aria-labelledby="evolution-titre">
+  <div class="conteneur section">
+    <div class="duo duo--entete">
+      <h2 class="titre titre--section" id="evolution-titre">
+        Une installation qui avance avec la maladie
+      </h2>
+      <p class="chapo">
+        Avec une SLA (maladie de Charcot) ou une sclérose en plaques, un geste facile peut devenir difficile. On le
+        prévoit dès le départ, pour ne jamais tout recommencer.
+      </p>
+    </div>
+    <selecteur-scene class="evolution medaillons frise-evolution" data-etat="0">
+      <div class="evolution__frise" role="group" aria-label="Avancer dans le temps">
+        {evolution.map(({ calque, moment }, rang) => (
+          <button
+            class="puce evolution__moment"
+            type="button"
+            aria-pressed={rang === 0}
+            data-choix={rang}
+            data-montre={calque}
+          >
+            {moment}
+          </button>
+        ))}
+      </div>
+      <div class="duo">
+        <div class="scene scene--cadree scene--piece scene--evolution" data-scene>
+          <SceneEvolution classe="carte__dessin" actifs={['o0']} />
+        </div>
+        <div class="vues" aria-live="polite">
+          {evolution.map(({ texte, titre }, rang) => (
+            <Vue nom={rang} actif={rang === 0} classe="evolution__vue">
+              <h3 class="titre titre--bloc">{titre}</h3>
+              <p class="chapo">{texte}</p>
+            </Vue>
+          ))}
+        </div>
+      </div>
+    </selecteur-scene>
+    <p class="chapo">
+      Nous travaillons volontiers avec votre ergothérapeute et avec le matériel que vous utilisez déjà : fauteuil,
+      tablette pour parler, tablette qui suit les yeux.
+    </p>
+    <p>
+      Notre métier, c'est la domotique : on pose des équipements qui existent déjà et on les règle avec vous. Nous ne
+      fabriquons pas de matériel sur mesure et n'installons pas de matériel médical.
+    </p>
+    <div class="actions">
+      <a class="bouton bouton--foret" href="#rappel">
+        En parler avec nous
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '~/scripts/selecteur-scene';
+</script>

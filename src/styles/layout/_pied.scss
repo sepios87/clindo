@@ -1,0 +1,28 @@
+@use '../abstracts/outils' as *;
+
+.pied {
+  padding-block: rem(28) rem(36);
+  font-size: rem(18);
+
+  &__contenu {
+    @include colonne(rem(8));
+
+    @include a-partir(ordinateur) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(4) rem(26);
+  }
+
+  &__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: rem(44);
+  }
+}

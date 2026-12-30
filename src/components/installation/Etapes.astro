@@ -1,0 +1,55 @@
+---
+import MaisonJour from '~/art/MaisonJour.astro';
+import MaisonVivante from '~/art/MaisonVivante.astro';
+import SceneSoir from '~/art/SceneSoir.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { etapes } from '~/data/installation';
+
+const TAILLES = '(width < 60em) 88vw, 600px';
+---
+
+<section class="conteneur section section--espacee" aria-labelledby="deroule-titre">
+  <h2 class="titre titre--section titre--court" id="deroule-titre">
+    Cinq étapes, aucune mauvaise surprise
+  </h2>
+  <accordeon-scene data-etat="0">
+    <div class="duo duo--haut">
+      <ol class="accordeon accordeon--etapes" role="list">
+        {etapes.map(({ texte, titre }, rang) => (
+          <li>
+            <details class="accordeon__bloc" name="etapes" data-etape={rang} open={rang === 0}>
+              <summary class="accordeon__titre">
+                <h3 class="accordeon__question">{titre}</h3>
+              </summary>
+              <p class="accordeon__reponse">{texte}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <div class="scene scene--pile scene--fond" data-scene>
+        <div class="scene__vue" data-vue="0" data-actif="true">
+          <SceneAnimee nom="etape-appel" alt={etapes[0].alt} tailles={TAILLES} />
+        </div>
+        <div class="scene__vue" role="img" aria-label={etapes[1].alt} data-vue="1" data-actif="false">
+          <div class="scene maison-fixe">
+            <MaisonJour classe="scene__dessin" />
+            <MaisonVivante actifs={['jour']} />
+          </div>
+        </div>
+        <div class="scene__vue" data-vue="2" data-actif="false">
+          <SceneAnimee nom="etape-projet" alt={etapes[2].alt} tailles={TAILLES} />
+        </div>
+        <div class="scene__vue" data-vue="3" data-actif="false">
+          <SceneAnimee nom="etape-pose" alt={etapes[3].alt} tailles={TAILLES} />
+        </div>
+        <div class="scene__vue" role="img" aria-label={etapes[4].alt} data-vue="4" data-actif="false">
+          <SceneSoir classe="scene__dessin" />
+        </div>
+      </div>
+    </div>
+  </accordeon-scene>
+</section>
+
+<script>
+  import '~/scripts/accordeon-scene';
+</script>

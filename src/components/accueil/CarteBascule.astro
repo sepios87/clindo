@@ -1,0 +1,39 @@
+---
+/** Petite carte à un seul bouton : on appuie, la pièce change. */
+import Vue from '~/components/commun/Vue.astro';
+import { bascules } from '~/data/accueil';
+
+interface Props {
+  /** Calques visibles après avoir appuyé, puis avant. */
+  apres: string;
+  avant: string;
+  /** Classe qui porte les positions de la scène (`styles/art/_etats.scss`). */
+  etats: string;
+  nom: keyof typeof bascules;
+}
+
+const { apres, avant, etats, nom } = Astro.props;
+const carte = bascules[nom];
+---
+
+<bascule-scene class:list={['carte', etats]} data-etat="0" data-avant={avant} data-apres={apres} data-revele>
+  <div class="carte__texte">
+    <h3 class="titre titre--carte">{carte.titre}</h3>
+    <p>{carte.texte}</p>
+    <button class="bouton bouton--foret bouton--large" type="button" data-bascule>
+      <span class="libelle libelle--0">{carte.avant.bouton}</span>
+      <span class="libelle libelle--1">{carte.apres.bouton}</span>
+    </button>
+    <div class="vues" aria-live="polite">
+      <Vue nom={0} actif>
+        <p class="carte__etat">{carte.avant.etat}</p>
+      </Vue>
+      <Vue nom={1} actif={false}>
+        <p class="carte__etat">{carte.apres.etat}</p>
+      </Vue>
+    </div>
+  </div>
+  <div class="scene scene--piece carte__scene carte__scene--piece" role="img" aria-label={carte.alt} data-scene>
+    <slot />
+  </div>
+</bascule-scene>

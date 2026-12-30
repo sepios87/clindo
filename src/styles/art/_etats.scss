@@ -1,0 +1,160 @@
+/* Couleurs et positions des scènes selon l'état choisi. Les scripts posent `data-etat`, les transitions font le reste. */
+
+/* La lumière de la chambre : matin, jour, soir, nuit. */
+.lumiere {
+  --lum-ciel: #f8d8a6;
+  --lum-clair: 0.9;
+  --lum-colline: #c2c28a;
+  --lum-dehors: 0;
+  --lum-force: 0.6;
+  --lum-lampe: 0.75;
+  --lum-lune: translate(-60px, -460px);
+  --lum-noir: 0;
+  --lum-rayon: 0.8;
+  --lum-sol: translate(-120px, 60px);
+  --lum-t-jour-p: translateX(120px);
+  --lum-t-matin-p: none;
+  --lum-t-soir-p: translateY(40px);
+  --lum-voile: #ffe0b0;
+  --lum-volet: translateY(-150px);
+
+  &[data-etat='1'] {
+    --lum-ciel: #bfdde4;
+    --lum-clair: 1;
+    --lum-colline: #9dbe90;
+    --lum-force: 0;
+    --lum-lampe: 0;
+    --lum-rayon: 1;
+    --lum-sol: translate(60px, -60px);
+    --lum-t-jour-p: none;
+    --lum-t-matin-p: translateX(120px);
+    --lum-voile: #fff;
+    --lum-volet: translateY(-290px);
+  }
+
+  &[data-etat='2'] {
+    --lum-ciel: #e9965f;
+    --lum-clair: 0.5;
+    --lum-colline: #a98a5c;
+    --lum-dehors: 0.18;
+    --lum-force: 0.75;
+    --lum-lampe: 1;
+    --lum-rayon: 0.35;
+    --lum-sol: translate(120px, 90px);
+    --lum-t-matin-p: translateX(120px);
+    --lum-t-soir-p: none;
+    --lum-voile: #ebaf82;
+    --lum-volet: translateY(-200px);
+  }
+
+  &[data-etat='3'] {
+    --lum-ciel: #143642;
+    --lum-clair: 0;
+    --lum-colline: #1d4a41;
+    --lum-dehors: 0.6;
+    --lum-force: 0.85;
+    --lum-lampe: 0.3;
+    --lum-lune: none;
+    --lum-noir: 1;
+    --lum-rayon: 0;
+    --lum-sol: translate(160px, 420px);
+    --lum-t-matin-p: translateX(120px);
+    --lum-voile: #365b70;
+    --lum-volet: translateY(-60px);
+  }
+}
+
+/* La fenêtre qui s'ouvre. */
+.air {
+  --air-bd: rotateY(0deg);
+  --air-bg: rotateY(0deg);
+
+  &[data-etat='1'] {
+    --air-bd: rotateY(68deg);
+    --air-bg: rotateY(-68deg);
+  }
+}
+
+/* Le bouton « bonne nuit ». */
+.bonne-nuit {
+  --bn-noir: 0;
+  --bn-papa: none;
+  --bn-volet: translateY(-126px);
+
+  &[data-etat='1'] {
+    --bn-noir: 0.8;
+    --bn-papa: translateX(-90px);
+    --bn-volet: none;
+  }
+}
+
+/* La caméra qui se coupe quand on rentre. */
+.camera {
+  --cam-porte: rotateY(0deg);
+  --cam-t1: translateX(-150px);
+  --cam-t2: translateX(-300px);
+  --cam-volet: translateY(-26px);
+
+  &[data-etat='1'] {
+    --cam-porte: rotateY(-74deg);
+    --cam-t1: none;
+    --cam-t2: none;
+    --cam-volet: none;
+  }
+}
+
+/* La maison de l'accueil. */
+.maison,
+.maison-fixe {
+  --vie-garage: #255744;
+  --vie-lueur-g: 0;
+  --vie-nv: #2e5e49;
+  --vie-porte-g: translateY(0);
+  --vie-volet: translateY(0);
+
+  &[data-repere='0'] {
+    --vie-volet: translateY(50px);
+  }
+
+  &[data-moment='nuit'] {
+    --vie-garage: #1b4435;
+    --vie-lueur-g: 0.8;
+    --vie-nv: #1f4738;
+    --vie-porte-g: translateY(-132px);
+    --vie-volet: translateY(50px);
+  }
+}
+
+/* Médaillons des façons de commander, et personnages des questions : le calque choisi prend sa place. */
+@for $i from 0 through 5 {
+  .medaillons {
+    --med-t#{$i}: scale(0.5);
+    --evm-t#{$i}: scale(0.5);
+  }
+
+  .personnages {
+    --fq-a#{$i}: translateX(-60px);
+    --fq-b#{$i}: translateY(40px);
+  }
+}
+
+@for $i from 0 through 5 {
+  .medaillons:has([data-calque='o#{$i}'][data-actif='true']) {
+    --med-t#{$i}: none;
+    --evm-t#{$i}: none;
+  }
+
+  .personnages[data-etat='#{$i}'] {
+    --fq-a#{$i}: none;
+    --fq-b#{$i}: none;
+  }
+}
+
+/* La frise de l'évolution avance avec le choix. */
+.frise-evolution {
+  @for $i from 0 through 2 {
+    &[data-etat='#{$i}'] {
+      --rang: #{$i};
+    }
+  }
+}

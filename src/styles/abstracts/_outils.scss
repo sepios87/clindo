@@ -1,0 +1,68 @@
+// Fonctions et règles communes. Ce fichier ne produit aucun style à lui seul.
+@use 'sass:map';
+@use 'sass:math';
+
+/// Convertit des pixels en rem, pour suivre la taille de texte choisie par le visiteur.
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+/// Taille qui grandit en douceur entre un petit téléphone (360 px) et un grand écran (1440 px).
+@function fluide($petit, $grand) {
+  $pente: math.div($grand - $petit, 1440 - 360);
+  $depart: $petit - $pente * 360;
+
+  @return clamp(#{rem($petit)}, #{rem($depart)} + #{$pente * 100}vw, #{rem($grand)});
+}
+
+$ecrans: (
+  grand-telephone: 30em,
+  tablette: 48em,
+  ordinateur: 60em,
+  large: 80em,
+);
+
+/// Mobile d'abord : les styles de base visent le téléphone, on ajoute ensuite pour les écrans plus larges.
+@mixin a-partir($ecran) {
+  @media (width >= map.get($ecrans, $ecran)) {
+    @content;
+  }
+}
+
+/// Le site avec son JavaScript.
+@mixin avec-script {
+  @media (scripting: enabled) {
+    @content;
+  }
+}
+
+/// Le site sans JavaScript : tout le contenu reste lisible.
+@mixin sans-script {
+  @media (scripting: none) {
+    @content;
+  }
+}
+
+@mixin colonne($espace) {
+  display: flex;
+  flex-direction: column;
+  gap: $espace;
+}
+
+/// Soulève un bouton au survol. Sa zone sensible déborde un peu, sinon il tremblerait quand la souris est sur son bord.
+@mixin au-survol($deplacement) {
+  position: relative;
+
+  @media (hover: hover) {
+    &:hover {
+      translate: $deplacement;
+
+      &::after {
+        position: absolute;
+        inset: rem(-5);
+        z-index: -1;
+        content: '';
+      }
+    }
+  }
+}
