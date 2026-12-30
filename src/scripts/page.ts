@@ -21,7 +21,9 @@ surveillerImages();
 surveillerScenes();
 preparerConfort();
 auCalme(() => {
-  void reglerAnimations();
+  void reglerAnimations().finally(() => {
+    document.documentElement.dataset['pret'] = '';
+  });
 });
 document.addEventListener('confort', () => {
   void reglerAnimations();

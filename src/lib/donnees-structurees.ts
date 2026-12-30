@@ -1,7 +1,7 @@
 /** Données structurées (schema.org) lues par les moteurs de recherche. Rien n'y est inventé : un champ vide est omis. */
 import { chemins } from '~/data/navigation';
 import { questions } from '~/data/questions';
-import { site } from '~/data/site';
+import { site, zone } from '~/data/site';
 
 type Noeud = Readonly<Record<string, unknown>>;
 
@@ -22,11 +22,15 @@ function entreprise(): Noeud {
             ...siRempli('postalCode', site.codePostal),
             ...siRempli('streetAddress', site.adresse),
           },
-          areaServed: { '@type': 'City', name: site.ville },
         };
   return {
     '@id': ENTREPRISE,
     '@type': 'HomeAndConstructionBusiness',
+    areaServed: {
+      '@type': 'GeoCircle',
+      geoMidpoint: { '@type': 'GeoCoordinates', latitude: 45.8336, longitude: 1.2611 },
+      geoRadius: zone.rayon * 1000,
+    },
     description: 'Installation domotique simple, pour toute la famille, le grand âge et le handicap.',
     image: absolu('/partage.jpg'),
     logo: absolu('/icone-512.png'),
@@ -81,8 +85,10 @@ interface Page {
 export function decrirePage({ chemin, description, nom, titre }: Page): string {
   const accueil = chemin === chemins.accueil;
   const services: Readonly<Record<string, Noeud>> = {
-    [chemins.handicap]: prestation('Domotique pour le handicap et le grand âge', description, chemin),
+    [chemins.handicap]: prestation('Domotique pour le handicap', description, chemin),
     [chemins.installation]: prestation('Installation domotique', description, chemin),
+    [chemins.seniors]: prestation('Domotique pour les personnes âgées', description, chemin),
+    [chemins.surdite]: prestation('Domotique pour les personnes sourdes ou malentendantes', description, chemin),
   };
   const service = services[chemin];
   const graphe: readonly Noeud[] = [

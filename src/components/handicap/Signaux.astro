@@ -1,0 +1,32 @@
+---
+/** Pour les personnes sourdes ou malentendantes : tout ce qui sonne devient visible. */
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { signaux, signauxPhares } from '~/data/handicap';
+---
+
+<section class="conteneur section section--espacee" aria-labelledby="signaux-titre">
+  <h2 class="titre titre--section" id="signaux-titre">
+    Vous le voyez, ou vous le sentez
+  </h2>
+  <div class="duo duo--cartes">
+    {signauxPhares.map(({ alt, scene, texte, titre }) => (
+      <article class="carte-lien" data-revele>
+        <SceneAnimee nom={scene} alt={alt} classe="scene--petite" tailles="310px" />
+        <h3 class="titre titre--bloc">{titre}</h3>
+        <p>{texte}</p>
+      </article>
+    ))}
+  </div>
+  <ul class="signaux" role="list">
+    {signaux.map(({ texte, titre }) => (
+      <li class="gestes__geste" data-revele>
+        <h3 class="titre titre--carte">{titre}</h3>
+        <p class="texte-doux">{texte}</p>
+      </li>
+    ))}
+  </ul>
+  <p>
+    Pour la fumée, on garde toujours un vrai détecteur, fait pour les personnes sourdes. Et l'alerte bébé vous aide,
+    elle ne remplace pas votre surveillance.
+  </p>
+</section>

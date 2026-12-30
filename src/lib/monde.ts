@@ -87,11 +87,12 @@ type Condition = (instant: Instant) => boolean;
 const DECOR: Readonly<Record<string, Condition>> = {
   'aide-c': ({ a }) => a('aide'),
   deverrou: ({ a }) => a('porte') || a('aide'),
-  'flash-c': ({ a }) => a('fumee-v'),
+  'flash-c': ({ a }) => a('fumee-v') || a('bebe'),
+  'flash-s': ({ a }) => a('flash-s') || a('chien'),
   fumee: ({ a }) => a('fumee') || a('fumee-v'),
   'lampe-c': ({ a, heure, mode }) =>
     (heure === NUIT && !a('bonnenuit') && !a('chemin')) || (mode === 'fin' && heure >= SOIR),
-  oreiller: ({ a }) => a('vibreur') || a('fumee-v'),
+  oreiller: ({ a }) => a('vibreur') || a('fumee-v') || a('bebe'),
   ouverte: porteOuverte,
   projo: ({ a }) => a('cinema'),
   'ray-c': ({ a, heure }) => heure === 0 && a('volet'),

@@ -16,9 +16,11 @@ class AccordeonScene extends HTMLElement {
     if (ouvert === -1 && this.dataset['repos'] === undefined) {
       return;
     }
-    const etat = ouvert === -1 ? (this.dataset['repos'] ?? '0') : (blocs[ouvert]?.dataset['etape'] ?? '0');
+    const { dessin, etape = this.dataset['repos'] ?? '0' } = blocs[ouvert]?.dataset ?? {};
+    montrerVue(this, etape);
+    // Deux textes peuvent partager le même dessin.
+    const etat = dessin ?? etape;
     this.dataset['etat'] = etat;
-    montrerVue(this, etat);
     montrerCalques(this, new Set([`o${etat}`]));
   }
 }

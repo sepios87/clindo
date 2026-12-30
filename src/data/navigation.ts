@@ -2,9 +2,11 @@ export const chemins = {
   accessibilite: '/accessibilite/',
   accueil: '/',
   confidentialite: '/confidentialite/',
-  handicap: '/handicap-et-grand-age/',
+  handicap: '/handicap/',
   installation: '/installation/',
   mentions: '/mentions-legales/',
+  seniors: '/seniors/',
+  surdite: '/sourds-et-malentendants/',
 } as const;
 
 interface Lien {
@@ -14,7 +16,9 @@ interface Lien {
 
 export const navigation: readonly Lien[] = [
   { href: chemins.accueil, texte: 'Accueil' },
-  { href: chemins.handicap, texte: 'Handicap et grand âge' },
+  { href: chemins.handicap, texte: 'Handicap' },
+  { href: chemins.seniors, texte: 'Seniors' },
+  { href: chemins.surdite, texte: 'Surdité' },
   { href: chemins.installation, texte: "L'installation" },
 ];
 

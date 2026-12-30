@@ -47,25 +47,36 @@ export const reperes = [
 export const lumieres = [
   {
     alt: 'Le matin : le volet se lève, un homme boit son café',
+    bouton: 'Voir le jour',
     nom: 'Matin',
     texte: 'Elle monte doucement, comme un lever de soleil. Le corps se réveille sans sursaut.',
   },
   {
     alt: 'En journée : chambre baignée de soleil, une fillette fait coucou',
+    bouton: 'Voir le soir',
     nom: 'Jour',
     texte: 'Vive et claire, comme dehors. On voit bien, on reste en forme.',
   },
   {
     alt: 'Le soir : lampe chaude, une grand-mère lit au bord du lit',
+    bouton: 'Voir la nuit',
     nom: 'Soir',
     texte: 'Chaude et basse. Elle dit au corps que la journée se termine.',
   },
   {
     alt: 'La nuit : volet fermé, une grand-mère dort',
+    bouton: 'Revoir le matin',
     nom: 'Nuit',
     texte: 'Presque éteinte. Juste de quoi se repérer sans se réveiller.',
   },
 ] as const;
+
+/** Quatrième alerte, dessinée : l'air de la pièce. */
+export const alerteAir = {
+  alt: "Un petit appareil signale que l'air est lourd, une grand-mère ouvre la fenêtre",
+  nom: 'Air pollué',
+  texte: "On ne sent pas toujours un air trop lourd. Un petit appareil le mesure et vous dit d'ouvrir la fenêtre.",
+} as const;
 
 export const alertes = [
   {
@@ -88,7 +99,7 @@ export const alertes = [
   },
 ] as const;
 
-/** Trois cartes à bascule : l'état de départ, puis l'état après avoir appuyé. */
+/** Trois scènes à bascule : l'état de départ, puis l'état après avoir appuyé. */
 export const bascules = {
   air: {
     alt: "Une grand-mère dans son salon, un capteur mesure la qualité de l'air",
@@ -108,7 +119,14 @@ export const bascules = {
     alt: "L'entrée de la maison, avec une petite caméra sur la console",
     apres: { bouton: 'Je repars', etat: 'Vous êtes là : caméra coupée' },
     avant: { bouton: 'Je rentre', etat: 'Maison vide : elle veille' },
-    texte: 'Elle veille en votre absence, puis se coupe.',
+    texte: 'La caméra veille en votre absence, puis se coupe.',
     titre: 'Une caméra qui sait se taire',
+  },
+  volets: {
+    alt: 'Un salon en été, une grand-mère sur son canapé près de la fenêtre',
+    apres: { bouton: 'Relever le volet', etat: 'Volet baissé : la pièce reste fraîche' },
+    avant: { bouton: 'Baisser le volet', etat: 'Plein soleil : il fait trop chaud' },
+    texte: 'En été, les volets se baissent tout seuls quand le soleil tape.',
+    titre: 'Des volets qui gardent la fraîcheur',
   },
 } as const;

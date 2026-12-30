@@ -8,10 +8,16 @@
   background: var(--couleur-blanc);
   border-radius: var(--rayon-carte);
 
+  .scene {
+    @media (width < 60em) {
+      display: none;
+    }
+  }
+
   &__point {
     @include colonne(rem(3));
 
-    padding-block: rem(16);
+    padding-block: fluide(10, 16);
     border-top: 1.5px solid var(--couleur-filet);
   }
 

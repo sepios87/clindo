@@ -1,39 +1,39 @@
 @use '../abstracts/outils' as *;
 
-/* Grille des bienfaits : une colonne, puis deux grandes cartes au-dessus de trois petites. */
+/* Cartes à essayer : une colonne, puis deux. */
 .bienfaits {
   display: grid;
   gap: rem(18);
 
   @include a-partir(tablette) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  &__grande {
+  &__carte {
+    --hauteur-image: #{rem(236)};
+
     display: grid;
 
     @include a-partir(tablette) {
-      grid-column: span 3;
+      --hauteur-image: #{rem(340)};
     }
   }
 
-  &__petite {
-    display: grid;
+  /* Côte à côte, les onglets et les images des deux cartes restent à la même hauteur. */
+  .carte__texte {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
 
-    @include a-partir(tablette) {
-      grid-column: span 3;
+  .segments {
+    margin-top: auto;
+  }
 
-      &:last-child {
-        grid-column: 2 / span 4;
-      }
-    }
-
-    @include a-partir(ordinateur) {
-      &,
-      &:last-child {
-        grid-column: span 2;
-      }
-    }
+  .carte__scene {
+    flex: none;
+    height: var(--hauteur-image);
+    min-height: 0;
   }
 }
 
@@ -68,13 +68,13 @@
     }
   }
 
-  [data-etat='1'] &__etat::before {
+  [data-etat]:not([data-etat='0']) &__etat::before {
     background: var(--couleur-feuille);
   }
 
   &__scene {
     flex: 1;
-    min-height: rem(260);
+    min-height: rem(200);
     margin-top: auto;
 
     @include a-partir(ordinateur) {
@@ -95,15 +95,112 @@
   }
 }
 
-/* Libellés d'un bouton à deux états : un seul est affiché. */
-.libelle {
-  &--1,
-  [data-etat='1'] &--0 {
-    display: none;
+/* Une carte, quatre scènes superposées : seule celle de l'onglet choisi se voit. */
+.gestes-carte {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr);
+
+  &__titre {
+    padding: fluide(22, 36) fluide(20, 36) 0;
   }
 
-  [data-etat='1'] &--1 {
-    display: inline;
+  & &__onglets {
+    grid-row: 3;
+    margin: rem(14) fluide(20, 36) rem(22);
+  }
+
+  /* La scène n'a pas de boîte à elle : son texte et son image se rangent autour des onglets. */
+  &__scene {
+    display: contents;
+    visibility: hidden;
+
+    &[data-actif='true'] {
+      visibility: visible;
+    }
+
+    &[data-actif='false'] .vues__vue {
+      visibility: hidden;
+    }
+  }
+
+  &__etat {
+    grid-area: 2 / 1;
+    padding: rem(14) fluide(20, 36) 0;
+
+    .carte__etat {
+      margin-top: rem(6);
+    }
+  }
+
+  &__image {
+    grid-area: 4 / 1;
+    height: var(--hauteur-image);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity var(--duree-moyenne);
+
+    [data-actif='true'] > & {
+      opacity: 1;
+    }
+  }
+
+  &__bouton {
+    position: absolute;
+    bottom: rem(16);
+    left: 50%;
+    width: max-content;
+    box-shadow: var(--ombre-carte);
+    translate: -50%;
+
+    &:hover {
+      translate: -50% rem(-3);
+    }
+  }
+
+  /* Sans JavaScript, les scènes se suivent. */
+  @include sans-script {
+    display: block;
+
+    &__scene {
+      display: block;
+      visibility: visible;
+    }
+
+    &__image {
+      opacity: 1;
+    }
+
+    &__bouton {
+      display: none;
+    }
+  }
+}
+
+/* Les publics de l'accueil. Sur téléphone, l'image passe à côté du texte pour raccourcir la page. */
+.publics {
+  display: grid;
+  gap: rem(12);
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(18);
+  }
+
+  .carte-lien {
+    @media (width < 60em) {
+      display: grid;
+      grid-template-columns: minmax(rem(90), 32%) minmax(0, 1fr);
+      gap: rem(6) rem(16);
+      align-items: center;
+      padding: rem(18);
+    }
+  }
+
+  .carte-lien__scene {
+    @media (width < 60em) {
+      grid-row: 1 / span 3;
+    }
   }
 }
 
@@ -114,12 +211,22 @@
   flex-direction: column;
   gap: rem(14);
   padding: fluide(22, 40);
+  container-type: inline-size;
   background: var(--couleur-brume);
   border-radius: var(--rayon-carte);
   transition: background-color var(--duree-moyenne);
 
+  /* Texte très agrandi : le mot le plus long tient encore dans la carte. */
+  .titre--bloc {
+    font-size: min(#{fluide(28, 44)}, 10cqi);
+  }
+
   &--sauge {
     background: var(--couleur-sauge);
+  }
+
+  &--sable {
+    background: var(--couleur-sable);
   }
 
   &__scene {

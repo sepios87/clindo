@@ -27,8 +27,8 @@ const paroles = [bulleAccueil, ...questions.map(({ bulle }) => bulle)];
         </div>
       </div>
       <div class="accordeon">
-        {questions.map(({ question, reponse }, rang) => (
-          <details class="accordeon__bloc" name="questions" data-etape={rang + 1}>
+        {questions.map(({ dessin, question, reponse }, rang) => (
+          <details class="accordeon__bloc" name="questions" data-etape={rang + 1} data-dessin={dessin}>
             <summary class="accordeon__titre">
               <h3 class="accordeon__question">{question}</h3>
               <Icone nom="plus" taille={22} classe="accordeon__signe" />

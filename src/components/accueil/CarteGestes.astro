@@ -1,0 +1,86 @@
+---
+/** Quatre petites scènes dans une seule carte : l'onglet choisit la pièce, le bouton posé sur l'image la fait changer. */
+import CarteBouton from '~/art/CarteBouton.astro';
+import CarteCamera from '~/art/CarteCamera.astro';
+import CarteLumiere from '~/art/CarteLumiere.astro';
+import CarteVolets from '~/art/CarteVolets.astro';
+import BoutonEtapes from '~/components/commun/BoutonEtapes.astro';
+import Vue from '~/components/commun/Vue.astro';
+import { bascules, lumieres } from '~/data/accueil';
+
+const enDeux = ({ apres, avant, texte }: (typeof bascules)[keyof typeof bascules]) => [
+  { ...avant, texte },
+  { ...apres, texte },
+];
+const scenes = [
+  {
+    alt: bascules.bouton.alt,
+    calques: ['eveil', 'dort'],
+    classe: 'bonne-nuit',
+    Dessin: CarteBouton,
+    etapes: enDeux(bascules.bouton),
+    onglet: 'Bouton',
+  },
+  {
+    alt: 'La même chambre du matin à la nuit : la lumière change avec les heures',
+    calques: ['vide matin-p', 'vide jour-p', 'vide soir-p', 'nuit-p'],
+    classe: 'lumiere',
+    Dessin: CarteLumiere,
+    etapes: lumieres.map(({ bouton, nom, texte }) => ({ bouton, etat: nom, texte })),
+    onglet: 'Lumière',
+  },
+  {
+    alt: bascules.camera.alt,
+    calques: ['vide', 'la'],
+    classe: 'camera',
+    Dessin: CarteCamera,
+    etapes: enDeux(bascules.camera),
+    onglet: 'Caméra',
+  },
+  {
+    alt: bascules.volets.alt,
+    calques: ['chaud', 'frais'],
+    classe: 'volets',
+    Dessin: CarteVolets,
+    etapes: enDeux(bascules.volets),
+    onglet: 'Volets',
+  },
+] as const;
+---
+
+<onglets-scene class="carte gestes-carte" data-revele>
+  <h3 class="titre titre--carte gestes-carte__titre">Un geste, et c'est fait</h3>
+  <div class="segments segments--souples gestes-carte__onglets" role="group" aria-label="Choisir une scène">
+    {scenes.map(({ onglet }, rang) => (
+      <button class="segments__bouton" type="button" aria-pressed={rang === 0} data-onglet={rang}>
+        {onglet}
+      </button>
+    ))}
+  </div>
+  {scenes.map(({ alt, calques, classe, Dessin, etapes }, rang) => (
+    <bascule-scene
+      class:list={['gestes-carte__scene', classe]}
+      data-etat="0"
+      data-etapes={calques.join('|')}
+      data-panneau={rang}
+      data-actif={String(rang === 0)}
+    >
+      <div class="vues gestes-carte__etat" aria-live="polite">
+        {etapes.map(({ etat, texte }, etape) => (
+          <Vue nom={etape} actif={etape === 0}>
+            <p>{texte}</p>
+            <p class="carte__etat">{etat}</p>
+          </Vue>
+        ))}
+      </div>
+      <div class="scene gestes-carte__image" data-scene>
+        <div role="img" aria-label={alt}>
+          <Dessin classe="carte__dessin" actifs={calques[0].split(' ')} />
+        </div>
+        <button class="bouton bouton--compact gestes-carte__bouton" type="button" data-bascule>
+          <BoutonEtapes textes={etapes.map(({ bouton }) => bouton)} />
+        </button>
+      </div>
+    </bascule-scene>
+  ))}
+</onglets-scene>

@@ -52,6 +52,25 @@ export function animationsCoupees(): boolean {
   return mouvementReduit.matches || document.documentElement.dataset['animations'] === 'non';
 }
 
+/** L'illustration arrive en glissant un peu : on voit que la scène a changé. */
+export function faireEntrer(racine: ParentNode): void {
+  if (animationsCoupees()) {
+    return;
+  }
+  for (const dessin of racine.querySelectorAll(':scope [role="img"] > *')) {
+    dessin.animate(
+      [
+        { scale: '1.12', translate: '5% 0' },
+        { scale: '1', translate: '0 0' },
+      ],
+      {
+        duration: 900,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    );
+  }
+}
+
 /** Lance une tâche quand le navigateur n'a rien de plus urgent à faire. */
 export function auCalme(tache: () => void): void {
   if ('requestIdleCallback' in globalThis) {

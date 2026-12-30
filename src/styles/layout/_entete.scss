@@ -5,7 +5,7 @@
   z-index: 5;
   display: flex;
   flex-wrap: wrap;
-  gap: rem(8) rem(24);
+  gap: rem(8);
   align-items: center;
   justify-content: space-between;
   padding: rem(10) rem(12) rem(10) fluide(16, 40);
@@ -13,6 +13,48 @@
   background: var(--couleur-blanc);
   border-radius: var(--rayon-carte);
   view-transition-name: entete;
+
+  &__marque {
+    display: flex;
+    gap: fluide(8, 12);
+    align-items: center;
+  }
+
+  /* Où l'on se déplace, à droite du logo. Sur les très petits écrans, l'information reste près du formulaire. */
+  &__zone {
+    max-width: 5.6em;
+    padding-left: fluide(8, 12);
+    font-size: rem(14);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--couleur-texte-doux);
+    border-left: 2px solid var(--couleur-safran);
+
+    @include a-partir(tablette) {
+      max-width: 8.5em;
+      font-size: rem(15);
+    }
+
+    /* Le menu vient d'apparaître : la place est comptée. */
+    @media (60em <= width < 70em) {
+      max-width: 5.6em;
+      font-size: rem(14);
+    }
+
+    @media (width < 23em) {
+      display: none;
+    }
+  }
+
+  &__rayon {
+    @include a-partir(tablette) {
+      white-space: nowrap;
+    }
+
+    @media (60em <= width < 70em) {
+      white-space: normal;
+    }
+  }
 
   &__actions {
     display: flex;
@@ -24,7 +66,7 @@
     display: none;
     white-space: nowrap;
 
-    @include a-partir(grand-telephone) {
+    @media (width >= 36em) {
       display: inline-flex;
     }
   }
@@ -115,7 +157,7 @@
   }
 
   &__element--rappel {
-    @include a-partir(grand-telephone) {
+    @media (width >= 36em) {
       display: none;
     }
   }
@@ -150,7 +192,13 @@
 
     &__lien {
       min-height: rem(48);
-      font-size: rem(18);
+      padding-inline: rem(6);
+      font-size: rem(17);
+
+      @media (width >= 76em) {
+        padding-inline: rem(16);
+        font-size: rem(18);
+      }
 
       &[aria-current='page'] {
         text-decoration: underline;

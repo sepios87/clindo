@@ -1,0 +1,26 @@
+/* Sous les étapes : délais, pas d'abonnement, dépannage en option. */
+@use '../abstracts/outils' as *;
+
+.engagements {
+  display: grid;
+  gap: rem(12);
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(18);
+  }
+
+  &__carte {
+    display: grid;
+    gap: rem(8);
+    align-content: start;
+    padding: fluide(20, 30);
+    line-height: 1.45;
+    background: var(--couleur-brume);
+    border-radius: var(--rayon-carte);
+
+    &:last-child {
+      background: var(--couleur-safran-doux);
+    }
+  }
+}

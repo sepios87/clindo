@@ -1,4 +1,4 @@
-/* Sections de la page « Handicap et grand âge ». */
+/* Sections des pages Handicap, Seniors et Surdité. */
 @use '../abstracts/outils' as *;
 
 .commandes {
@@ -117,6 +117,20 @@
 
   &__geste {
     @include colonne(rem(6));
+  }
+}
+
+/* Page Surdité : toutes les autres alertes. */
+.signaux {
+  display: grid;
+  gap: rem(20) rem(40);
+
+  @include a-partir(grand-telephone) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

@@ -1,0 +1,46 @@
+---
+import Ouverture from '~/components/commun/Ouverture.astro';
+import Rappel from '~/components/commun/Rappel.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import Parents from '~/components/handicap/Parents.astro';
+import PlanB from '~/components/handicap/Securites.astro';
+import Discretion from '~/components/seniors/Discretion.astro';
+import { aVille, site, zoneEnClair } from '~/data/site';
+import Gabarit from '~/layouts/Gabarit.astro';
+import { TAILLES } from '~/lib/illustrations';
+
+const nom = 'Seniors';
+---
+
+<Gabarit
+  titre={`Domotique pour seniors${aVille} : rester chez soi, tranquille | ${site.nom}`}
+  description={`Chemin éclairé la nuit, alerte de fumée, gros bouton qui ferme tout : la domotique qui aide à rester chez soi${aVille} et 100 km autour.`}
+  nom={nom}
+  image={{ nom: 'parent-bouton', tailles: TAILLES.ouverture }}
+>
+  <Ouverture
+    nom={nom}
+    titre="Rester chez soi, l'esprit tranquille."
+    scene="parent-bouton"
+    alt="Un grand-père appuie sur un gros bouton jaune près de la porte, sa femme à son bras"
+  >
+    <p class="chapo">
+      Votre maison reste la même. Elle éclaire vos pas la nuit, ferme tout le soir et prévient vos proches si besoin. On
+      vient chez vous : {zoneEnClair}.
+    </p>
+    <a class="bouton bouton--safran" href="#rappel">
+      Être contacté gratuitement
+    </a>
+  </Ouverture>
+  <Parents />
+  <Discretion />
+  <PlanB />
+  <Rappel>
+    <SceneAnimee
+      nom="parent-appel"
+      alt="Un grand-père parle à sa fille depuis son fauteuil, les mains libres"
+      classe="scene--moyenne scene--flottante"
+      tailles="(width < 60em) 88vw, 500px"
+    />
+  </Rappel>
+</Gabarit>

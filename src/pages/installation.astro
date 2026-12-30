@@ -15,7 +15,7 @@ const nom = "L'installation";
 
 <Gabarit
   titre={`Installation domotique${aVille} : les étapes, sans gros travaux | ${site.nom}`}
-  description="Comment se passe une installation domotique, de l'appel gratuit aux réglages. Volets, lampes et appareils non connectés compris."
+  description="Comment se passe une installation domotique, du premier échange gratuit aux réglages. Volets, lampes et appareils non connectés compris."
   nom={nom}
   image={{ nom: 'arrivee-installatrice', tailles: TAILLES.ouverture }}
 >
@@ -27,11 +27,16 @@ const nom = "L'installation";
   >
     <p class="chapo">
       Pas besoin d'une maison neuve ni d'un grand chantier. Voici comment se passe une installation domotique{aVille},
-      du premier appel au jour où vous n'y pensez plus.
+      du premier échange au jour où vous n'y pensez plus.
     </p>
-    <a class="bouton bouton--safran" href="#rappel">
-      Être rappelé gratuitement
-    </a>
+    <div class="actions">
+      <a class="bouton bouton--safran" href="#rappel">
+        Être contacté gratuitement
+      </a>
+      <a class="bouton" href="/#prix">
+        Comprendre le prix
+      </a>
+    </div>
   </Ouverture>
   <Etapes />
   <Objets lien={{ href: '#capteurs', texte: 'Voir tous les capteurs' }} />

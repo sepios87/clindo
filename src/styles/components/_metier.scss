@@ -1,0 +1,62 @@
+/* « Votre installateur domotique » : un grand bloc, et les trois étapes en cartes blanches. */
+@use '../abstracts/outils' as *;
+
+.metier {
+  display: grid;
+  gap: fluide(22, 36) fluide(24, 56);
+  align-items: center;
+  padding: fluide(26, 48) fluide(16, 48) fluide(16, 40);
+  background: var(--couleur-brume);
+  border-radius: var(--rayon-bloc);
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  &__texte {
+    padding-inline: rem(4);
+  }
+
+  &__scene {
+    max-width: rem(300);
+    margin-inline: auto;
+
+    @include a-partir(tablette) {
+      max-width: rem(400);
+    }
+
+    @include a-partir(ordinateur) {
+      max-width: rem(560);
+    }
+  }
+
+  &__etapes {
+    display: grid;
+    gap: rem(12);
+
+    @include a-partir(tablette) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: rem(16);
+    }
+
+    @include a-partir(ordinateur) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__etape {
+    display: grid;
+    gap: rem(6);
+    align-content: start;
+    padding: fluide(18, 26) fluide(18, 28);
+    line-height: 1.45;
+    counter-increment: etape;
+
+    .titre::before {
+      content: counter(etape) '. ';
+    }
+
+    background: var(--couleur-blanc);
+    border-radius: var(--rayon-carte);
+  }
+}

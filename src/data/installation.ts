@@ -8,8 +8,9 @@ export const metier = [
 export const etapes = [
   {
     alt: 'Une maman au téléphone, son petit garçon joue à côté',
-    texte: 'Vous racontez vos journées, on pose des questions simples. À la fin, vous savez ce qui est faisable.',
-    titre: "L'appel, gratuit",
+    texte:
+      'Par téléphone ou par SMS, comme vous préférez. Vous racontez vos journées, on pose des questions simples. À la fin, vous savez ce qui est faisable.',
+    titre: 'Le premier échange, gratuit',
   },
   {
     alt: 'La maison vue en coupe',
@@ -32,6 +33,20 @@ export const etapes = [
     texte:
       "Après quelques semaines, on fait le point. Volet trop tôt le dimanche ? C'est là que la maison devient vraiment la vôtre.",
     titre: 'Les réglages de la vraie vie',
+  },
+] as const;
+
+/** Les engagements de l'entreprise : délais, pas d'abonnement, dépannage en option. */
+export const engagements = [
+  { texte: 'Vous nous contactez, et on vient chez vous dans le mois.', titre: 'Première visite dans le mois' },
+  {
+    texte: 'Une fois le devis accepté, on intervient dans le mois, selon notre agenda.',
+    titre: 'Installation dans le mois',
+  },
+  {
+    texte:
+      "Vous payez l'installation, et c'est tout. Si vous en avez envie, vous pouvez ajouter le dépannage, avec une mensualité.",
+    titre: "Pas d'abonnement",
   },
 ] as const;
 
@@ -75,7 +90,8 @@ export const capteurs = {
   fumee: {
     besoins: ['securite', 'proche'],
     nom: 'Fumée',
-    texte: "L'alarme sonne, les lumières clignotent et vos proches sont prévenus.",
+    texte:
+      "L'alarme sonne, les lumières clignotent, et l'oreiller peut vibrer si on entend mal. Vos proches sont prévenus.",
   },
   lit: {
     besoins: ['proche', 'confort'],

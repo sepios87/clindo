@@ -1,0 +1,120 @@
+/* « Combien ça coûte ? » : trois cartes reliées par « + » et « = ». */
+@use '../abstracts/outils' as *;
+
+.prix {
+  display: grid;
+  gap: rem(26);
+
+  @include a-partir(ordinateur) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(36);
+  }
+
+  /* Sur téléphone, l'image reste à gauche du texte. */
+  &__carte {
+    position: relative;
+    display: grid;
+    grid-template-columns: rem(104) minmax(0, 1fr);
+    gap: rem(4) rem(16);
+    align-content: center;
+    padding: rem(16);
+    background: var(--couleur-brume);
+    border-radius: var(--rayon-carte);
+
+    @include a-partir(ordinateur) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: rem(8);
+      align-content: start;
+      padding: rem(28) fluide(20, 32) rem(32);
+    }
+
+    &--egal {
+      color: var(--couleur-foret);
+      background: var(--couleur-safran-doux);
+    }
+
+    /* Le signe est posé entre deux cartes. */
+    &--plus::before,
+    &--egal::before {
+      position: absolute;
+      top: rem(-13);
+      left: 50%;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: rem(48);
+      height: rem(48);
+      font-size: rem(30);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--couleur-blanc);
+      background: var(--couleur-foret);
+      border: 4px solid var(--couleur-blanc);
+      border-radius: var(--rayon-rond);
+      translate: -50% -50%;
+
+      @include a-partir(ordinateur) {
+        top: 50%;
+        left: rem(-18);
+        width: rem(60);
+        height: rem(60);
+        font-size: rem(36);
+      }
+    }
+
+    &--plus::before {
+      content: '+' / 'plus';
+    }
+
+    &--egal::before {
+      content: '=' / 'égale';
+    }
+  }
+
+  &__image {
+    grid-row: 1 / span 2;
+    align-self: center;
+
+    @include a-partir(ordinateur) {
+      grid-row: auto;
+      width: 100%;
+      max-width: rem(270);
+      margin-inline: auto;
+    }
+
+    &--objets {
+      display: grid;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5%;
+      place-items: center;
+      aspect-ratio: 1;
+    }
+  }
+
+  &__objet {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* Texte très agrandi : l'image passe au-dessus du texte. */
+  @media (width < 48em) {
+    [data-taille='tres-grand'] &__carte {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    [data-taille='tres-grand'] &__image {
+      grid-row: auto;
+      width: rem(150);
+    }
+  }
+
+  .titre {
+    align-self: end;
+  }
+
+  &__texte {
+    line-height: 1.45;
+  }
+}

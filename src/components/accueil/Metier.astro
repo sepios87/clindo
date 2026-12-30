@@ -5,37 +5,40 @@ import { metier } from '~/data/installation';
 import { chemins } from '~/data/navigation';
 ---
 
-<section class="conteneur duo section--espacee" aria-labelledby="metier-titre">
-  <div class="pile">
-    <h2 class="titre titre--section" id="metier-titre">
-      Votre installateur domotique, à la maison
-    </h2>
-    <p class="chapo">
-      La domotique, c'est vos volets, vos lumières, votre chauffage et votre serrure qui travaillent ensemble, pour que
-      vous n'ayez plus à vous en soucier.
-    </p>
-    <p class="chapo">
-      Un vrai confort pour toute la famille, et une aide précieuse au quotidien pour les personnes âgées ou handicapées.
-    </p>
-    <ol class="etapes" role="list" data-filets>
+<section class="conteneur section--espacee" aria-labelledby="metier-titre">
+  <div class="metier">
+    <div class="pile metier__texte">
+      <h2 class="titre titre--section" id="metier-titre">
+        Votre installateur domotique, à la maison
+      </h2>
+      <p class="chapo">
+        La domotique, c'est vos volets, vos lumières, votre chauffage et votre serrure qui travaillent ensemble, pour
+        que vous n'ayez plus à vous en soucier.
+      </p>
+      <p class="chapo">
+        Un vrai confort pour toute la famille, en maison comme en appartement, et une aide précieuse au quotidien pour
+        les personnes âgées ou handicapées.
+      </p>
+      <a class="bouton bouton--foret" href={chemins.installation}>
+        Voir l'installation en détail
+      </a>
+    </div>
+    <div
+      class="scene metier__scene"
+      role="img"
+      aria-label="Dans un salon, une installatrice à genoux pose un petit appareil sous les yeux d'une grand-mère et d'une femme en fauteuil roulant"
+      data-scene
+      data-profondeur
+    >
+      <SceneInstallatrice classe="scene__dessin" />
+    </div>
+    <ol class="metier__etapes" role="list">
       {metier.map(({ texte, titre }) => (
-        <li class="etapes__etape">
-          <h3 class="titre titre--carte etapes__titre">{titre}</h3>
-          <p class="etapes__texte">{texte}</p>
+        <li class="metier__etape" data-revele>
+          <h3 class="titre titre--carte">{titre}</h3>
+          <p>{texte}</p>
         </li>
       ))}
     </ol>
-    <a class="bouton bouton--foret" href={chemins.installation}>
-      Voir l'installation en détail
-    </a>
-  </div>
-  <div
-    class="scene scene--moyenne"
-    role="img"
-    aria-label="Dans un salon, une installatrice à genoux pose un petit appareil sous les yeux d'une grand-mère et d'une femme en fauteuil roulant"
-    data-scene
-    data-profondeur
-  >
-    <SceneInstallatrice classe="scene__dessin" />
   </div>
 </section>

@@ -22,7 +22,10 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Le défilement doux attend que les animations soient prêtes : avant, elles l'arrêteraient en chemin. */
+  &[data-pret] {
+    scroll-behavior: smooth;
+  }
 
   &[data-animations='non'] {
     @include animations-coupees;

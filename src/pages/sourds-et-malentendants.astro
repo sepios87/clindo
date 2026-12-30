@@ -1,0 +1,42 @@
+---
+import Ouverture from '~/components/commun/Ouverture.astro';
+import Rappel from '~/components/commun/Rappel.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import Signaux from '~/components/handicap/Signaux.astro';
+import { aVille, site, zoneEnClair } from '~/data/site';
+import Gabarit from '~/layouts/Gabarit.astro';
+import { TAILLES } from '~/lib/illustrations';
+
+const nom = 'Surdité';
+---
+
+<Gabarit
+  titre={`Domotique pour sourds et malentendants${aVille} | ${site.nom}`}
+  description={`Sonnette, bébé qui pleure, fumée, réveil : la lumière clignote, le téléphone ou l'oreiller vibre. Échange par SMS possible${aVille} et 100 km autour.`}
+  nom={nom}
+  image={{ nom: 'surdite', tailles: TAILLES.ouverture }}
+>
+  <Ouverture
+    nom={nom}
+    titre="Ce qui sonne se voit."
+    scene="surdite"
+    alt="Dans leur salon, une femme sourde et un garçon se parlent en langue des signes ; une lampe s'allume pour signaler qu'on sonne"
+  >
+    <p class="chapo">
+      On sonne, bébé pleure, il y a de la fumée : la lumière clignote, ou ça vibre. Et on peut tout se dire par SMS. On
+      vient chez vous : {zoneEnClair}.
+    </p>
+    <a class="bouton bouton--safran" href="#rappel">
+      Être contacté gratuitement
+    </a>
+  </Ouverture>
+  <Signaux />
+  <Rappel parSms>
+    <SceneAnimee
+      nom="appel-bureau"
+      alt="Un couple dans son bureau, un bébé dans les bras"
+      classe="scene--moyenne scene--flottante"
+      tailles="(width < 60em) 88vw, 500px"
+    />
+  </Rappel>
+</Gabarit>

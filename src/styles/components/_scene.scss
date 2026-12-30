@@ -75,6 +75,22 @@
     }
   }
 
+  /* La deuxième pose d'un personnage, visible un moment sur deux. */
+  &__geste {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    clip-path: var(--zone);
+    animation: geste var(--duree) var(--delai) ease-in-out infinite;
+
+    @include avec-script {
+      .scene:not([data-illustration='prete']) > & {
+        visibility: hidden;
+      }
+    }
+  }
+
   &__effets {
     @include avec-script {
       .scene:not([data-illustration='prete']) > & {

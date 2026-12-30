@@ -1,0 +1,26 @@
+---
+/** Le même salon en été, volet levé puis volet baissé. */
+import Illustration from '~/components/commun/Illustration.astro';
+
+interface Props {
+  /** Calques visibles au premier rendu. */
+  actifs?: readonly string[];
+  classe?: string;
+}
+
+const { actifs = [], classe } = Astro.props;
+const TAILLES = '(width < 48em) 96vw, 640px';
+---
+
+<div class:list={[classe]}>
+  {['chaud', 'frais'].map((nom) => (
+    <Illustration
+      nom={`volet-${nom}`}
+      alt=""
+      tailles={TAILLES}
+      classe="illustration--pleine"
+      calque={nom}
+      visible={actifs.includes(nom)}
+    />
+  ))}
+</div>

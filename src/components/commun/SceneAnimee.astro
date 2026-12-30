@@ -1,8 +1,9 @@
 ---
-/** Illustration fixe rendue vivante : lueur des lampes, ondes des appareils, vapeur. */
+/** Illustration rendue vivante : personnages qui changent de pose, lueur des lampes, ondes des appareils, vapeur. */
 import { listerEffets, type NomScene } from '~/data/effets';
 import { illustration } from '~/lib/illustrations';
 
+import Gestes from './Gestes.astro';
 import Illustration from './Illustration.astro';
 
 interface Props {
@@ -24,6 +25,7 @@ const vapeurs = effets.filter(({ type }) => type === 'vapeur');
 
 <div class:list={['scene', classe]} data-scene>
   <Illustration nom={nom} alt={alt} tailles={tailles} prioritaire={prioritaire} />
+  <Gestes nom={nom} tailles={tailles} />
   {effets.length > 0 && (
     <svg
       class="scene__effets"

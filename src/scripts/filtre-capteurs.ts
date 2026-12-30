@@ -13,7 +13,13 @@ class FiltreCapteurs extends HTMLElement {
   #besoin = 'tout';
 
   connectedCallback(): void {
+    this.#raccourcir(true);
     this.addEventListener('click', (evenement) => {
+      if (cible(evenement, '[data-tout]') !== null) {
+        this.#raccourcir(false);
+        tous(this, '[data-besoins]', HTMLElement)[6]?.focus();
+        return;
+      }
       const bouton = cible(evenement, '[data-filtre]');
       const besoin = bouton?.dataset['filtre'];
       if (bouton === null || besoin === undefined || besoin === this.#besoin) {
@@ -27,6 +33,7 @@ class FiltreCapteurs extends HTMLElement {
   }
 
   #appliquer(besoin: string): void {
+    this.#raccourcir(false);
     const cartes = tous(this, '[data-besoins]', HTMLElement);
     for (const carte of cartes) {
       carte.hidden = !correspond(carte, besoin);
@@ -59,15 +66,28 @@ class FiltreCapteurs extends HTMLElement {
       // Un autre filtre a été choisi entre-temps : c'est lui qui continue.
       return;
     }
+    // La hauteur part de ce qui était affiché, bouton « Voir tous les capteurs » compris.
+    const avant = this.offsetHeight;
     this.#appliquer(besoin);
     sortie.cancel();
+    const arrivee = liste.offsetHeight;
+    const depart = arrivee + avant - this.offsetHeight;
     liste.animate(
       [
-        { height, opacity: 0, overflow: 'clip' },
-        { height: `${String(liste.offsetHeight)}px`, opacity: 1, overflow: 'clip' },
+        { height: `${String(depart)}px`, opacity: 0, overflow: 'clip' },
+        { height: `${String(arrivee)}px`, opacity: 1, overflow: 'clip' },
       ],
       { duration: DUREE_ENTREE, easing: 'cubic-bezier(0.3, 0.7, 0.2, 1)' },
     );
+  }
+
+  /** Sur téléphone, la liste complète s'ouvre à la demande. Un filtre montre toujours tout ce qu'il a trouvé. */
+  #raccourcir(court: boolean): void {
+    this.toggleAttribute('data-court', court);
+    const suite = premier(this, '[data-tout]', HTMLElement);
+    if (suite !== null) {
+      suite.hidden = !court;
+    }
   }
 }
 

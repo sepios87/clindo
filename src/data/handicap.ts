@@ -23,7 +23,7 @@ export const commandes = [
   {
     calque: 'o2',
     description:
-      'Vous utilisez déjà un bouton adapté (un contacteur), à la main, au pied ou à la tête ? On le relie à la maison, si les deux marchent ensemble.',
+      'Vous utilisez déjà un bouton adapté (un contacteur) ou un joystick, à la main, au pied, à la tête ou au menton ? On le relie à la maison, si les deux marchent ensemble.',
     icone: 'M8 30h28v8H8ZM14 30a8 8 0 0 1 16 0M22 5v10M17 11l5 5 5-5',
     id: 'contacteur',
     nom: 'Un appui léger',
@@ -52,7 +52,8 @@ export const evolution = [
   {
     calque: 'o2',
     moment: 'Si la voix fatigue',
-    texte: 'Un petit appui suffit pour choisir et lancer une action. Les habitudes de la maison ne changent pas.',
+    texte:
+      'Un petit appui, de la main, du pied ou de la tête, suffit pour lancer une action. Les habitudes de la maison ne changent pas.',
     titre: 'Un appui léger',
   },
   {
@@ -80,18 +81,18 @@ export const situations = [
     alt: 'La nuit, une ligne de lumière guide une dame âgée dans le couloir',
     nuit: true,
     texte: "Le chemin s'éclaire tout seul, du lit aux toilettes.",
-    titre: 'Il se lève la nuit',
+    titre: 'On se lève la nuit',
   },
   {
     alt: "De la fumée monte d'une casserole oubliée, une grand-mère vient la retirer",
     nuit: false,
     texte: "La fumée est détectée, l'alarme sonne et la famille est prévenue.",
-    titre: 'Elle oublie une casserole',
+    titre: 'Une casserole est oubliée',
   },
   {
     alt: 'Un grand-père parle à sa fille depuis son fauteuil, les mains libres',
     nuit: false,
-    texte: 'Aucun volet ouvert à 10 h : vous recevez un message pour prendre des nouvelles.',
+    texte: 'Aucun volet ouvert à 10 h : un proche reçoit un message pour prendre des nouvelles.',
     titre: 'Le matin est trop calme',
   },
   {
@@ -102,10 +103,36 @@ export const situations = [
   },
 ] as const;
 
+/** Les alertes montrées en image sur la page Surdité. */
+export const signauxPhares = [
+  {
+    alt: 'Une lampe clignote, un jeune homme sourd lève les yeux de son livre et voit le livreur sur un petit écran',
+    scene: 'sonnette',
+    texte: 'La lumière clignote, et vous voyez sur votre téléphone qui est à la porte.',
+    titre: 'On sonne',
+  },
+  {
+    alt: 'La nuit, un bébé pleure dans son lit ; une lampe clignote et sa maman sourde vient le prendre',
+    scene: 'bebe',
+    texte: 'La lumière clignote et votre oreiller vibre. Vous vous levez tout de suite, même la nuit.',
+    titre: 'Bébé pleure',
+  },
+  {
+    alt: 'La nuit, un détecteur repère de la fumée ; une lampe clignote, un disque vibre sous l’oreiller et une femme sourde se lève',
+    scene: 'fumee-nuit',
+    texte: "La lumière clignote et l'oreiller vibre, pour vous réveiller même la nuit.",
+    titre: 'De la fumée',
+  },
+  {
+    alt: 'Un chien aboie devant la porte ; une lampe clignote et son maître reçoit un message',
+    scene: 'chien',
+    texte: "La lumière clignote et vous recevez un message. Vous savez qu'il se passe quelque chose.",
+    titre: 'Le chien aboie',
+  },
+] as const;
+
 /** Ce que la domotique change pour une personne sourde ou malentendante. */
 export const signaux = [
-  { texte: 'La lumière clignote, et vous voyez sur votre téléphone qui est à la porte.', titre: 'On sonne' },
-  { texte: "La lumière clignote et l'oreiller vibre, pour vous réveiller même la nuit.", titre: 'De la fumée' },
   { texte: "L'oreiller vibre à l'heure dite, puis la chambre s'éclaire doucement.", titre: 'Le réveil' },
   { texte: 'Une lampe clignote quand un proche vous appelle depuis une autre pièce.', titre: 'On vous appelle' },
   { texte: 'Four, lessive, porte restée ouverte : un message remplace le bip.', titre: 'Tout ce qui bipe' },

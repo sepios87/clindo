@@ -21,7 +21,6 @@
   --couleur-heure: #8a5200;
   --couleur-bordure: #6f8479;
   --couleur-filet: #d6dfd7;
-  --couleur-eteint: #6f8479;
   --couleur-erreur: #a63a1e;
   --couleur-focus: var(--couleur-foret);
   --couleur-focus-contour: var(--couleur-blanc);
@@ -43,8 +42,8 @@
   /* Espaces */
   --marge-page: #{fluide(18, 50)};
   --marge-panneau: #{fluide(8, 20)};
-  --espace-section: #{fluide(56, 104)};
-  --espace-bloc: #{fluide(24, 44)};
+  --espace-section: #{fluide(40, 84)};
+  --espace-bloc: #{fluide(20, 40)};
   --largeur-page: #{rem(1320)};
 
   /* Formes */
@@ -77,7 +76,6 @@
   --couleur-feuille: #17472f;
   --couleur-texte-doux: #0a241b;
   --couleur-bordure: #0a241b;
-  --couleur-eteint: #3f524a;
   --couleur-filet: #6f8479;
   --couleur-erreur: #8a2510;
 }

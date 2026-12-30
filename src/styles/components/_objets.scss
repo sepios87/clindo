@@ -71,8 +71,8 @@
   }
 
   &__dessin {
-    width: fluide(104, 130);
-    height: fluide(104, 130);
+    width: fluide(76, 130);
+    height: fluide(76, 130);
     transition: scale 0.7s var(--courbe-douce);
 
     .objets__objet:hover & {

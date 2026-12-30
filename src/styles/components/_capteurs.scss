@@ -7,17 +7,32 @@
   &__liste {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(#{rem(330)}, 100%), 1fr));
-    gap: rem(14);
+    gap: fluide(8, 14);
 
     /* Pendant le changement de filtre, la hauteur bouge : les cartes gardent la leur. */
     align-content: start;
+  }
+
+  /* Sur téléphone, six capteurs d'abord, les autres à la demande. */
+  &[data-court] &__capteur:nth-child(n + 7) {
+    @media (width < 48em) {
+      display: none;
+    }
+  }
+
+  &__suite {
+    align-self: center;
+
+    @include a-partir(tablette) {
+      display: none;
+    }
   }
 
   &__capteur {
     display: flex;
     gap: rem(14);
     align-items: center;
-    padding: rem(18) rem(20) rem(18) rem(14);
+    padding: fluide(10, 18) rem(18) fluide(10, 18) fluide(10, 14);
     background: var(--couleur-brume-claire);
     border-radius: var(--rayon-bloc);
 
@@ -28,8 +43,8 @@
 
   &__dessin {
     flex-shrink: 0;
-    width: fluide(92, 108);
-    height: fluide(92, 108);
+    width: fluide(60, 108);
+    height: fluide(60, 108);
   }
 
   &__texte {

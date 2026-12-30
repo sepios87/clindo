@@ -12,8 +12,6 @@ interface Site {
   readonly email: string;
   readonly formeJuridique: string;
   readonly nom: string;
-  /** Prix de départ, par exemple « 490 € ». */
-  readonly prixDepart: string;
   readonly raisonSociale: string;
   readonly siret: string;
   readonly url: string;
@@ -21,21 +19,24 @@ interface Site {
 }
 
 export const site: Site = {
-  adresse: '',
-  codePostal: '',
-  directeurPublication: '',
-  email: '',
-  formeJuridique: '',
+  adresse: '27 rue Fresnel',
+  codePostal: '87000',
+  directeurPublication: 'Florian Toribio',
+  email: 'sepios.corp@gmail.com',
+  formeJuridique: 'Entrepreneur individuel (auto-entrepreneur)',
   nom: 'Clindo',
-  prixDepart: '',
-  raisonSociale: '',
-  siret: '',
-  url: 'https://clindo.example',
-  ville: '',
+  raisonSociale: 'Florian Toribio',
+  siret: '884 542 572 00018',
+  url: 'https://clindo.fr',
+  ville: 'Limoges',
 };
 
-/** « à Versailles », ou rien tant que la ville n'est pas connue. */
-export const aVille = site.ville === '' ? '' : ` à ${site.ville}`;
+/** Où l'on se déplace. Sans rapport avec l'adresse légale, à remplir plus haut. */
+export const zone = { rayon: 100, ville: 'Limoges' } as const;
+
+export const aVille = ` à ${zone.ville}`;
+
+export const zoneEnClair = `${zone.ville} et ${String(zone.rayon)} km autour`;
 
 export const champsManquants: readonly string[] = [
   ...Object.entries(site)

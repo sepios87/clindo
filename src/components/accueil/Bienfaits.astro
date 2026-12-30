@@ -1,38 +1,18 @@
 ---
-import CarteAir from '~/art/CarteAir.astro';
-import CarteBouton from '~/art/CarteBouton.astro';
-import CarteCamera from '~/art/CarteCamera.astro';
-
 import CarteAlertes from './CarteAlertes.astro';
-import CarteBascule from './CarteBascule.astro';
-import CarteLumiere from './CarteLumiere.astro';
+import CarteGestes from './CarteGestes.astro';
 ---
 
 <section class="conteneur section section--espacee" aria-labelledby="bienfaits-titre">
   <h2 class="titre titre--section" id="bienfaits-titre">
-    Elle protège, elle apaise, elle simplifie
+    Ce que votre maison peut faire pour vous
   </h2>
   <ul class="bienfaits" role="list">
-    <li class="bienfaits__grande">
-      <CarteLumiere />
-    </li>
-    <li class="bienfaits__grande">
+    <li class="bienfaits__carte">
       <CarteAlertes />
     </li>
-    <li class="bienfaits__petite">
-      <CarteBascule nom="air" etats="air" avant="lourd p1" apres="frais p2">
-        <CarteAir classe="carte__dessin" actifs={['lourd', 'p1']} />
-      </CarteBascule>
-    </li>
-    <li class="bienfaits__petite">
-      <CarteBascule nom="bouton" etats="bonne-nuit" avant="eveil" apres="dort">
-        <CarteBouton classe="carte__dessin" actifs={['eveil']} />
-      </CarteBascule>
-    </li>
-    <li class="bienfaits__petite">
-      <CarteBascule nom="camera" etats="camera" avant="vide" apres="la">
-        <CarteCamera classe="carte__dessin" actifs={['vide']} />
-      </CarteBascule>
+    <li class="bienfaits__carte">
+      <CarteGestes />
     </li>
   </ul>
 </section>

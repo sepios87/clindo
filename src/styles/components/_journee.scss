@@ -217,6 +217,7 @@
   &__moment {
     display: grid;
     gap: rem(12);
+    min-width: 0;
 
     > legend {
       margin-bottom: rem(8);
@@ -325,6 +326,7 @@
   padding-block: rem(6);
   font-weight: 600;
   line-height: 1.3;
+  overflow-wrap: anywhere;
   cursor: pointer;
 
   & + & {
@@ -339,27 +341,30 @@
     margin: 0;
     appearance: none;
     cursor: pointer;
-    background: var(--couleur-eteint);
-    border: 0;
+    background: var(--couleur-blanc);
+    border: 2.5px solid var(--couleur-foret);
     border-radius: var(--rayon-pilule);
     transition: background-color var(--duree-courte);
 
     &::before {
       position: absolute;
-      inset: rem(4) auto auto rem(4);
-      width: rem(28);
-      height: rem(28);
+      top: 50%;
+      left: rem(4);
+      width: rem(23);
+      height: rem(23);
       content: '';
-      background: var(--couleur-blanc);
+      background: var(--couleur-foret);
       border-radius: var(--rayon-rond);
+      translate: 0 -50%;
       transition: translate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
     }
 
     &:checked {
-      background: var(--couleur-feuille);
+      background: var(--couleur-foret);
 
       &::before {
-        translate: rem(28);
+        background: var(--couleur-safran);
+        translate: rem(27) -50%;
       }
     }
   }

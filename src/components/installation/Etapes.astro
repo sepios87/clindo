@@ -3,7 +3,7 @@ import MaisonJour from '~/art/MaisonJour.astro';
 import MaisonVivante from '~/art/MaisonVivante.astro';
 import SceneSoir from '~/art/SceneSoir.astro';
 import SceneAnimee from '~/components/commun/SceneAnimee.astro';
-import { etapes } from '~/data/installation';
+import { engagements, etapes } from '~/data/installation';
 
 const TAILLES = '(width < 60em) 88vw, 600px';
 ---
@@ -48,6 +48,14 @@ const TAILLES = '(width < 60em) 88vw, 600px';
       </div>
     </div>
   </accordeon-scene>
+  <ul class="engagements" role="list" aria-label="Nos délais, et ce que vous payez">
+    {engagements.map(({ texte, titre }) => (
+      <li class="engagements__carte" data-revele>
+        <h3 class="titre titre--carte">{titre}</h3>
+        <p>{texte}</p>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <script>

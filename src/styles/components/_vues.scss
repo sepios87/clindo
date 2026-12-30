@@ -22,6 +22,10 @@
     }
   }
 
+  &--bouton &__vue {
+    translate: 0;
+  }
+
   /* Sans JavaScript, tous les textes se lisent à la suite. */
   @include sans-script {
     gap: rem(16);

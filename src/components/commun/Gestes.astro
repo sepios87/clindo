@@ -1,0 +1,28 @@
+---
+/** Les personnages d'une illustration changent de pose, chacun à son tour. À poser juste après l'image. */
+import { listerGestes, type SceneAvecGestes } from '~/data/gestes';
+import { enStyle } from '~/lib/style';
+
+import Illustration from './Illustration.astro';
+
+interface Props {
+  nom: SceneAvecGestes;
+  tailles: string;
+}
+
+const { nom, tailles } = Astro.props;
+---
+
+{listerGestes(nom).map((zone, rang) => (
+  <div
+    class="scene__geste"
+    style={enStyle({
+      '--delai': `${String(rang * -2.3)}s`,
+      '--duree': `${(5.2 + rang * 1.1).toFixed(1)}s`,
+      '--zone': `inset(${zone})`,
+    })}
+    aria-hidden="true"
+  >
+    <Illustration nom={`geste-${nom}`} alt="" tailles={tailles} />
+  </div>
+))}

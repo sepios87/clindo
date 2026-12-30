@@ -11,10 +11,10 @@ const TAILLES = '(width < 60em) 90vw, 600px';
   <selecteur-scene class="conteneur duo situations__corps" data-etat="0">
     <div class="pile">
       <h2 class="titre titre--section" id="parents-titre">
-        Pour vos parents : <span class="insecable">tout-en-un</span>, rien à apprendre
+        Pour vous ou vos parents : rien à apprendre
       </h2>
       <p class="chapo">
-        Pas un écran de plus. La maison fait les bons gestes au bon moment, et vous êtes rassuré sans les surveiller.
+        Pas un écran de plus. La maison fait les bons gestes au bon moment, et la famille est rassurée sans surveiller.
       </p>
     </div>
     <div class="situations__choix pile">
@@ -26,7 +26,11 @@ const TAILLES = '(width < 60em) 90vw, 600px';
           </button>
         ))}
       </div>
-      <p>On décide avec eux de ce qui est partagé, et avec qui. Sans caméra si personne n'en veut.</p>
+      <p>On décide ensemble de ce qui est partagé, et avec qui. Sans caméra si personne n'en veut.</p>
+      <p>
+        Une chute, une porte restée ouverte, une fuite d'eau ?{' '}
+        <a href="/installation/#capteurs">Voir tous les capteurs</a>
+      </p>
     </div>
     <div class="scene scene--pile situations__scene">
       <div class="scene__vue" role="img" aria-label={situations[0].alt} data-vue="0" data-actif="true" data-scene>

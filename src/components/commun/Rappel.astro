@@ -1,11 +1,19 @@
 ---
 /** « On en parle ? » : le visiteur laisse son numéro, et rien d'autre. */
+import { zoneEnClair } from '~/data/site';
+
 interface Props {
   /** Numéro affiché dans le champ quand il est vide. */
   exemple?: string;
+  /** Réponse par SMS déjà choisie, pour les personnes qui ne téléphonent pas. */
+  parSms?: boolean;
 }
 
-const { exemple = '06 12 34 56 78' } = Astro.props;
+const { exemple = '06 12 34 56 78', parSms = false } = Astro.props;
+const appel = ['appel', 'Par téléphone'] as const;
+const sms = ['sms', 'Par SMS'] as const;
+/** La réponse la plus probable est en premier, déjà choisie. */
+const reponses = parSms ? [sms, appel] : [appel, sms];
 const moments = [
   ['matin', 'Matin'],
   ['apres-midi', 'Après-midi'],
@@ -18,12 +26,13 @@ const moments = [
     <div class="pile">
       <h2 class="titre titre--section" id="rappel-titre">
         On en parle ?<br />
-        On vous rappelle.
+        On vous répond.
       </h2>
       <p class="chapo">
-        Laissez votre numéro : l'échange est gratuit, par téléphone ou par SMS, sans mots compliqués et sans engagement.
-        Pour vous, un parent, un conjoint ou un patient.
+        Laissez votre numéro : l'échange est gratuit, {parSms ? 'par SMS ou par téléphone' : 'par téléphone ou par SMS'}
+        , sans mots compliqués et sans engagement. Pour vous, un parent, un conjoint ou un patient.
       </p>
+      <p class="rappel__zone">On se déplace à {zoneEnClair}. Première visite dans le mois.</p>
       <slot />
     </div>
     <formulaire-rappel class="rappel__carte" data-envoye="false">
@@ -59,14 +68,12 @@ const moments = [
         <fieldset class="champ">
           <legend class="champ__nom">Comment vous répondre</legend>
           <div class="champ__options">
-            <label class="pastille">
-              <input class="pastille__case" type="radio" name="reponse" value="appel" checked />
-              Par téléphone
-            </label>
-            <label class="pastille">
-              <input class="pastille__case" type="radio" name="reponse" value="sms" />
-              Par SMS
-            </label>
+            {reponses.map(([valeur, texte], rang) => (
+              <label class="pastille">
+                <input class="pastille__case" type="radio" name="reponse" value={valeur} checked={rang === 0} />
+                {texte}
+              </label>
+            ))}
           </div>
         </fieldset>
         <fieldset class="champ">

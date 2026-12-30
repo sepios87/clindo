@@ -1,6 +1,8 @@
 export const pages = [
   '/',
-  '/handicap-et-grand-age/',
+  '/handicap/',
+  '/seniors/',
+  '/sourds-et-malentendants/',
   '/installation/',
   '/mentions-legales/',
   '/confidentialite/',

@@ -1,0 +1,46 @@
+---
+/** « Combien ça coûte ? » en une addition : les objets, plus notre travail, égale le devis. */
+import DessinObjet from '~/components/commun/DessinObjet.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
+import { prix } from '~/data/prix';
+
+const TAILLES = '(width < 60em) 110px, 340px';
+---
+
+<section class="conteneur section section--espacee" id="prix" aria-labelledby="prix-titre">
+  <div class="duo duo--entete">
+    <h2 class="titre titre--section" id="prix-titre">
+      Combien ça coûte ?
+    </h2>
+    <p class="chapo texte-doux">
+      Le calcul est simple : les objets, plus notre travail. Pas d'abonnement, et vous pouvez commencer par une seule
+      pièce.
+    </p>
+  </div>
+  <ul class="prix" role="list">
+    <li class="prix__carte" data-revele>
+      <div class="prix__image prix__image--objets" data-scene>
+        <DessinObjet id="lampe" classe="prix__objet" />
+        <DessinObjet id="volet" classe="prix__objet" />
+        <DessinObjet id="porte" classe="prix__objet" />
+        <DessinObjet id="radiateur" classe="prix__objet" />
+      </div>
+      <h3 class="titre titre--carte">{prix.objets.titre}</h3>
+      <p class="prix__texte">{prix.objets.texte}</p>
+    </li>
+    <li class="prix__carte prix__carte--plus" data-revele>
+      <div class="prix__image">
+        <SceneAnimee nom="etape-pose" alt={prix.travail.alt} tailles={TAILLES} />
+      </div>
+      <h3 class="titre titre--carte">{prix.travail.titre}</h3>
+      <p class="prix__texte">{prix.travail.texte}</p>
+    </li>
+    <li class="prix__carte prix__carte--egal" data-revele>
+      <div class="prix__image">
+        <SceneAnimee nom="etape-projet" alt={prix.devis.alt} tailles={TAILLES} />
+      </div>
+      <h3 class="titre titre--carte">{prix.devis.titre}</h3>
+      <p class="prix__texte">{prix.devis.texte}</p>
+    </li>
+  </ul>
+</section>

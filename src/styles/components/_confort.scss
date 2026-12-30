@@ -36,6 +36,13 @@
     @include colonne(rem(20));
   }
 
+  /* Toujours à l'écran, même quand le texte très grand fait défiler le panneau. */
+  &__fermer {
+    position: sticky;
+    bottom: 0;
+    box-shadow: 0 rem(12) 0 rem(16) var(--couleur-blanc);
+  }
+
   &__ouvrir {
     display: grid;
     place-items: center;

@@ -69,7 +69,8 @@
   --air-bd: rotateY(0deg);
   --air-bg: rotateY(0deg);
 
-  &[data-etat='1'] {
+  &[data-etat='1'],
+  [data-suite] & {
     --air-bd: rotateY(68deg);
     --air-bg: rotateY(-68deg);
   }
@@ -155,6 +156,25 @@
   @for $i from 0 through 2 {
     &[data-etat='#{$i}'] {
       --rang: #{$i};
+    }
+  }
+}
+
+/* Le volet qui descend : la pièce fraîche se découvre de haut en bas. */
+.volets {
+  [data-calque='chaud'] {
+    visibility: inherit;
+    opacity: 1;
+  }
+
+  [data-calque='frais'] {
+    visibility: inherit;
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.4s var(--courbe-douce);
+
+    &[data-actif='true'] {
+      clip-path: inset(0);
     }
   }
 }

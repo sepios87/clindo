@@ -1,6 +1,7 @@
 ---
 import SceneGrosBouton from '~/art/SceneGrosBouton.astro';
 import SceneRegard from '~/art/SceneRegard.astro';
+import SceneAnimee from '~/components/commun/SceneAnimee.astro';
 import { chemins } from '~/data/navigation';
 ---
 
@@ -8,7 +9,7 @@ import { chemins } from '~/data/navigation';
   <h2 class="titre titre--section" id="publics-titre">
     Pensée pour ceux à qui elle change tout
   </h2>
-  <div class="duo duo--cartes">
+  <div class="publics">
     <article class="carte-lien" data-revele>
       <div
         class="scene scene--petite carte-lien__scene"
@@ -20,8 +21,8 @@ import { chemins } from '~/data/navigation';
       </div>
       <h3 class="titre titre--bloc">Avec un handicap</h3>
       <p>
-        Tétraplégie, maladie de Charcot (SLA), sclérose en plaques : un mot ou un regard suffit. Surdité : ce qui sonne
-        se voit.
+        Tétraplégie, maladie de Charcot (SLA), sclérose en plaques : la voix, le regard ou un appui léger commande la
+        maison.
       </p>
       <a class="carte-lien__lien" href={chemins.handicap}>
         Voir les solutions pour le handicap
@@ -38,8 +39,23 @@ import { chemins } from '~/data/navigation';
       </div>
       <h3 class="titre titre--bloc">Quand on avance en âge</h3>
       <p>Un gros bouton ferme, éteint et vérifie. La famille est rassurée, personne n'est surveillé.</p>
-      <a class="carte-lien__lien" href={`${chemins.handicap}#parents`}>
+      <a class="carte-lien__lien" href={chemins.seniors}>
         Voir la maison des seniors
+      </a>
+    </article>
+    <article class="carte-lien carte-lien--sable" data-revele>
+      <SceneAnimee
+        nom="surdite"
+        alt="Une femme et un garçon se parlent en langue des signes, une lampe clignote"
+        classe="scene--petite carte-lien__scene"
+        tailles="310px"
+      />
+      <h3 class="titre titre--bloc">Sourd ou malentendant</h3>
+      <p>
+        On sonne, bébé pleure, le chien aboie : la lumière clignote, et votre téléphone vibre avec une notification.
+      </p>
+      <a class="carte-lien__lien" href={chemins.surdite}>
+        Voir les solutions pour la surdité
       </a>
     </article>
   </div>

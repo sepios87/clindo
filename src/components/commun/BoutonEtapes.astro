@@ -1,0 +1,16 @@
+---
+/** Le texte d'un bouton de `bascule-scene` : un libellé par étape, un seul visible. */
+interface Props {
+  textes: readonly string[];
+}
+
+const { textes } = Astro.props;
+---
+
+<span class="vues vues--bouton">
+  {textes.map((texte, rang) => (
+    <span class="vues__vue" data-vue={rang} data-actif={String(rang === 0)}>
+      {texte}
+    </span>
+  ))}
+</span>

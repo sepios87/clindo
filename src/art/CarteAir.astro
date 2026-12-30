@@ -12,7 +12,12 @@ const planche = await chargerPlanche('carte-air');
 ---
 
 <div class:list={[classe]} {...planche}>
-  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+  <svg
+    viewBox="0 0 720 390"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    style="position:absolute;inset:0;width:100%;height:100%"
+  >
     <defs>
       <linearGradient id="carte-air-ar-c" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#9CCBD6" />
@@ -58,7 +63,12 @@ const planche = await chargerPlanche('carte-air');
       <span style="position:absolute;left:5%;top:50%;width:7%;height:15%;border-radius:4px;background:#F2A33A;display:block" />
     </div>
   </div>
-  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+  <svg
+    viewBox="0 0 720 390"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    style="position:absolute;inset:0;width:100%;height:100%"
+  >
     <g style="transition:opacity 1.2s,visibility 1.2s" data-calque="lourd" data-actif={actifs.includes('lourd')}>
       <rect width="720" height="390" fill="#B98A4B" opacity="0.2" />
       <g fill="none" stroke="#A67A3E" stroke-width="7" stroke-linecap="round" opacity="0.55">

@@ -31,39 +31,26 @@ function animerProfondeur(): void {
   }
 }
 
-/** Les filets des étapes se tracent au passage. */
-function animerFilets(): void {
-  const listes = gsap.utils.toArray<HTMLElement>('[data-filets]').filter((bloc) => sousLEcran(bloc));
-  for (const liste of listes) {
-    gsap.fromTo(
-      liste.children,
-      { '--filet': 0 },
-      {
-        '--filet': 1,
-        duration: 0.8,
-        ease: 'power2.out',
-        scrollTrigger: { once: true, start: 'top 85%', trigger: liste },
-        stagger: 0.18,
-      },
-    );
-  }
-}
-
 /** Démarre les animations et renvoie de quoi tout remettre en place. */
 export function animer(): () => void {
   gsap.registerPlugin(ScrollTrigger);
   const contexte = gsap.context(() => {
     animerApparitions();
     animerProfondeur();
-    animerFilets();
   });
   // Une liste filtrée ou une question ouverte change la hauteur de la page : on recalcule les déclencheurs.
   let attente: ReturnType<typeof setTimeout> | undefined;
+  const recalculer = (): void => {
+    // Recalculer pendant un défilement l'arrêterait : on attend qu'il soit fini.
+    if (ScrollTrigger.isScrolling()) {
+      attente = setTimeout(recalculer, 250);
+    } else {
+      ScrollTrigger.refresh();
+    }
+  };
   const observateur = new ResizeObserver(() => {
     clearTimeout(attente);
-    attente = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 250);
+    attente = setTimeout(recalculer, 250);
   });
   observateur.observe(document.body);
   return () => {

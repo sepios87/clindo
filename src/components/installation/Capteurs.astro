@@ -49,7 +49,7 @@ const liste = [
     <p class="visuellement-masque" role="status" data-compte></p>
     <ul class="capteurs__liste" role="list" data-scene>
       {liste.map(({ besoins, Dessin, nom, texte }) => (
-        <li class="capteurs__capteur" data-besoins={besoins.join(' ')}>
+        <li class="capteurs__capteur" tabindex="-1" data-besoins={besoins.join(' ')}>
           <Dessin classe="capteurs__dessin" />
           <div class="capteurs__texte">
             <h3 class="capteurs__nom">{nom}</h3>
@@ -58,6 +58,9 @@ const liste = [
         </li>
       ))}
     </ul>
+    <button class="bouton bouton--brume capteurs__suite" type="button" data-tout hidden>
+      Voir tous les capteurs
+    </button>
   </filtre-capteurs>
 </section>
 

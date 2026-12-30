@@ -4,6 +4,18 @@
 .rappel {
   padding-block: fluide(36, 56);
 
+  /* Sur téléphone, le formulaire arrive tout de suite. */
+  .scene {
+    @media (width < 60em) {
+      display: none;
+    }
+  }
+
+  &__zone {
+    font-weight: 600;
+    color: var(--couleur-safran);
+  }
+
   &__carte {
     --couleur-focus: var(--couleur-foret);
     --couleur-focus-contour: var(--couleur-blanc);

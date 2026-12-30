@@ -12,7 +12,12 @@ const planche = await chargerPlanche('carte-camera');
 ---
 
 <div class:list={[classe]} {...planche}>
-  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+  <svg
+    viewBox="0 0 720 390"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    style="position:absolute;inset:0;width:100%;height:100%"
+  >
     <defs>
       <linearGradient id="carte-camera-cm-c" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#BFDDE4" />
@@ -50,7 +55,12 @@ const planche = await chargerPlanche('carte-camera');
       <span style="position:absolute;right:7%;top:52%;width:7%;height:9%;border-radius:4px;background:#F2A33A" />
     </div>
   </div>
-  <svg viewBox="0 0 720 390" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+  <svg
+    viewBox="0 0 720 390"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    style="position:absolute;inset:0;width:100%;height:100%"
+  >
     <g style="transition:opacity 0.5s,visibility 0.5s" data-calque="vide" data-actif={actifs.includes('vide')}>
       <path
         d="M560 94 210 30V360Z"

@@ -8,6 +8,11 @@ const adresse = [site.adresse, site.codePostal, site.ville].filter(Boolean).join
 
 <PageTexte titre="Mentions légales" description="Qui édite et héberge le site Clindo, et comment nous joindre.">
   <h2 class="titre titre--carte prose__titre">Éditeur du site</h2>
+  {site.raisonSociale !== '' && (
+    <p>
+      {site.nom} est l'activité de domotique de {site.raisonSociale}, entrepreneur individuel à {site.ville}.
+    </p>
+  )}
   <ul class="prose__liste">
     <li>
       Raison sociale : <ACompleter valeur={site.raisonSociale} />
